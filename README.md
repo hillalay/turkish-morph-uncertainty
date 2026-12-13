@@ -141,15 +141,15 @@ henüz ölçülmemiştir. Verilerden "ek arttıkça belirsizlik artar" sonucu ç
 
 Kalan çalışma beş iş paketiyle izlenir. Tamamlanmış Hilal çalışmalarını yeniden
 yapılacak iş olarak açmak yerine yeni paketlerde başlangıç kanıtı olarak kullanırız.
-Her pakette birden fazla alt görev, çıktı ve kabul koşulu bulunur.
+Her pakette birden fazla alt görev, çıktı ve kabul koşulu bulunur. GitHub issue ve yerel bağımlılık bağlantıları aşağıdaki paketlerde kayıtlıdır.
 
 | Paket | Amaç ve teslim | Önkoşul |
 | --- | --- | --- |
-| İP1 — Araştırma protokolü ve başlangıç doğrulaması | Literatür, mevcut ortam/sonuç kontrolü, metrik ve karşılaştırma kararları; makalenin giriş/yöntem iskeleti | Yok |
-| İP2 — Entropy ölçümü ve genişletilmiş pilot | Sürümlü entropy çıktısı, testler ve mevcut 40 örnekte NLL+entropy pilotu | İP1'in metrik/protokol kararları |
-| İP3 — Kontrollü ana veri seti | Kök/bağlam grupları, sürümlü veri ve insan incelemesi; veri sürümünün dondurulması | Tasarım için İP1; son kabul için İP2 pilotu |
-| İP4 — Ana deney ve istatistiksel analiz | Doğrulanmış ana deney, tekrar üretilebilir tablo/grafikler ve sınırlılık incelemesi | İP2 ve İP3 |
-| İP5 — Akademik makale ve final teslim paketi | Bulgularla tamamlanmış makale PDF'i, kaynakça ve tekrar üretim kılavuzu | Sonuç bölümleri ve kapanış için İP4 |
+| [İP1 — Araştırma protokolü ve başlangıç doğrulaması](https://github.com/hillalay/turkish-morph-uncertainty/issues/3) | Literatür, mevcut ortam/sonuç kontrolü, metrik ve karşılaştırma kararları; makalenin giriş/yöntem iskeleti | Yok |
+| [İP2 — Entropy ölçümü ve genişletilmiş pilot](https://github.com/hillalay/turkish-morph-uncertainty/issues/4) | Sürümlü entropy çıktısı, testler ve mevcut 40 örnekte NLL+entropy pilotu | İP1'in metrik/protokol kararları |
+| [İP3 — Kontrollü ana veri seti](https://github.com/hillalay/turkish-morph-uncertainty/issues/5) | Kök/bağlam grupları, sürümlü veri ve insan incelemesi; veri sürümünün dondurulması | Tasarım için İP1; son kabul için İP2 pilotu |
+| [İP4 — Ana deney ve istatistiksel analiz](https://github.com/hillalay/turkish-morph-uncertainty/issues/6) | Doğrulanmış ana deney, tekrar üretilebilir tablo/grafikler ve sınırlılık incelemesi | İP2 ve İP3 |
+| [İP5 — Akademik makale ve final teslim paketi](https://github.com/hillalay/turkish-morph-uncertainty/issues/7) | Bulgularla tamamlanmış makale PDF'i, kaynakça ve tekrar üretim kılavuzu | Sonuç bölümleri ve kapanış için İP4 |
 
 İki kişi için paralel çalışma: İP1 sonrasında bir çalışma hattı İP2'nin model
 ölçümünü geliştirirken diğeri İP3'ün veri taslaklarını ve kaynak/yöntem yazımını

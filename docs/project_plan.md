@@ -270,17 +270,17 @@ Hilal çalışmaları yeni bir açık issue olarak tekrar listelenmez.
 
 | Paket | Bu plandaki kapsam | Önkoşul / kapanış koşulu |
 | --- | --- | --- |
-| İP1 — Araştırma protokolü ve başlangıç doğrulaması | A + B | Önkoşul yok; mevcut çalışmalara dayanır |
-| İP2 — Entropy ölçümü ve genişletilmiş pilot | C + D | İP1'in metrik/protokol kararları |
-| İP3 — Kontrollü ana veri seti | E | Tasarım için İP1; veri dondurma ve kapanış için İP2 pilotu |
-| İP4 — Ana deney ve istatistiksel analiz | F + G | İP2 ve İP3 |
-| İP5 — Akademik makale ve final teslim paketi | H | Erken yazım İP1 ile başlar; sonuçlar ve kapanış İP4'e bağlıdır |
+| [İP1 — Araştırma protokolü ve başlangıç doğrulaması](https://github.com/hillalay/turkish-morph-uncertainty/issues/3) | A + B | Önkoşul yok; mevcut çalışmalara dayanır |
+| [İP2 — Entropy ölçümü ve genişletilmiş pilot](https://github.com/hillalay/turkish-morph-uncertainty/issues/4) | C + D | İP1'in metrik/protokol kararları |
+| [İP3 — Kontrollü ana veri seti](https://github.com/hillalay/turkish-morph-uncertainty/issues/5) | E | Tasarım için İP1; veri dondurma ve kapanış için İP2 pilotu |
+| [İP4 — Ana deney ve istatistiksel analiz](https://github.com/hillalay/turkish-morph-uncertainty/issues/6) | F + G | İP2 ve İP3 |
+| [İP5 — Akademik makale ve final teslim paketi](https://github.com/hillalay/turkish-morph-uncertainty/issues/7) | H | Erken yazım İP1 ile başlar; sonuçlar ve kapanış İP4'e bağlıdır |
 
 İP1 sonrasında İP2 ve İP3'ün taslak işleri iki çalışma hattında ilerleyebilir.
 Makalenin giriş, ilgili çalışmalar ve yöntem bölümleri deney sonucu beklemez.
-GitHub issue gövdelerinde önkoşullar ve engellediği işler karşılıklı bağlantılarla
-tutulur. Bu bağlantılar GitHub'ın yerel dependency alanının kurulduğu anlamına
-gelmez; kullanılabilen entegrasyonun desteği ayrıca belirtilir.
+Önkoşullar ve engellediği işler issue gövdelerinde karşılıklı bağlantılarla ve
+GitHub'ın yerel dependency alanında kayıtlıdır. İP3 ve İP5 için bu ilişkiler
+nihai kabul/kapanış koşuludur; belgelenmiş erken işler paralel ilerleyebilir.
 
 Kişi ataması ve süreler ekipçe kararlaştırılır. Her pakette uygulayan kişinin
 yanında diğer ekip üyesinin sonuç incelemesi beklenir; mevcut insan onayları
