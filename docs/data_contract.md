@@ -312,7 +312,9 @@ sonuç doğrulayıcısından geçirmelidir.
 
 **Uygulama durumu:** Tokenizer hizalaması, sürümlü sonuç doğrulaması ve Nafie için
 teacher forcing ile `token_logprobs`/NLL hesabı mevcut. Model sabit revizyonda
-CUDA/FP16 yüklendi; beş gerçek pilot sonucu v2 doğrulamasından geçti. Sayısal
+CUDA/FP16 yüklendi; beş gerçek ilk pilot sonucu ve ardından 40 örneklik
+morfoloji baseline'ı v2 doğrulamasından geçti. İkinci deneyin kanıtı
+[baseline raporundadır](../experiments/experiment_001_nafie_morphology/experiment_report.md). Sayısal
 profil ve çalışma hataları ayrı çalışma raporunda tutulur; v2 sonuç şeması
 yalnız `alignment_error` durumunu desteklediğinden sayısal hatalar bu durumla
 karıştırılmaz. Ayrıntılar [token_nll.md](token_nll.md) belgesindedir.
@@ -370,11 +372,13 @@ Durum: Değerlendirilecek; Not Implemented. Mevcut en-az-bir-ek kuralı değişt
 4. Tokenizer hizalama politikası — ilk pilot tamamlandı
 İlk beş örnekte katı politika 0/5, boşluk dahil alternatif 5/5 PASS verdi.
 v1 korunur; v2'nin normatif kuralları ve 30–50 örneklik gelecek pilot prosedürü
-yukarıdaki Token Boundary Policy v2 bölümündedir. Geniş pilot henüz yapılmadı.
+yukarıdaki Token Boundary Policy v2 bölümündedir. Nafie için 40 örneklik
+morfoloji pilotunda 40/40 hizalama doğrulandı; bu sonuç başka tokenizer veya
+revizyonlar için başarı garantisi değildir. Bkz. [morfoloji pilotu](morphology_pilot.md).
 5. Metrik ve geliştirme takvimi
 Metrik / özellik	Amaç	Uygulama durumu
-affix_count ve ek türleri	Morfolojik bağımsız değişkenler	Veri sözleşmesinde tanımlı; gerçek morfoloji modülü henüz yok
-Token/subword sayısı	Tokenizer parçalanma etkisi	Hizalama kapısında hedef token konumları mevcut; model ölçümü henüz yok
+affix_count ve ek türleri	Morfolojik bağımsız değişkenler	Zeyrek adapter'ı ve ek sayımı uygulandı; 40 kayıt insan incelemesinde onaylandı
+Token/subword sayısı	Tokenizer parçalanma etkisi	Nafie'nin 40 örneklik baseline sonuçlarında ölçüldü
 word_nll	Hedef dizinin toplam negatif log olabilirliği	Nafie pilotunda teacher forcing ile uygulandı
 token_normalized_nll	Model içi token başına ortalama NLL	Nafie pilotunda teacher forcing ile uygulandı
 Token-level predictive entropy	Konum başına tüm sözlük dağılımının entropisi	Sonraki LLM Issue — planlandı

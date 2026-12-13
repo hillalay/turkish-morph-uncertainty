@@ -1,0 +1,122 @@
+{
+  "record_kind": "real_cuda_baseline_repeat",
+  "checked_at_utc": "2026-12-13T13:22:20.738208+00:00",
+  "experiment_directory": "experiments/experiment_001_repeat_2026_12_13_rtx4070",
+  "run_status": "error",
+  "overall_verification": "NEEDS_REVIEW",
+  "model_id": "nafie-ai/nafie-473M",
+  "model_revision": "20477766abe4ca9e5ef3ef8891164a346887bba8",
+  "gpu_health": {
+    "checked_at_utc": "2026-12-13T13:20:56.805119+00:00",
+    "torch": "2.14.1+cu126",
+    "cuda_runtime": "12.6",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+    "compute_capability": [
+      8,
+      9
+    ],
+    "gpu_free_bytes": 7388266496,
+    "gpu_total_bytes": 8585216000,
+    "cuda_tensor_sum": 14.0,
+    "free_disk_bytes": 14846935040
+  },
+  "regression_tests": {
+    "status": "PASS",
+    "tests_run": 116,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "duration_seconds": 9.724354699996184,
+    "executed_before_inference": true,
+    "environment": {
+      "pip": "25.2",
+      "setuptools": "78.1.0",
+      "jsonschema": "4.26.0",
+      "zeyrek": "0.1.3",
+      "nltk": "3.9.2",
+      "torch": "2.14.1+cu126",
+      "transformers": "5.22.1",
+      "tokenizers": "0.23.3",
+      "huggingface_hub": "2.4.0",
+      "safetensors": "0.8.0"
+    },
+    "temporary_directory": ".cache/verification_tmp",
+    "command": ".venv/Scripts/python.exe -B .cache/run_verification.py",
+    "discovery": "unittest.defaultTestLoader.discover(root / tests), verbosity=2"
+  },
+  "successful_count": 4,
+  "failed_count": 0,
+  "not_attempted_count": 36,
+  "validation": {
+    "exact_40_ids": false,
+    "alignment_ok_count": 4,
+    "v2_schema_valid_count": 4,
+    "sample_hash_match_count": 4,
+    "inputs_unchanged": true,
+    "csv_jsonl_equal": true,
+    "finite_valid_nll_count": 4
+  },
+  "protected_file_count": 57,
+  "changed_protected_files": [],
+  "historical_result_comparison": {
+    "tolerance": {
+      "abs_tol": 0.0001,
+      "rel_tol": 1e-05
+    },
+    "compared_count": 4,
+    "matching_count": 0,
+    "all_40_match": false,
+    "max_word_nll_absolute_delta": 0.002621173858642578,
+    "comparisons": [
+      {
+        "sample_id": "morph-v1-001",
+        "target": "geldim",
+        "status": "ok",
+        "token_count_equal": true,
+        "evaluation_config_equal": true,
+        "word_nll_delta": 0.002605438232421875,
+        "normalized_nll_delta": 0.002605438232421875,
+        "word_nll_within_tolerance": false,
+        "normalized_nll_within_tolerance": false,
+        "pass": false
+      },
+      {
+        "sample_id": "morph-v1-002",
+        "target": "geldik",
+        "status": "ok",
+        "token_count_equal": true,
+        "evaluation_config_equal": true,
+        "word_nll_delta": 0.002605438232421875,
+        "normalized_nll_delta": 0.002605438232421875,
+        "word_nll_within_tolerance": false,
+        "normalized_nll_within_tolerance": false,
+        "pass": false
+      },
+      {
+        "sample_id": "morph-v1-003",
+        "target": "gelmedim",
+        "status": "ok",
+        "token_count_equal": true,
+        "evaluation_config_equal": true,
+        "word_nll_delta": 0.0012853145599365234,
+        "normalized_nll_delta": 0.0006426572799682617,
+        "word_nll_within_tolerance": false,
+        "normalized_nll_within_tolerance": false,
+        "pass": false
+      },
+      {
+        "sample_id": "morph-v1-004",
+        "target": "gelmedik",
+        "status": "ok",
+        "token_count_equal": true,
+        "evaluation_config_equal": true,
+        "word_nll_delta": -0.002621173858642578,
+        "normalized_nll_delta": -0.001310586929321289,
+        "word_nll_within_tolerance": false,
+        "normalized_nll_within_tolerance": false,
+        "pass": false
+      }
+    ]
+  }
+}

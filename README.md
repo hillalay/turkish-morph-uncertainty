@@ -1,43 +1,254 @@
 # Turkish Morph Uncertainty
 
-## Veri sözleşmesi
+**Türkçede çekim eki sayısı ile dil modelinin tahmin belirsizliği arasındaki ilişki**
 
-Morfoloji ve LLM modülleri arasındaki ortak veri biçimi
-[`docs/data_contract.md`](docs/data_contract.md) içinde tanımlanır. Yeni veri kümeleri ve
-model sonuçları, ilgili JSON Schema dosyalarıyla birlikte `scripts/validate_dataset.py`
-kullanılarak doğrulanmalıdır.
+Bu README projenin yaşayan raporudur: araştırmanın gerekçesini, kullanılan yöntemi,
+tamamlanan çalışmaları, mevcut bulguları ve final teslimine kadar kalan işleri
+bir arada tutar. Öncelikli teslim anlaşılır ve tekrar üretilebilir bir proje
+raporudur. Ekip isterse bu içerik daha sonra akademik makale biçimine getirilebilir.
+13 Aralık açıklamasına göre tarih baskısı ve zorunlu makale şablonu yoktur.
 
-Kurulum ve test:
+## Ekip ve çalışma geçmişi
 
-```bash
-python -m pip install -e .
-python -m unittest discover -s tests -v
-```
+Proje **Hilal Ay ve Ceren (`cerentolunay`) tarafından iki kişilik bir ekip olarak**
+yürütülmektedir. Bu ortak planlama aşamasından önce repoda bulunan araştırma,
+morfoloji, veri hazırlama, model entegrasyonu, testler ve deney çalışmalarının
+**tamamı Hilal Ay'a aittir**. Aşağıdaki mevcut uygulama ve ilk deney sonuçları bu
+çalışmalara dayanır. Bundan sonraki geliştirme ve araştırma işleri ekipçe yürütülür;
+katkılar ilgili issue, commit ve raporlarda izlenir.
 
-```bash
-python scripts/validate_dataset.py dataset data/pilot/pilot_dataset.jsonl
-python scripts/validate_dataset.py results path/to/results.jsonl --dataset data/pilot/pilot_dataset.jsonl
-```
+Bu rapor 13 Aralık 2026 tarihinde mevcut kod ve kayıtlı deney çıktılarından
+hazırlanmıştır. Aşağıdaki model deney sonuçları Hilal'in arşivlenmiş baseline'ına
+aittir. Ortak çalışmanın ilk doğrulamasında **116/116 test geçti; atlanan yok**,
+40 örneklik veri ve arşiv sonuçları kontrol edildi. CUDA ortamı kuruldu; RTX 4070
+tekrarında ilk dört NLL değeri eski referans toleransını aştığından kalan 36 örnek
+çalıştırılmadı. Tam tekrar üretimi henüz doğrulanmadı. Ortam ve sınırlar
+[başlangıç doğrulamasında](docs/baseline_check.md), farklar
+[GPU tekrar raporunda](docs/gpu_baseline_repeat.md) kayıtlıdır.
+[10 kaynaklık literatür değerlendirmesi](docs/literature_review.md),
+[protokol v0.2](docs/research_protocol.md) ve giriş/ilgili çalışmalar/yöntem içeren
+[proje raporu taslağı](paper/outline.md) ekip incelemesine hazırdır. Bunlar ana
+deneyin veya ortak protokol kabulünün tamamlandığı anlamına gelmez.
 
-## Morfoloji pilotu — Sprint 1
+Kernel tanısı betiği ve hata güvenliği testleri eklendikten sonraki yerel test
+çalıştırması **119/119 başarılı, 0 atlanan** sonuç verdi. Bu sayı eski 116 test
+ile üç yeni tanı güvenliği testini kapsar; [tarihli test kaydı](docs/validation/issue3_tests_2026-12-13.json)
+gerçek model tekrarının yerine geçmez.
 
-Python 3.13.5 üzerinde Zeyrek 0.1.3 / NLTK 3.9.2 ile doğrulandı:
+## Özet: neden bu çalışmayı yapıyoruz?
+
+Türkçede aynı kök farklı çekim ekleriyle çok sayıda biçimde kullanılabilir:
+`gel+di+m`, `gel+me+di+m`, `ev+de`, `ev+ler+imiz+den`. Dil modeli bu biçimleri
+kendi tokenizer'ının belirlediği parçalara ayırır; bu parçalar dilbilgisel eklerle
+birebir örtüşmek zorunda değildir. Bu çalışma, çekim eki sayısı ile modelin
+tahmin davranışı arasındaki ilişkiyi, token parçalanması ve bağlamı da dikkate
+alarak incelemeyi amaçlar.
+
+**Temel araştırma sorusu:** Türkçe isim ve fiil çekimlerinde açık çekim eki
+sayısı ile modelin tahmin belirsizliği ve hedef biçimin şaşırtıcılığı nasıl
+ilişkilidir? Sözcük uzunluğu, token sayısı, kök ve bağlam dikkate alındığında
+gözlenen ilişki nasıl değişir?
+
+Ek sayısı morfolojik yapının sınırlı bir göstergesidir. Çalışma, tüm morfolojik
+karmaşıklığı tek bir sayıyla açıkladığını veya ek sayısının belirsizliğe neden
+olduğunu iddia etmez. İlişkinin yönü deney sonuçlarından belirlenecektir.
+
+## Kapsam ve ölçümler
+
+İlk deney kapsamı tek sözcüklü hedeflerde **basit fiil çekimleri** ve **isim durum
+ekleridir**. Mevcut veri en az bir açık çekim eki gerektirir; türetim zincirleri,
+ek-fiil, klitikler ve çok sözcüklü hedefler bu sürümde kapsam dışıdır. Sıfır ekli
+kontrol grubuna geçiş ayrıca deney ve şema tasarımı gerektirir.
+
+| Ölçüm | Ne anlatır? | Durum |
+| --- | --- | --- |
+| `affix_count` | Seçili morfolojik çözümlemedeki açık çekim eki sayısı | Uygulandı |
+| `token_count` | Ölçülen hedef dizisinin model tarafından kaç tokena ayrıldığı | Uygulandı |
+| `word_nll` | Ölçülen hedef token dizisinin toplam negatif log olabilirliği | Uygulandı |
+| `token_normalized_nll` | Aynı NLL'nin hedef token sayısına bölümü | Uygulandı |
+| Token başına predictive entropy | Her hedef konumunda tüm sonraki-token dağılımının belirsizliği | Planlandı |
+| Ortalama predictive entropy | Hedef token konumları boyunca entropy ortalaması; planlanan ana özet | Planlandı; pilotta bilgi değeri sınanacak |
+
+NLL, gerçekleşen hedefin ne kadar şaşırtıcı olduğunu; predictive entropy ise
+modelin olası devamlar arasında ne kadar kararsız olduğunu ölçer. Birbirlerinin
+yerine kullanılmazlar. Doğal logaritma kullanılır; birim nattır.
+
+## Nasıl çalışıyoruz? Adım adım yöntem
+
+1. **Bağlam ve hedef hazırlanır.** Her örnek `prefix` ve `target` içerir. Model
+   girdisi metin değiştirilmeden `prefix + target` olarak kurulur.
+2. **Gerçek morfolojik çözümlemeler alınır.** Zeyrek adapter'ı lemma, sözcük türü,
+   morfemler ve dilbilgisel özellikleri çıkarır. Alternatif analizler korunur;
+   bağlama uygun analiz açıkça seçilir ve insan tarafından incelenir.
+3. **Ek sayısı hesaplanır.** Seçili çözümlemede yüzeyde gerçekleşmiş bağlı çekim
+   segmentleri sayılır. Örneğin `geldim = gel+di+m` için 2 ek vardır. Sıfır
+   morfemler ve kökteki ses değişimleri ayrı ek sayılmaz.
+4. **Tokenizer sınırları doğrulanır.** İlk beş örnekte yalnız kelimeyi kapsayan
+   katı politika 0/5; baştaki boşluğu hedefe dahil eden politika 5/5 başarı
+   vermiştir. Mevcut `leading_space_in_target_v1` politikası tam metni koruyup
+   ölçülen aralığı açıkça kaydeder. Geniş morfoloji pilotunda hizalama 40/40'tır.
+5. **Hazır model üzerinde teacher forcing yapılır.** Nafie-473M, gerçek bağlam ve
+   hedef tokenlarıyla tek bir padding içermeyen dizi üzerinde değerlendirilir.
+   Her hedef tokenı kendinden önceki konumun logits dağılımından ölçülür.
+6. **NLL hesaplanır ve sonuç doğrulanır.** Hedef token log olasılıkları toplanır;
+   şema, kimlik, aralık ve sayısal tutarlılık kontrolleri çalıştırılır. Hizalama
+   hataları ve hesaplama hataları ayrı kaydedilir.
+7. **Entropy eklenecek ve pilot tekrarlanacak.** Her hedef konumunun tam sözlük
+   dağılımından entropy hesaplanacak, 40 örneklik mevcut veride sınanacaktır.
+8. **Kontrollü ana deney yapılacak.** Kök/bağlam grupları tasarlanıp veri
+   büyütülecek; isim ve fiiller ayrı incelenecek. Sonuçlar token sayısı ve sözcük
+   uzunluğu ile birlikte analiz edilerek akademik makaleye aktarılacaktır.
+
+**Ölçümün anlamı:** Mevcut NLL, kelimenin başındaki boşluk dahil seçilen hedef
+token yolunu ölçer. Yalnız boşluksuz kelimenin olasılığı veya aynı metni üreten
+tüm token yollarının toplam olasılığı değildir. Token sayısı ek sayısı değildir.
+
+**Entropy için kritik kontrol:** Aynı prefix altında ilk hedef tokenının
+dağılımı, hedef kelime değişse de aynıdır. Tek tokenlı hedefte ortalama entropy
+de bu değerdir. Dolayısıyla bu koşulda hedefin ek sayısına bağlı bir entropy farkı
+beklenmez. Sonraki tokenlar, bağlam değişiklikleri ve tokenizasyonun etkisi
+protokolde ayrıştırılacaktır; ortalama entropy sözcük düzeyindeki tüm olası
+çekimlerin ortak entropisi olarak yorumlanmayacaktır.
+
+## Hilal'in tamamladığı çalışmalar
+
+| Adım | Tamamlanan iş | Kod / kanıt |
+| --- | --- | --- |
+| 1 | Morfoloji ve model modülleri arasında veri sözleşmesi; sürümlü JSON şemaları ve doğrulayıcı | [Veri sözleşmesi](docs/data_contract.md), [şemalar](data/schema/), [doğrulayıcı](scripts/validate_dataset.py) |
+| 2 | Beş örneklik ilk tokenizer/forward/NLL pilotu ve hedef sınırı politikası | [Forward raporu](docs/nafie_forward_probe.md), [NLL belgesi](docs/token_nll.md), [hizalama kodu](src/turkish_llm_morphology/token_boundary.py) |
+| 3 | Gerçek Zeyrek analizlerine dayalı morfoloji adapter'ı, özellik çıkarımı ve ek sayımı | [Morfoloji modülü](src/turkish_llm_morphology/morphology/), [teknik açıklama](docs/morphology_pilot.md) |
+| 4 | 10 lemma × 4 biçimden 40 örneklik veri; 20 fiil, 20 isim; 79 alternatif analiz | [Canonical veri](data/pilot/morphology_pilot_dataset.jsonl), [ham analizler](data/pilot/morphology_pilot_analyses.jsonl) |
+| 5 | 40 kaydın tamamının bağlamsal insan incelemesi ve içerik hash'lerine bağlı onayları | [İnceleme listesi](docs/morphology_pilot_review.md), [onay manifesti](data/pilot/morphology_pilot_review.json) |
+| 6 | Sabit Nafie revizyonuyla NLL ölçümü, kalıcı sonuç kaydı ve deney metadata'sı | [NLL kodu](src/turkish_llm_morphology/token_nll.py), [deney betiği](scripts/run_morphology_baseline.py) |
+| 7 | 40 örneklik ilk baseline, kayıpsız CSV/JSONL çıktıları ve betimsel istatistikler | [Experiment 001](experiments/experiment_001_nafie_morphology/), [deney raporu](experiments/experiment_001_nafie_morphology/experiment_report.md) |
+| 8 | Veri, morfoloji, hizalama, NLL ve deney akışını kapsayan regresyon testleri | [Testler](tests/); deney raporunda 116 başarılı test kayıtlı |
+
+Morfoloji pilotunun ek sayısı dağılımı 1 ek için 17, 2 ek için 15, 3 ek için 8
+örnektir. 23 kayıtta birden fazla çözümleme bulunur; hiçbir alternatif analiz
+sessizce silinmemiştir. Onaylanan kayıt sayısı 40, bekleyen kayıt sayısı 0'dır.
+
+## Mevcut deney sonuçları
+
+24 Kasım 2026 tarihli kayıtlı baseline'da model
+`nafie-ai/nafie-473M`, model/tokenizer revizyonu
+`20477766abe4ca9e5ef3ef8891164a346887bba8` olarak sabittir.
+Tek dizilik CUDA/FP16 forward ve FP32 log-softmax kullanılmıştır.
+
+| Grup | Örnek sayısı | Ortalama toplam NLL | Ortalama token başına NLL |
+| --- | ---: | ---: | ---: |
+| Tümü | 40 | 8.214675 | 6.970266 |
+| İsim | 20 | 9.654618 | 8.676069 |
+| Fiil | 20 | 6.774732 | 5.264462 |
+| 1 ek | 17 | 8.710577 | 8.319856 |
+| 2 ek | 15 | 6.093759 | 5.636161 |
+| 3 ek | 8 | 11.137602 | 6.603831 |
+
+40/40 kaydın hizalama, v2 sonuç doğrulaması ve sonlu NLL kontrolleri başarılıdır;
+başarısız veya denenmemiş kayıt yoktur. Kaynak değerler, dağılımlar ve ortam
+bilgisi [deney raporunda](experiments/experiment_001_nafie_morphology/experiment_report.md)
+ve [metadata dosyasında](experiments/experiment_001_nafie_morphology/metadata.json)
+saklanmaktadır.
+
+Bu tablo **betimsel bir pilot bulgusudur**. Ek gruplarının kökleri, sözcük türleri,
+bağlamları ve token sayıları dengelenmiş bir ana deneyin yerini tutmaz. Entropy
+henüz ölçülmemiştir. Verilerden "ek arttıkça belirsizlik artar" sonucu çıkarılmamıştır.
+
+## Kalan işler ve iki kişilik çalışma düzeni
+
+Kalan çalışma beş iş paketiyle izlenir. Tamamlanmış Hilal çalışmalarını yeniden
+yapılacak iş olarak açmak yerine yeni paketlerde başlangıç kanıtı olarak kullanırız.
+Her pakette birden fazla alt görev, çıktı ve kabul koşulu bulunur. GitHub issue ve yerel bağımlılık bağlantıları aşağıdaki paketlerde kayıtlıdır.
+
+| Paket | Amaç ve teslim | Önkoşul |
+| --- | --- | --- |
+| [İP1 — Araştırma protokolü ve başlangıç doğrulaması](https://github.com/hillalay/turkish-morph-uncertainty/issues/3) | Literatür, mevcut ortam/sonuç kontrolü, metrik ve karşılaştırma kararları; makalenin giriş/yöntem iskeleti | Yok |
+| [İP2 — Entropy ölçümü ve genişletilmiş pilot](https://github.com/hillalay/turkish-morph-uncertainty/issues/4) | Sürümlü entropy çıktısı, testler ve mevcut 40 örnekte NLL+entropy pilotu | İP1'in metrik/protokol kararları |
+| [İP3 — Kontrollü ana veri seti](https://github.com/hillalay/turkish-morph-uncertainty/issues/5) | Kök/bağlam grupları, sürümlü veri ve insan incelemesi; veri sürümünün dondurulması | Tasarım için İP1; son kabul için İP2 pilotu |
+| [İP4 — Ana deney ve istatistiksel analiz](https://github.com/hillalay/turkish-morph-uncertainty/issues/6) | Doğrulanmış ana deney, tekrar üretilebilir tablo/grafikler ve sınırlılık incelemesi | İP2 ve İP3 |
+| [İP5 — Akademik makale ve final teslim paketi](https://github.com/hillalay/turkish-morph-uncertainty/issues/7) | Güncel hedef: bulgularla tamamlanmış proje raporu, kaynakça ve tekrar üretim kılavuzu; makale biçimi isteğe bağlı | Sonuç bölümleri ve kapanış için İP4 |
+
+İki kişi için paralel çalışma: İP1 sonrasında bir çalışma hattı İP2'nin model
+ölçümünü geliştirirken diğeri İP3'ün veri taslaklarını ve kaynak/yöntem yazımını
+ilerletebilir. İP3'ün nihai veri sürümü İP2 pilotu değerlendirilmeden dondurulmaz.
+İP5'in giriş, ilgili çalışmalar ve yöntem bölümleri erken başlar; final bulguları
+İP4 sonrasında yazılır. Paket sorumlusu ve karşı inceleyen kişi ekipçe belirlenir.
+
+Başlangıç veri bütçesi **200–300 onaylı örnek** olarak değerlendirilecek; sayı
+pilottan sonra kök çeşitliliği, grup dengesi ve inceleme kapasitesine göre
+kesinleşecektir. Bu sayı ders şartı veya istatistiksel yeterlilik garantisi değildir.
+İkinci model ana teslim tamamlandıktan sonra ele alınabilecek bir genişletmedir.
+
+Ayrıntılı alt görevler ve kabul koşulları [proje iş planındadır](docs/project_plan.md).
+Kullanıcı tarih baskısı olmadığını belirtti; çalışma kabul koşullarına göre ilerler.
+
+## Nasıl sonuçlar almayı öngörüyoruz?
+
+Beklenen çıktı, ek sayısı ile ölçümlerin ilişkisini kontrollü karşılaştırmalarla
+gösterebilen bir analizdir; ilişkinin yönü konusunda önceden verilmiş bir hüküm yoktur.
+
+| Olası bulgu | Nasıl yorumlayacağız? |
+| --- | --- |
+| Daha fazla ekle daha yüksek NLL/entropy gözlenmesi | Kök, bağlam, uzunluk ve tokenizasyon dikkate alındığında ilişkinin sürüp sürmediğini inceleyeceğiz. |
+| NLL ile entropy'nin farklı yönde değişmesi | Hedefin şaşırtıcılığı ile dağılım belirsizliğinin farklı özellikler olduğunu tartışacağız. |
+| Farkın token sayısı veya bağlamla birlikte açıklanması | Morfoloji ve tokenizasyonun katkılarını ayırabildiğimiz ölçüde raporlayacağız. |
+| Belirgin veya tutarlı bir ilişki bulunamaması | Belirsizlik aralıkları, veri kapsamı ve metrik sınırlılıklarıyla birlikte sonucu sunacağız. |
+
+Ana deneyde etki büyüklükleri, uygun belirsizlik aralıkları ve isim/fiil ayrımları
+raporlanacaktır. Aynı kök veya şablondan gelen örnekler bağımsız gözlem kabul
+edilmeyecektir. Yeterli grup yoksa istatistiksel iddialar betimsel düzeyde tutulur.
+Farklı tokenizerlarla elde edilen ham entropy veya token başına NLL değerleri
+doğrudan aynı ölçek kabul edilmez.
+
+## Kurulum ve tekrar üretim
+
+Paket Python 3.10 ve üzerini gerektirir. Morfoloji pilotunun kayıtlı doğrulama
+ortamı Python 3.13.5, Zeyrek 0.1.3 ve NLTK 3.9.2'dir. Mevcut `.venv` varsa
+yeniden oluşturmayın; yoksa ilk komutla oluşturun.
 
 ```powershell
+python -m venv .venv
 .venv/Scripts/python.exe -m pip install -e ".[morphology]"
-.venv/Scripts/python.exe scripts/build_dataset.py --check
-.venv/Scripts/python.exe scripts/validate_dataset.py dataset data/pilot/morphology_pilot_dataset.jsonl --morphology
 .venv/Scripts/python.exe -m unittest discover -s tests -v
+.venv/Scripts/python.exe scripts/build_dataset.py --check --require-reviewed
+.venv/Scripts/python.exe scripts/validate_dataset.py dataset data/pilot/morphology_pilot_dataset.jsonl --morphology
 ```
 
-Yeni canonical veri `data/pilot/morphology_pilot_dataset.jsonl`, kayıpsız CSV teslimi
-`data/pilot/pilot_dataset.csv` dosyasıdır. **40 kayıt teknik kontrollerden geçti;
-40 kayıt Hilal Ay tarafından insan incelemesinde onaylandı; bekleyen kayıt yok.** Mevcut beş örneklik `pilot_dataset.jsonl` ve
-Hilal'in inference hattı aynı kalır. JSON Schema dosyaları değiştirilmedi.
+Temel veri sözleşmesi için `python -m pip install -e .` yeterlidir; morfoloji
+extra'sı model çalışma ortamını kurmaz. PyTorch yoksa tensor testlerinin bir kısmı
+atlanabilir; test sayısı ve atlamalar birlikte kontrol edilmelidir.
 
-[Kullanım, ek sayımı ve sınırlamalar](docs/morphology_pilot.md) ile
-[40 örneklik insan inceleme listesi](docs/morphology_pilot_review.md) teslimin parçasıdır.
-İnsan onayı `data/pilot/morphology_pilot_review.json` içinde kayıt içeriğinin SHA-256
-özetiyle tutulur. `scripts/build_dataset.py --check --require-reviewed`, en az 30
-kayıt bulunmasını ve mevcut kayıtların tamamının açık insan onayını zorunlu kılar;
-40 onaylı kayıtla bu kontrol PASS sonucuyla doğrulanmıştır.
+Model deneyleri ayrıca CUDA uyumlu PyTorch/Transformers ortamı ve doğrulanmış
+Nafie snapshot'ının yerel önbellekte bulunmasını gerektirir. Mevcut yükleyici
+otomatik indirme veya CPU'ya geçiş yapmaz. Ayrıntılar [NLL belgesinde](docs/token_nll.md)
+ve [model yükleme raporundadır](docs/nafie_forward_probe.md).
+
+Hazır model ortamında 40 örneklik mevcut baseline'ı tekrar çalıştırmak için her
+seferinde yeni bir çıktı dizini seçin:
+
+```powershell
+$env:HF_HUB_OFFLINE = '1'
+$env:TRANSFORMERS_OFFLINE = '1'
+.venv/Scripts/python.exe -B scripts/run_morphology_baseline.py --output-dir experiments/experiment_001_repeat
+```
+
+Bu komut mevcut NLL baseline'ını çalıştırır; henüz entropy üretmez. Pilot veri
+`morphology_pilot_dataset.jsonl`, bunun kayıpsız CSV karşılığı `pilot_dataset.csv`
+dosyasıdır. Tarihsel `pilot_dataset.jsonl` ayrı, beş örneklik ilk pilottur.
+
+## Dosya rehberi ve final çıktısı
+
+| Konum | İçerik |
+| --- | --- |
+| `src/turkish_llm_morphology/` | Morfoloji, token hizalama, model yükleme ve NLL |
+| `scripts/` | Veri üretimi, doğrulama ve deney komutları; `analyze_results.py` henüz boş |
+| `data/pilot/` | Pilot veri, ham analizler ve insan onayları |
+| `data/schema/` | Veri ve model sonuç şemaları |
+| `experiments/experiment_001_nafie_morphology/` | İlk 40 örneklik baseline'ın sonuçları, metadata'sı ve raporu |
+| `tests/` | Mevcut otomatik kontroller |
+| `docs/` | Veri sözleşmesi, yöntem ayrıntıları ve [iş planı](docs/project_plan.md) |
+| `configs/` | Model/deney yapılandırmaları için ayrılmış, mevcut iki YAML dosyası boş |
+
+Final proje raporu; giriş, ilgili çalışmalar, veri ve yöntem, deneyler, bulgular,
+tartışma, sınırlılıklar, sonuç ve kaynakça bölümlerini içerecektir. Şu anki README
+proje durum raporudur; final makalesinin tamamlandığı anlamına gelmez. Literatür
+kaynakları ve makale taslağı İP1'de hazırlanıp çalışma boyunca güncellenecektir.
