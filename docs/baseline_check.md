@@ -7,9 +7,9 @@ ve [gerçek GPU tekrar denemesi](validation/gpu_baseline_2026-12-13.json).
 
 ## Sonuç ve sınır
 
-**Güncel test çalıştırması 119/119 başarılı; hata 0, atlanan 0.** İlk ortam
-kontrolündeki 116 teste tanı betiğinin üç hata güvenliği testi eklendi.
-[Güncel test kaydı](validation/issue3_tests_2026-12-13.json) önceki kontrolü
+**Güncel test çalıştırması 123/123 başarılı; hata 0, atlanan 0.** İlk ortam
+kontrolündeki 116 teste yedi tanı/karşılaştırma güvenliği testi eklendi.
+[Güncel test kaydı](validation/issue3_drift_tests_2026-12-13.json) önceki kontrolü
 yeniden etiketlemez. Mevcut 40 örneğin morfoloji/veri
 kontrolleri, insan onayı manifesti ve kayıtlı baseline çıktılarının tutarlılığı
 başarılıdır. `pip check` bozuk bağımlılık bildirmedi.
@@ -19,6 +19,10 @@ CUDA kurulumu tamamlandı ve doğrulanmış model RTX 4070 üzerinde çalıştı
 **0/4**: mutlak farklar yaklaşık **0,001285–0,002621 nat**. Bunlar mevcut
 `abs_tol=1e-4`, `rel_tol=1e-5` toleransını aştığından deney otomatik durdu;
 36 örnek denenmedi. **40 örneklik baseline tekrarı tamamlanmış değildir.**
+
+Sonraki ayrı tanı çalışmasında iki yeni Python sürecinin her birinde 40 ölçüm
+tamamlandı: yerel sonuçlar 40/40 aynı, eski arşiv toleransına uyan kayıt 0/40.
+Bu tanı ilk deneyi başarılı saymaz; ayrıntıları ve ayrı komutları GPU raporundadır.
 
 [Ayrıntılı GPU raporu](gpu_baseline_repeat.md) farkları ve tanı kontrolünü açıklar.
 Hilal'in kaynak kodu, verileri ve eski deneyini kapsayan 57 dosyanın bayt özetleri
@@ -55,7 +59,8 @@ doğrulandı. Gerçek CUDA tensor işlemi beklenen `14.0` sonucunu verdi.
 | Kontrol | Sonuç |
 | --- | --- |
 | İlk CUDA ortamı unittest kontrolü | 116 test, 0 hata/başarısızlık, 0 atlama; yaklaşık 9,72 sn |
-| Tanı güvenliği testleri dahil güncel unittest takımı | 119 test, 0 hata/başarısızlık, 0 atlama; yaklaşık 22,82 sn |
+| Tanı güvenliği testleri dahil önceki unittest takımı | 119 test, 0 hata/başarısızlık, 0 atlama; yaklaşık 22,82 sn |
+| Tam pilot fark karşılaştırması testleri dahil son unittest takımı | 123 test, 0 hata/başarısızlık, 0 atlama; yaklaşık 15,53 sn |
 | Gerçek Zeyrek veri üretim kontrolü | 40/40 şema ve morfoloji geçerli; dosyalar yeniden yazılmadı |
 | İnsan inceleme kabul kapısı | 40/40 kayıtlı onay geçerli; yeni insan onayı oluşturulmadı |
 | Pilot veri CSV/JSONL karşılaştırması | Eşit |

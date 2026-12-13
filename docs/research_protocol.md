@@ -1,4 +1,4 @@
-# Araştırma protokolü — inceleme adayı v0.2
+# Araştırma protokolü — inceleme adayı v0.3
 
 Tarih: 13 Aralık 2026. İlgili iş paketi: [İP1 / #3](https://github.com/hillalay/turkish-morph-uncertainty/issues/3).
 Durum: **ekip incelemesi ve pilot öncesi kararlar bekleniyor; ana deney protokolü
@@ -93,6 +93,26 @@ varsaymaz; hesaplama profili ve önceden belgelenmiş toleransla kontrol edilir.
   bu çiftlerin NLL karşılaştırmaları ayrı gösterilebilecek.
 - Pilot, 40 mevcut onaylı kayıttır. Ana entropy özetinin yetersizliği halinde
   gerekçeli protokol değişikliği ana veriyi dondurmadan önce kaydedilecek.
+
+### Mevcut pilotun tasarım tanısı
+
+[Salt okunur tasarım denetimi](validation/pilot_design_audit_2026-12-13.json),
+arşivdeki tokenizer sonuçlarından **31 tek tokenlı ve 9 iki tokenlı hedef**
+olduğunu gösterdi. Aynı lemma + POS + gerçekleşmiş prefix ile gruplanınca 32
+grup bulunuyor; bunların 26'sı tek kayıt içeriyor. Metin prefix'i aynı olan
+11 çift adayı var; bu sayı insan tarafından onaylanmış karşıtlık sayısı değildir.
+
+İsimlerde aynı kök + aynı prefix çift adayı yok. Diğer özellikleri eşit tutup
+yalnız olumlu/olumsuz karşıtlığı kurabilen fiil adayları dört çift: `geldim /
+gelmedim`, `geldik / gelmedik`, `gördüm / görmedim`, `gördük / görmedik`.
+Son iki çiftin iki üyesi de tek tokenlı. Aynı önceki tokenlar doğrulanırsa bu
+çiftlerin entropy'si matematiksel olarak hedef biçimini ayırt etmez; bu,
+entropy ölçülmüş olduğu anlamına gelmez.
+
+Bu bulgu Hilal'in mevcut pilotunun veri, hizalama ve NLL hattı için değerini
+değiştirmez. 40 kayıt İP2'de ölçüm tanısıdır; kontrollü ana veri yerine sunulmaz.
+İP3'te ortak bağlam ve önceden tanımlı karşıtlık kurallarının uygulanmasının
+gerekçesi artık yalnız öneri değil, mevcut verinin belgelenmiş kapsamıdır.
 
 ## Kontrollü ana veri tasarımı
 
@@ -196,12 +216,21 @@ dışındadır. Tolerans veya arşiv değerleri değiştirilmedi. Tam tekrar ür
 tamamlanmış sayılmaz; tanı çıktısının RTX 3060 ortamıyla karşılaştırılması ve
 gerekiyorsa önceden sürümlü bir hesaplama profili kararı açık iştir.
 
+Ek 40 kayıtlık tanıda iki ayrı süreçte bütün yerel sonuçlar eşleşti; arşiv
+toleransına uyan kayıt 0/40, en büyük word NLL farkı 0,0171191692 nat oldu.
+Bu tanı, başarısız eski referans kapısını geçilmiş saymaz. Gelecek deneylerde
+hangi donanım/profilin referans alınacağı ekip incelemesinde açıkça kararlaştırılacak;
+burada yeni kabul eşiği veya yeni referans tablosu uygulanmadı.
+
 ## Karar ve inceleme kaydı
 
 | Sürüm | Değişiklik | Durum |
 | --- | --- | --- |
 | v0.1 | Soru, metrik tanımları ve genel kontroller | İlk taslak |
 | v0.2 | Yakın çalışma konumu; entropy tanıları; çift/grup kuralları; 240 kayıt adayı; kök düzeyinde analiz ve dışlama önerisi; güncel ders bilgisi | Teknik inceleme adayı; ortak kabul yok |
+| v0.3 | 40 kayıtta iki süreçle sayısal fark tanısı ve mevcut pilotun çift/token kapsamı eklendi; metrik/analiz önerileri korunuyor | Teknik inceleme adayı; insan kabulü kaydedilmedi |
+
+Kısa inceleme formu ve karar başlıkları [protokol inceleme kaydındadır](protocol_review.md).
 
 Bu taslaktaki sayı ve yöntemler ana deney sonuçlarından seçilmedi; ana deney
 henüz yapılmadı. İki ekip üyesinin incelemesi, entropy pilotunun tanıları ve

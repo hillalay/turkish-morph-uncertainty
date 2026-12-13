@@ -26,14 +26,23 @@ tekrarında ilk dört NLL değeri eski referans toleransını aştığından kal
 [başlangıç doğrulamasında](docs/baseline_check.md), farklar
 [GPU tekrar raporunda](docs/gpu_baseline_repeat.md) kayıtlıdır.
 [10 kaynaklık literatür değerlendirmesi](docs/literature_review.md),
-[protokol v0.2](docs/research_protocol.md) ve giriş/ilgili çalışmalar/yöntem içeren
+[protokol v0.3](docs/research_protocol.md) ve giriş/ilgili çalışmalar/yöntem içeren
 [proje raporu taslağı](paper/outline.md) ekip incelemesine hazırdır. Bunlar ana
 deneyin veya ortak protokol kabulünün tamamlandığı anlamına gelmez.
 
-Kernel tanısı betiği ve hata güvenliği testleri eklendikten sonraki yerel test
-çalıştırması **119/119 başarılı, 0 atlanan** sonuç verdi. Bu sayı eski 116 test
-ile üç yeni tanı güvenliği testini kapsar; [tarihli test kaydı](docs/validation/issue3_tests_2026-12-13.json)
+Kernel ve sayısal fark tanısı testleri eklendikten sonraki güncel yerel test
+çalıştırması **123/123 başarılı, 0 atlanan** sonuç verdi. Bu sayı eski 116 test
+ile yedi yeni tanı güvenliği/karşılaştırma testini kapsar;
+[güncel test kaydı](docs/validation/issue3_drift_tests_2026-12-13.json)
 gerçek model tekrarının yerine geçmez.
+
+Ek sayısal tanıda 40 kaydın tamamı iki ayrı Python sürecinde yeniden ölçüldü:
+yerel sonuçlar **40/40 aynı**, eski arşiv toleransına uyan kayıt **0/40**.
+En büyük NLL farkı yaklaşık 0,0171 nat; bu tanı eski baseline kabulünü geçmez.
+[Pilot tasarım denetimi](docs/validation/pilot_design_audit_2026-12-13.json)
+31/40 hedefin tek tokenlı olduğunu ve isimlerde aynı kök/prefix çift adayı
+bulunmadığını gösterdi. Ana veri tasarımı bu sınırlılığı ele alacak;
+[protokol inceleme kaydı](docs/protocol_review.md) henüz ortak kabul içermiyor.
 
 ## Özet: neden bu çalışmayı yapıyoruz?
 

@@ -1,0 +1,531 @@
+{
+  "record_kind": "pilot_design_audit_not_entropy_results",
+  "checked_at_utc": "2026-12-13T14:01:35.237523+00:00",
+  "source_sha256": "963699f6c60b2eee57a2569bcbc87fa605b84f4ade0e5f0f3b5ece9eb37fa355",
+  "inputs_sha256": {
+    "data/pilot/morphology_pilot_dataset.jsonl": "e21b383439a6460aada00ed7275bca51cb57d15073580a3169d7b3f17ce39095",
+    "experiments/experiment_001_nafie_morphology/results.jsonl": "34ec8c9424342facc7a16f4e6b78b16723280f221ffb1ef99be1fa362b10c146"
+  },
+  "sample_count": 40,
+  "root_pos_count": 10,
+  "token_count_distribution": {
+    "1": 31,
+    "2": 9
+  },
+  "same_lemma_pos_prefix_group_count": 32,
+  "singleton_group_count": 26,
+  "same_prefix_candidate_pair_count": 11,
+  "different_affix_count_candidate_pairs": 9,
+  "single_single_candidate_pairs": 3,
+  "noun_same_prefix_candidate_pair_count": 0,
+  "negation_candidate_pair_count": 4,
+  "negation_candidates": [
+    {
+      "positive_id": "morph-v1-001",
+      "negative_id": "morph-v1-003",
+      "positive_target": "geldim",
+      "negative_target": "gelmedim",
+      "positive_token_count": 1,
+      "negative_token_count": 2,
+      "both_single_token": false
+    },
+    {
+      "positive_id": "morph-v1-002",
+      "negative_id": "morph-v1-004",
+      "positive_target": "geldik",
+      "negative_target": "gelmedik",
+      "positive_token_count": 1,
+      "negative_token_count": 2,
+      "both_single_token": false
+    },
+    {
+      "positive_id": "morph-v1-017",
+      "negative_id": "morph-v1-019",
+      "positive_target": "gördüm",
+      "negative_target": "görmedim",
+      "positive_token_count": 1,
+      "negative_token_count": 1,
+      "both_single_token": true
+    },
+    {
+      "positive_id": "morph-v1-018",
+      "negative_id": "morph-v1-020",
+      "positive_target": "gördük",
+      "negative_target": "görmedik",
+      "positive_token_count": 1,
+      "negative_token_count": 1,
+      "both_single_token": true
+    }
+  ],
+  "groups": [
+    {
+      "lemma": "gel",
+      "pos": "VERB",
+      "prefix": "Dün akşam eve ",
+      "samples": [
+        {
+          "sample_id": "morph-v1-001",
+          "target": "geldim",
+          "affix_count": 2,
+          "token_count": 1
+        },
+        {
+          "sample_id": "morph-v1-002",
+          "target": "geldik",
+          "affix_count": 2,
+          "token_count": 1
+        },
+        {
+          "sample_id": "morph-v1-003",
+          "target": "gelmedim",
+          "affix_count": 3,
+          "token_count": 2
+        },
+        {
+          "sample_id": "morph-v1-004",
+          "target": "gelmedik",
+          "affix_count": 3,
+          "token_count": 2
+        }
+      ]
+    },
+    {
+      "lemma": "git",
+      "pos": "VERB",
+      "prefix": "Dün erkenden okula ",
+      "samples": [
+        {
+          "sample_id": "morph-v1-005",
+          "target": "gittim",
+          "affix_count": 2,
+          "token_count": 1
+        },
+        {
+          "sample_id": "morph-v1-006",
+          "target": "gitmedik",
+          "affix_count": 3,
+          "token_count": 2
+        }
+      ]
+    },
+    {
+      "lemma": "git",
+      "pos": "VERB",
+      "prefix": "Şimdi birlikte okula ",
+      "samples": [
+        {
+          "sample_id": "morph-v1-007",
+          "target": "gidiyoruz",
+          "affix_count": 2,
+          "token_count": 1
+        }
+      ]
+    },
+    {
+      "lemma": "git",
+      "pos": "VERB",
+      "prefix": "Ali her sabah okula ",
+      "samples": [
+        {
+          "sample_id": "morph-v1-008",
+          "target": "gider",
+          "affix_count": 1,
+          "token_count": 1
+        }
+      ]
+    },
+    {
+      "lemma": "yaz",
+      "pos": "VERB",
+      "prefix": "Dün akşam uzun bir mektup ",
+      "samples": [
+        {
+          "sample_id": "morph-v1-009",
+          "target": "yazdım",
+          "affix_count": 2,
+          "token_count": 1
+        },
+        {
+          "sample_id": "morph-v1-010",
+          "target": "yazmadık",
+          "affix_count": 3,
+          "token_count": 2
+        }
+      ]
+    },
+    {
+      "lemma": "yaz",
+      "pos": "VERB",
+      "prefix": "Şimdi birlikte bir mektup ",
+      "samples": [
+        {
+          "sample_id": "morph-v1-011",
+          "target": "yazıyoruz",
+          "affix_count": 2,
+          "token_count": 1
+        }
+      ]
+    },
+    {
+      "lemma": "yaz",
+      "pos": "VERB",
+      "prefix": "Ayşe her hafta bir mektup ",
+      "samples": [
+        {
+          "sample_id": "morph-v1-012",
+          "target": "yazar",
+          "affix_count": 1,
+          "token_count": 1
+        }
+      ]
+    },
+    {
+      "lemma": "oku",
+      "pos": "VERB",
+      "prefix": "Dün akşam bu kitabı ",
+      "samples": [
+        {
+          "sample_id": "morph-v1-013",
+          "target": "okudum",
+          "affix_count": 2,
+          "token_count": 1
+        },
+        {
+          "sample_id": "morph-v1-014",
+          "target": "okumadık",
+          "affix_count": 3,
+          "token_count": 2
+        }
+      ]
+    },
+    {
+      "lemma": "oku",
+      "pos": "VERB",
+      "prefix": "Şimdi birlikte bu kitabı ",
+      "samples": [
+        {
+          "sample_id": "morph-v1-015",
+          "target": "okuyoruz",
+          "affix_count": 2,
+          "token_count": 1
+        }
+      ]
+    },
+    {
+      "lemma": "oku",
+      "pos": "VERB",
+      "prefix": "Yarın birlikte bu kitabı ",
+      "samples": [
+        {
+          "sample_id": "morph-v1-016",
+          "target": "okuyacağız",
+          "affix_count": 2,
+          "token_count": 2
+        }
+      ]
+    },
+    {
+      "lemma": "gör",
+      "pos": "VERB",
+      "prefix": "Dün parkta arkadaşımı ",
+      "samples": [
+        {
+          "sample_id": "morph-v1-017",
+          "target": "gördüm",
+          "affix_count": 2,
+          "token_count": 1
+        },
+        {
+          "sample_id": "morph-v1-019",
+          "target": "görmedim",
+          "affix_count": 3,
+          "token_count": 1
+        }
+      ]
+    },
+    {
+      "lemma": "gör",
+      "pos": "VERB",
+      "prefix": "Dün parkta arkadaşımızı ",
+      "samples": [
+        {
+          "sample_id": "morph-v1-018",
+          "target": "gördük",
+          "affix_count": 2,
+          "token_count": 1
+        },
+        {
+          "sample_id": "morph-v1-020",
+          "target": "görmedik",
+          "affix_count": 3,
+          "token_count": 1
+        }
+      ]
+    },
+    {
+      "lemma": "ev",
+      "pos": "NOUN",
+      "prefix": "Dün akşam erkenden döndüm ",
+      "samples": [
+        {
+          "sample_id": "morph-v1-021",
+          "target": "eve",
+          "affix_count": 1,
+          "token_count": 1
+        }
+      ]
+    },
+    {
+      "lemma": "ev",
+      "pos": "NOUN",
+      "prefix": "Dün akşam birlikte yemek yedik ",
+      "samples": [
+        {
+          "sample_id": "morph-v1-022",
+          "target": "evde",
+          "affix_count": 1,
+          "token_count": 1
+        }
+      ]
+    },
+    {
+      "lemma": "ev",
+      "pos": "NOUN",
+      "prefix": "Bu sabah erkenden çıktım ",
+      "samples": [
+        {
+          "sample_id": "morph-v1-023",
+          "target": "evden",
+          "affix_count": 1,
+          "token_count": 1
+        }
+      ]
+    },
+    {
+      "lemma": "ev",
+      "pos": "NOUN",
+      "prefix": "Taşınırken eşyaları çıkardık ",
+      "samples": [
+        {
+          "sample_id": "morph-v1-024",
+          "target": "evlerimizden",
+          "affix_count": 3,
+          "token_count": 2
+        }
+      ]
+    },
+    {
+      "lemma": "kitap",
+      "pos": "NOUN",
+      "prefix": "Sonunda bitirdim bu uzun ",
+      "samples": [
+        {
+          "sample_id": "morph-v1-025",
+          "target": "kitabı",
+          "affix_count": 1,
+          "token_count": 1
+        }
+      ]
+    },
+    {
+      "lemma": "kitap",
+      "pos": "NOUN",
+      "prefix": "Aradığım bilgiyi buldum bu ",
+      "samples": [
+        {
+          "sample_id": "morph-v1-026",
+          "target": "kitapta",
+          "affix_count": 1,
+          "token_count": 1
+        }
+      ]
+    },
+    {
+      "lemma": "kitap",
+      "pos": "NOUN",
+      "prefix": "Bu bilgiyi öğrendim aynı ",
+      "samples": [
+        {
+          "sample_id": "morph-v1-027",
+          "target": "kitaptan",
+          "affix_count": 1,
+          "token_count": 1
+        }
+      ]
+    },
+    {
+      "lemma": "kitap",
+      "pos": "NOUN",
+      "prefix": "Yeni kapaklar hazırladık bu ",
+      "samples": [
+        {
+          "sample_id": "morph-v1-028",
+          "target": "kitaplara",
+          "affix_count": 2,
+          "token_count": 1
+        }
+      ]
+    },
+    {
+      "lemma": "okul",
+      "pos": "NOUN",
+      "prefix": "Çocuklar her sabah yürüyerek gider ",
+      "samples": [
+        {
+          "sample_id": "morph-v1-029",
+          "target": "okula",
+          "affix_count": 1,
+          "token_count": 1
+        }
+      ]
+    },
+    {
+      "lemma": "okul",
+      "pos": "NOUN",
+      "prefix": "Öğrenciler bugün birlikte çalıştı ",
+      "samples": [
+        {
+          "sample_id": "morph-v1-030",
+          "target": "okulda",
+          "affix_count": 1,
+          "token_count": 1
+        }
+      ]
+    },
+    {
+      "lemma": "okul",
+      "pos": "NOUN",
+      "prefix": "Öğretmenler az önce ayrıldı ",
+      "samples": [
+        {
+          "sample_id": "morph-v1-031",
+          "target": "okuldan",
+          "affix_count": 1,
+          "token_count": 1
+        }
+      ]
+    },
+    {
+      "lemma": "okul",
+      "pos": "NOUN",
+      "prefix": "Yeni kitaplar gönderildi bütün ",
+      "samples": [
+        {
+          "sample_id": "morph-v1-032",
+          "target": "okullara",
+          "affix_count": 2,
+          "token_count": 1
+        }
+      ]
+    },
+    {
+      "lemma": "çocuk",
+      "pos": "NOUN",
+      "prefix": "Bahçede oynarken gördüm bu ",
+      "samples": [
+        {
+          "sample_id": "morph-v1-033",
+          "target": "çocuğu",
+          "affix_count": 1,
+          "token_count": 1
+        }
+      ]
+    },
+    {
+      "lemma": "çocuk",
+      "pos": "NOUN",
+      "prefix": "Bu yeteneği fark ettim o ",
+      "samples": [
+        {
+          "sample_id": "morph-v1-034",
+          "target": "çocukta",
+          "affix_count": 1,
+          "token_count": 1
+        }
+      ]
+    },
+    {
+      "lemma": "çocuk",
+      "pos": "NOUN",
+      "prefix": "Bu güzel haberi duydum o ",
+      "samples": [
+        {
+          "sample_id": "morph-v1-035",
+          "target": "çocuktan",
+          "affix_count": 1,
+          "token_count": 1
+        }
+      ]
+    },
+    {
+      "lemma": "çocuk",
+      "pos": "NOUN",
+      "prefix": "Renkli kalemler dağıttık bütün ",
+      "samples": [
+        {
+          "sample_id": "morph-v1-036",
+          "target": "çocuklara",
+          "affix_count": 2,
+          "token_count": 1
+        }
+      ]
+    },
+    {
+      "lemma": "araba",
+      "pos": "NOUN",
+      "prefix": "Bu sabah dikkatle yıkadım ",
+      "samples": [
+        {
+          "sample_id": "morph-v1-037",
+          "target": "arabayı",
+          "affix_count": 1,
+          "token_count": 1
+        }
+      ]
+    },
+    {
+      "lemma": "araba",
+      "pos": "NOUN",
+      "prefix": "Anahtarları unuttum ",
+      "samples": [
+        {
+          "sample_id": "morph-v1-038",
+          "target": "arabada",
+          "affix_count": 1,
+          "token_count": 1
+        }
+      ]
+    },
+    {
+      "lemma": "araba",
+      "pos": "NOUN",
+      "prefix": "Eşyaları dikkatle indirdik ",
+      "samples": [
+        {
+          "sample_id": "morph-v1-039",
+          "target": "arabadan",
+          "affix_count": 1,
+          "token_count": 2
+        }
+      ]
+    },
+    {
+      "lemma": "araba",
+      "pos": "NOUN",
+      "prefix": "Yeni lastikler takıldı bütün ",
+      "samples": [
+        {
+          "sample_id": "morph-v1-040",
+          "target": "arabalara",
+          "affix_count": 2,
+          "token_count": 2
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "Pair candidates are grouped by text prefix; this is not new human approval or proof of token-prefix identity.",
+    "No predictive entropy was computed; equal-first-distribution implications are mathematical checks for the future entropy pilot.",
+    "Existing approved pilot data and archived results are read only."
+  ]
+}

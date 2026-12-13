@@ -1,0 +1,87 @@
+{
+  "record_kind": "full_pilot_drift_characterization_not_baseline_acceptance",
+  "status": "diagnostic_computed",
+  "started_at_utc": "2026-12-13T13:59:16.934840+00:00",
+  "command": [
+    "C:\\Users\\VICTUS\\REPOS\\turkish-morph-uncertainty\\.venv\\Scripts\\python.exe",
+    "scripts/characterize_baseline_drift.py",
+    "measure",
+    "--output-dir",
+    "experiments/baseline_drift_2026_12_13_rtx4070/run_a"
+  ],
+  "source_sha256": "ef0c252a3d4ef6f7e6a2a880327d4da8e6a8c8685e441a3142858cd2e148e41e",
+  "model_id": "nafie-ai/nafie-473M",
+  "model_revision": "20477766abe4ca9e5ef3ef8891164a346887bba8",
+  "historical_reference_tolerance": {
+    "abs_tol": 0.0001,
+    "rel_tol": 1e-05
+  },
+  "historical_gate_waived": false,
+  "purpose": "Quantify numerical drift and local repeatability; original baseline runner and its first-four gate are unchanged.",
+  "protected_sha256_before": {
+    "data/pilot/morphology_pilot_dataset.jsonl": "e21b383439a6460aada00ed7275bca51cb57d15073580a3169d7b3f17ce39095",
+    "data/pilot/morphology_pilot_review.json": "63f0c9e77fd354ca88c2d7ce8bf4ca1882577b07f0c18e0bfd7f0919349ec147",
+    "data/pilot/morphology_pilot_analyses.jsonl": "561c2edd6e38a03226a4e6c49e2a2fdb8f01b4e3dbd2fcabc992c977b8969136",
+    "experiments/experiment_001_nafie_morphology/experiment_report.md": "0b1ab42b3a83c400d41d3416adc42e2cae76b1536012e4fe020df2e097facf73",
+    "experiments/experiment_001_nafie_morphology/metadata.json": "9986cf7c0fdaa834b014b6beb14b4b74a3ca868c6a0330cfbe8389a455673492",
+    "experiments/experiment_001_nafie_morphology/results.csv": "efc2729469ae0ea11b93eb82374b7e298137dd96583b52d92197c4e33cb08b01",
+    "experiments/experiment_001_nafie_morphology/results.jsonl": "34ec8c9424342facc7a16f4e6b78b16723280f221ffb1ef99be1fa362b10c146",
+    "scripts/run_morphology_baseline.py": "4d90d69504d50c66f42851f14047216a59e4ff656dfb80c3f441008791334e94",
+    "src/turkish_llm_morphology/token_boundary.py": "ba00f879e89a1210504d702a0e0347b3c4600f0cdab5bd26d1d40989846ca59c",
+    "src/turkish_llm_morphology/token_nll.py": "1d0c3c3231dff7bbe9a4e6b9148922f5475a010e723cb82c26ac1fb4082c9eee",
+    "src/turkish_llm_morphology/__init__.py": "156e91a3a2ea19ff2ff1cb9af4b3e9923b4f6dd342848080d5ce86fb1057f674",
+    "src/turkish_llm_morphology/models/nafie.py": "1a6b57d5c785efd0ef6c4174c611a623b89a3d3331beaf795926e2b231e5f4c8",
+    "src/turkish_llm_morphology/models/__init__.py": "f84383d880d15cbdd713ac32bb3b0d8fb251212f26e67f1cb6dfb0deed84d6d5",
+    "src/turkish_llm_morphology/morphology/affix_counter.py": "36d239a6478faf2bb5c89505e1aab351b2650b049aed0dab6f22af352b88b4bd",
+    "src/turkish_llm_morphology/morphology/analyzer.py": "93d0d2bd858451c906dd839fecb83573bdaa64c2cd7cf999177cd47558a4c124",
+    "src/turkish_llm_morphology/morphology/dataset.py": "3a32a92f9cd60fb5d0a7219967abc262686ca8bb84446541453f1e03de09f490",
+    "src/turkish_llm_morphology/morphology/feature_extractor.py": "9bce673d44086087c054d93de5837983aa8290e07d07bcdbfb39832dbc79229c",
+    "src/turkish_llm_morphology/morphology/__init__.py": "0c663f01afa2606dec1d31a71a4a92fe88a4de46b87b83b1c6f70afee8bde3b9"
+  },
+  "successful_count": 40,
+  "environment": {
+    "python": "3.13.9",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.14.1+cu126",
+    "transformers": "5.22.1",
+    "tokenizers": "0.23.3",
+    "huggingface_hub": "2.4.0",
+    "safetensors": "0.8.0",
+    "cuda_runtime": "12.6"
+  },
+  "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "torch_build": "PyTorch built with:\n  - C++ Version: 202002\n  - MSVC 194234444\n  - Intel(R) oneAPI Math Kernel Library Version 2026.1-Product Build 20260612 for Intel(R) 64 architecture applications\n  - Intel(R) MKL-DNN v3.12.0 (Git Hash 80afa71049cd69a3df32adcccb623b12cd7baa22)\n  - OpenMP 2019\n  - LAPACK is enabled (usually provided by MKL)\n  - CPU capability usage: AVX512\n  - CUDA Runtime 12.6\n  - NVCC architecture flags: -gencode;arch=compute_50,code=sm_50;-gencode;arch=compute_60,code=sm_60;-gencode;arch=compute_61,code=sm_61;-gencode;arch=compute_70,code=sm_70;-gencode;arch=compute_75,code=sm_75;-gencode;arch=compute_80,code=sm_80;-gencode;arch=compute_86,code=sm_86;-gencode;arch=compute_90,code=sm_90\n  - CuDNN 91.0.2  (built against CUDA 12.9)\n  - Magma 2.5.4\n  - Build settings: BLAS_INFO=mkl, BUILD_TYPE=Release, COMMIT_SHA=5c4886908584029761b579af026dcfb627c84070, CUDA_FLAGS= -DLIBCUDACXX_ENABLE_SIMPLIFIED_COMPLEX_OPERATIONS -Xcompiler /Zc:__cplusplus -Xcompiler /Zc:preprocessor -Xcompiler /w -w -Xcompiler /FS -Xfatbin -compress-all -DONNX_NAMESPACE=onnx_torch --use-local-env -gencode arch=compute_50,code=sm_50 -gencode arch=compute_60,code=sm_60 -gencode arch=compute_61,code=sm_61 -gencode arch=compute_70,code=sm_70 -gencode arch=compute_75,code=sm_75 -gencode arch=compute_80,code=sm_80 -gencode arch=compute_86,code=sm_86 -gencode arch=compute_90,code=sm_90 -Xcudafe --diag_suppress=cc_clobber_ignored,--diag_suppress=field_without_dll_interface,--diag_suppress=base_class_has_different_dll_interface,--diag_suppress=dll_interface_conflict_none_assumed,--diag_suppress=dll_interface_conflict_dllexport_assumed,--diag_suppress=bad_friend_decl --Werror cross-execution-space-call --no-host-device-move-forward --expt-relaxed-constexpr --expt-extended-lambda -Xfatbin -compress-all -Xcompiler=/wd4819,/wd4503,/wd4190,/wd4244,/wd4251,/wd4275,/wd4522 -Wno-deprecated-gpu-targets --expt-extended-lambda -DCUB_WRAPPED_NAMESPACE=at_cuda_detail -DDISABLE_CUSPARSE_DEPRECATED -DCUDA_HAS_FP16=1 -D__CUDA_NO_HALF_OPERATORS__ -D__CUDA_NO_HALF_CONVERSIONS__ -D__CUDA_NO_HALF2_OPERATORS__ -D__CUDA_NO_BFLOAT16_CONVERSIONS__, CUDA_VERSION=12.6, CUDNN_VERSION=9.10.2, CXX_COMPILER=C:/actions-runner/_work/pytorch/pytorch/.ci/pytorch/windows/tmp_bin/sccache-cl.exe, CXX_FLAGS=/DWIN32 /D_WINDOWS /EHsc /Zc:__cplusplus /bigobj /FS /utf-8 -DUSE_PTHREADPOOL -DNDEBUG -DUSE_KINETO -DHAS_CUPTI -DSYMBOLICATE_MOBILE_DEBUG_HANDLE /wd4624 /wd4068 /wd4067 /wd4267 /wd4661 /wd4717 /wd4244 /wd4804 /wd4273, LAPACK_INFO=mkl, PERF_WITH_AVX=1, PERF_WITH_AVX2=1, TORCH_VERSION=2.14.1, USE_CUDA=1, USE_CUDNN=ON, USE_CUSPARSELT=OFF, USE_GFLAGS=OFF, USE_GLOG=OFF, USE_GLOO=ON, USE_HIPSPARSELT=OFF, USE_MKL=ON, USE_MKLDNN=ON, USE_MPI=OFF, USE_NCCL=OFF, USE_NNPACK=OFF, USE_OPENMP=ON, USE_ROCM=OFF, USE_ROCM_KERNEL_ASSERT=OFF, USE_XCCL=OFF, USE_XPU=OFF, \n",
+  "compute_settings": {
+    "profile": "single_cuda_fp16_logsoftmax_fp32_v1",
+    "batch_size": 1,
+    "fp16_reduced_precision_reduction": true,
+    "math_sdp_fp16_bf16_reduction": false,
+    "deterministic_algorithms": false,
+    "cudnn_deterministic": false,
+    "cudnn_version": 91002,
+    "flash_sdp_enabled": true,
+    "efficient_sdp_enabled": true,
+    "math_sdp_enabled": true,
+    "cudnn_sdp_enabled": true
+  },
+  "loading": {
+    "verified_sha256": {
+      "configuration_nafie.py": "5e504f0db6380cc3f1a9a216d5939505a617911deb8bdd9a4433e2a9beb033f9",
+      "modeling_nafie.py": "6ca6801bfe72db3b53388dad055e8362afe129e4465046eb01359caf29480120",
+      "config.json": "fd9518bb374c5495f86c76fb8f1c844ec8bab7806de09a00d6f2273e2e47f5a9",
+      "generation_config.json": "2a72d248d738a6f4650e95f8f84ca0d29244647f7f2487b33ac7a65b64edbcdb",
+      "tokenizer.json": "01125b1e34c915563546552555283a7fd183a522b66f856e8a9cebf0ab70b42a",
+      "tokenizer_config.json": "a1a584f73974811f7eff57a83203e499bf54186ed49f0897b50b32700c5ce183",
+      "model.safetensors": "3e5089e03079b26a1836b355189eceb158daefe2a1248043b5bfd8226ce3f963"
+    },
+    "loading_info": {
+      "missing_keys": [],
+      "unexpected_keys": [],
+      "mismatched_keys": [],
+      "error_msgs": []
+    }
+  },
+  "results_sha256": "5b96f313b088697f885a31df6a459c1e4816d059844bca809d3b2b9c8e057ad2",
+  "changed_protected_files": [],
+  "finished_at_utc": "2026-12-13T14:00:04.521668+00:00"
+}

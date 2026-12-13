@@ -120,6 +120,12 @@ doğrulandı. Gerçek GPU tekrarında ilk dört NLL hesabı başarılı, eski re
 karşılaştırma 0/4; kalan 36 örnek çalıştırılmadı. A4 sayısal farkın giderilmesi ve
 tam tekrar için açıktır; tolerans ve eski dosyalar değiştirilmedi.
 
+Sonraki ayrı tanıda iki Python sürecinde 40'ar kayıt ölçüldü. Yerel sonuçlar
+40/40 aynı; arşiv toleransına uyan kayıt 0/40, en büyük word NLL farkı
+0,0171191692 nat. Yerel kararlılık doğrulandı; eski referans kabulü verilmedi.
+Güncel test takımı 123/123 başarılıdır. [Pilot tasarım denetimi](validation/pilot_design_audit_2026-12-13.json)
+31 tek tokenlı hedefi ve isimlerde aynı kök/prefix çift adayı olmadığını kaydeder.
+
 ### B — Literatürü ve deney protokolünü netleştir
 
 - [ ] B1. Konu onayı, grup üyeleri, final tarihi ve varsa teslim şablonunu kaydet.
@@ -145,7 +151,7 @@ tam tekrar için açıktır; tolerans ve eski dosyalar değiştirilmedi.
 
 13 Aralık güncellemesi: B2 başlangıç taraması 10 birincil kaynağı kapsar; bazı
 ayrıntılı okumalar açıkça bekliyor. B3–B8'in yazılı teknik tasarımı
-[protokol v0.2](research_protocol.md) içindedir. İşaretler bu tanımların yazıldığını
+[protokol v0.3](research_protocol.md) içindedir. İşaretler bu tanımların yazıldığını
 gösterir; iki ekip üyesinin protokol kabulü veya uygulamanın tamamlandığı anlamına
 gelmez. B1 için tarih baskısı ve zorunlu şablon olmadığı kaydedildi; konu onay
 kaydı paylaşılmadı. **B aşaması ortak inceleme bitmeden kapanmaz.**
@@ -321,7 +327,7 @@ korunur, yeni onaylar yalnız gerçek incelemeyle kaydedilir.
 
 Yerel ilerleme: [başlangıç doğrulaması](baseline_check.md),
 [10 kaynaklık literatür değerlendirmesi](literature_review.md),
-[protokol v0.2](research_protocol.md) ve [proje raporu taslağı](../paper/outline.md).
+[protokol v0.3](research_protocol.md) ve [proje raporu taslağı](../paper/outline.md).
 Kaynakların ayrıntılı yöntem incelemesi ve protokol kabulü henüz tamamlanmadı;
 taslak hazırlanması B aşamasının kapandığı anlamına gelmez.
 
@@ -329,10 +335,10 @@ taslak hazırlanması B aşamasının kapandığı anlamına gelmez.
 
 | Alt görev | Durum | Kanıt / kalan iş |
 | --- | --- | --- |
-| Ortam, GPU ve mevcut testler | Tamamlandı | [Başlangıç kontrolü](baseline_check.md); CUDA çalışıyor, 116 mevcut + 3 yeni test = 119 test geçti |
-| Veri, insan onayları ve baseline | Kısmi | 40 arşiv kaydı geçerli; gerçek GPU tekrarının ilk 4 referansı tolerans dışında |
+| Ortam, GPU ve mevcut testler | Tamamlandı | [Başlangıç kontrolü](baseline_check.md); CUDA çalışıyor, 116 mevcut + 7 yeni test = 123 test geçti |
+| Veri, insan onayları ve baseline | Kısmi | 40 arşiv kaydı geçerli; ayrı tanıda yerel 40/40 eşleşti, arşiv toleransında 0/40 |
 | Başlangıç literatürü | İlk kapsam tamamlandı | 10 kaynak, seçili PDF bölümleri ve yakın Türkçe çalışma; eksik okumalar matriste listeli |
-| Soru ve metrik tanımları | Yazıldı, incelemede | v0.2; entropy henüz kodlanmadı |
+| Soru ve metrik tanımları | Yazıldı, incelemede | v0.3; entropy henüz kodlanmadı |
 | İlk-token ve tek/çok token yorumu | Yazıldı, incelemede | Matematiksel eşitlik ve sayısal kontrol ayrıldı |
 | Kök/bağlam grupları ve kontrol değişkenleri | Yazıldı, incelemede | Çift kuralları ve örnekler; 240 kayıt yalnız tasarım adayı |
 | Sıfır ek, dışlama ve bağımlı gözlem analizi | Yazıldı, incelemede | Sıfır ek kapsam dışı; kök düzeyinde özet ve bootstrap önerisi |
@@ -340,6 +346,7 @@ taslak hazırlanması B aşamasının kapandığı anlamına gelmez.
 
 Yerel kayıt GitHub issue kutularının güncellendiği anlamına gelmez. İP1 kapanışı
 için GPU tekrar farkı, gerekli kaynak okumaları ve Hilal/Ceren inceleme kaydı açık.
+İncelemeye sunulan kararlar [kısa inceleme formunda](protocol_review.md) bir aradadır.
 
 Her aşama sonunda bu belgedeki kutular gerçek kontrol çıktısına göre güncellenir.
 Çalıştırılmamış kontrol veya yapılmamış insan incelemesi tamamlandı sayılmaz.

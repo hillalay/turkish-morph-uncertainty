@@ -4,6 +4,10 @@ Tarih: **13 Aralık 2026**. Durum: **CUDA hazır, tam tekrar üretimi doğrulanm
 İlgili görev [İP1 / #3](https://github.com/hillalay/turkish-morph-uncertainty/issues/3),
 iş planındaki A4 maddesidir.
 
+Ek tanı güncellemesi: **iki ayrı Python işleminde 40/40 yerel sonuç eşleşti**.
+Eski arşivle karşılaştırma halen **0/40 tolerans içinde**. Bu ek çalışma,
+ilk dört referans kapısında duran özgün deneyin başarılı sayılması değildir.
+
 ## Kurulum ve çalışan kontroller
 
 Kullanıcı disk alanı açtıktan sonra kurulum öncesinde yaklaşık 21,1 GB boş alan
@@ -120,3 +124,45 @@ $env:HF_MODULES_CACHE = Join-Path (Get-Location) '.cache/huggingface/modules'
 
 Bu komut ilk dört referans kapısını korur ve mevcut dizinlerin üzerine yazmaz.
 Tam tekrar üretimi ve A4 kabulü, bütün 40 kaydın doğrulanmasını gerektirir.
+
+## 40 kayıtta iki ayrı süreçle farkın karakterizasyonu
+
+İlk dört referansın başarısızlığı araştırıldıktan sonra, farkın bütün pilottaki
+boyutunu görmek için ayrı bir **tanı** betiği kullanıldı. Özgün baseline betiği,
+ilk dört referans kapısı ve arşiv dosyaları değiştirilmedi. Bu tanı kabul testini
+geçmiş bir baseline olarak etiketlenmez.
+
+[Karşılaştırma kaydı](../experiments/baseline_drift_2026_12_13_rtx4070/comparison.json),
+[ilk çalıştırma](../experiments/baseline_drift_2026_12_13_rtx4070/run_a/metadata.json)
+ve [ikinci çalıştırma](../experiments/baseline_drift_2026_12_13_rtx4070/run_b/metadata.json)
+ayrı saklanır. Model her süreçte yeniden yüklendi; aynı revizyon, paketler,
+ölçüm politikası ve varsayılan hesaplama ayarları kullanıldı.
+
+| Kontrol | Sonuç |
+| --- | --- |
+| Başarılı ölçüm | Her süreçte 40/40 |
+| İki yerel sonuç yükünün tam eşitliği | 40/40; JSONL SHA-256 değerleri de aynı |
+| Kayıt içeriği, hedef, token sayısı, hizalama ve yapılandırma eşitliği | Arşiv ve iki yeni çalıştırmada 40/40 |
+| Eski NLL toleransında eşleşen kayıt | 0/40 |
+| Eski arşive göre en büyük mutlak word NLL farkı | 0,0171191692 nat; `morph-v1-023` |
+| Mutlak word NLL farklarının ortalaması | 0,0038843406 nat |
+| İşaretli farkların ortalaması | +0,0010640753 nat |
+
+Ortalama farkın küçük olması tekil kayıtlardaki başarısız karşılaştırmaları
+ortadan kaldırmaz. İki yerel çalıştırmanın eşleşmesi de farklı donanım/yazılım
+koşullarında eşitlik garantisi değildir. Kök neden halen kesinleşmedi; bu tanı
+farkın kapsamını ve bu makinedeki iki çalıştırmanın tekrarlanabilirliğini kaydeder.
+
+Tekrar üretmek için üç komutu sırayla, kullanılmamış çıktı yollarıyla çalıştırın:
+
+```powershell
+.venv/Scripts/python.exe -B scripts/characterize_baseline_drift.py measure --output-dir experiments/drift_new/run_a
+.venv/Scripts/python.exe -B scripts/characterize_baseline_drift.py measure --output-dir experiments/drift_new/run_b
+.venv/Scripts/python.exe -B scripts/characterize_baseline_drift.py compare --run-a experiments/drift_new/run_a --run-b experiments/drift_new/run_b --output experiments/drift_new/comparison.json
+```
+
+Hilal'in RTX 3060 ortamında da aynı betikle iki tanı çalıştırması yapılırsa
+arşivle uyum, varsayılan backend ayarları ve PyTorch derlemesi karşılaştırılabilir.
+Bu çalıştırma henüz yapılmadı. Tanı betiği, eksik/yinelenmiş kimlikleri ve
+çalıştırmalar arasındaki yapılandırma farklarını reddeder. Yeni testler, yerel
+eşitliğin eski referans uyumu diye sayılmamasını ayrıca doğrular.

@@ -100,7 +100,7 @@ morfoloji etkisi gibi sunulmayacaktır.
 
 ### 3.4. Kontrollü karşılaştırma ve analiz
 
-[Protokol v0.2](../docs/research_protocol.md) kök/bağlam içi önceden tanımlı
+[Protokol v0.3](../docs/research_protocol.md) kök/bağlam içi önceden tanımlı
 çiftleri, POS ve karşıtlık türlerini ayrı raporlamayı önerir. Bağlam farkları
 önce kök içinde ortalanacak; kökler eşit ağırlıkla özetlenecektir. Ana veri
 için önerilen belirsizlik hesabı kök ailesi düzeyinde 5.000 yeniden örnekleme,
@@ -124,6 +124,17 @@ Bu arşiv pilotu ana deneyin veya yeni bir GPU tekrarının yerine sunulmayacak.
 referans toleransı aşılmıştır; 36 örnek denenmemiştir. Bu sonuç tam tekrar
 üretimi olarak sayılmaz. Ayrı kernel tanısının bulguları ve açık kalan neden
 incelemesi [GPU raporundadır](../docs/gpu_baseline_repeat.md).
+
+Ayrı bir sayısal tanıda 40 kaydın iki bağımsız Python sürecindeki sonuç yükleri
+tam eşleşmiştir; eski arşiv toleransındaki eşleşme 0/40'tır. En büyük mutlak
+word NLL farkı 0,0171191692 nat olarak kaydedilmiştir. Bu çalışma başarısız
+eski referans kabulünü değiştirmez veya farkın kök nedenini kanıtlamaz.
+
+Mevcut pilotun [tasarım denetimi](../docs/validation/pilot_design_audit_2026-12-13.json)
+31 tek tokenlı ve 9 iki tokenlı hedef göstermiştir. İsimlerde aynı kök/aynı
+prefix çift adayı yoktur; dört tek özellikli fiil olumsuzluk adayı belirlenmiştir.
+Bunlar yeni insan onayı değildir. Bu kapsam, pilotun ölçüm hattını sınamak
+için kullanılıp kontrollü ana deney yerine sunulmamasını gerekçelendirir.
 
 ### 4.2. Entropy pilotu
 
