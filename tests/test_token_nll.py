@@ -35,14 +35,14 @@ class CharacterTokenizer:
         return "".join(chr(value) for value in ids)
 
 
-def make_model():
+def make_model(vocab_size=512, logits_dtype=None):
     import torch
 
     class FakeModel(torch.nn.Module):
         def __init__(self):
             super().__init__()
             self.device = torch.device("cpu")
-            self.config = SimpleNamespace(vocab_size=512, max_position_embeddings=1024)
+            self.config = SimpleNamespace(vocab_size=vocab_size, max_position_embeddings=1024)
             self.seen = []
             self.inference_flags = []
             self.nonfinite = False
@@ -52,7 +52,7 @@ def make_model():
             assert input_ids.shape[0] == 1 and attention_mask.eq(1).all().item()
             self.seen.append(input_ids.clone())
             self.inference_flags.append(torch.is_inference_mode_enabled())
-            logits = torch.zeros(*input_ids.shape, self.config.vocab_size)
+            logits = torch.zeros(*input_ids.shape, self.config.vocab_size, dtype=logits_dtype)
             if self.nonfinite:
                 logits[0, 0, 0] = float("nan")
             return SimpleNamespace(logits=logits)

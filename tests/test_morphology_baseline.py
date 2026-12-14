@@ -4,6 +4,7 @@ import copy
 import csv
 import io
 import json
+import math
 import tempfile
 import unittest
 from contextlib import ExitStack, redirect_stdout
@@ -12,6 +13,7 @@ from unittest.mock import patch
 
 from scripts import run_morphology_baseline as baseline
 from tests.test_token_nll import CharacterTokenizer, make_model
+from turkish_llm_morphology.result_contract import NAFIE_VOCAB_SIZE, RESULT_V3_SCHEMA_ID
 
 
 class MorphologyBaselineTests(unittest.TestCase):
@@ -21,7 +23,8 @@ class MorphologyBaselineTests(unittest.TestCase):
     def run_fake(self, output, *, evaluator=None, interrupt_at=None, include_uncertainty=False):
         import torch
 
-        model = make_model()
+        vocab_size = NAFIE_VOCAB_SIZE if include_uncertainty else 512
+        model = make_model(vocab_size, logits_dtype=torch.float16 if include_uncertainty else None)
         model.register_parameter("fixture_parameter", torch.nn.Parameter(torch.zeros(1)))
         model.config.model_type = "test"
         model.config.architectures = ["FakeModel"]
@@ -38,10 +41,14 @@ class MorphologyBaselineTests(unittest.TestCase):
 
         # These are synthetic references for the CPU uniform-logit fixture only.
         # Production references are tested independently below and never altered on disk.
+        normalized_nll = math.log(vocab_size)
         references = {s["sample_id"]: (s["target"], len(s["target"]) + 1,
-                       (len(s["target"]) + 1) * 6.2383246421813965, 6.2383246421813965)
+                       (len(s["target"]) + 1) * normalized_nll, normalized_nll)
                       for s in self.samples[:4]}
         with ExitStack() as stack:
+            if include_uncertainty:
+                stack.callback(torch.set_num_threads, torch.get_num_threads())
+                torch.set_num_threads(1)
             for name in ("set_device", "reset_peak_memory_stats", "synchronize"):
                 stack.enter_context(patch(f"torch.cuda.{name}"))
             stack.enter_context(patch("torch.cuda.is_available", return_value=True))
@@ -76,7 +83,9 @@ class MorphologyBaselineTests(unittest.TestCase):
             metadata, loads, calls = self.run_fake(output, include_uncertainty=True)
             self.assertEqual(metadata["status"], "ok", metadata.get("validation_error"))
             self.assertEqual(metadata["experiment_id"], baseline.SPRINT2_OUTPUT.name)
-            self.assertEqual(metadata["scoring_settings"]["uncertainty"]["predictive_entropy_dtype"], "torch.float32")
+            config = metadata["result_config"]
+            self.assertEqual(config["measurement_config"]["log_softmax_dtype"], "float32")
+            self.assertEqual(metadata["validation"]["v3_schema_valid_count"], 40)
             self.assertEqual(loads, 1)
             self.assertEqual(len(calls), 40)
             path = output / "results.csv"
@@ -84,14 +93,20 @@ class MorphologyBaselineTests(unittest.TestCase):
             self.assertEqual(baseline.read_results_csv(path), rows)
             for row in rows:
                 result = row["model_result"]
+                self.assertEqual(result["schema_id"], RESULT_V3_SCHEMA_ID)
+                self.assertEqual(result["evaluation_config_id"], config["evaluation_config_id"])
                 uncertainty = result["uncertainty"]
                 self.assertEqual(uncertainty["token_target_ranks"], [1] * result["token_count"])
                 self.assertEqual(uncertainty["mean_token_target_rank"], 1.0)
 
             incomplete = copy.deepcopy(rows)
             del incomplete[0]["model_result"]["uncertainty"]
-            with self.assertRaisesRegex(ValueError, "Sprint 2 result is missing uncertainty"):
+            with self.assertRaisesRegex(ValueError, "'uncertainty' is a required property"):
                 baseline.validate_outputs(incomplete, self.samples, output, {}, include_uncertainty=True)
+
+            with self.assertRaisesRegex(ValueError, "differs from the experiment configuration"):
+                baseline.validate_outputs(rows, self.samples, output, {}, include_uncertainty=True,
+                                          config_id="different-run-config")
 
             with path.open(encoding="utf-8", newline="") as stream:
                 reader = csv.DictReader(stream)
@@ -104,6 +119,30 @@ class MorphologyBaselineTests(unittest.TestCase):
                 writer.writerows(cells)
             with self.assertRaisesRegex(ValueError, "metrics disagree"):
                 baseline.read_results_csv(path)
+
+    def test_v3_keeps_forward_failure_at_envelope_level(self):
+        real_evaluate = baseline.evaluate_sample
+
+        def score(model, tokenizer, sample, config, **kwargs):
+            if sample["sample_id"] == "morph-v1-012":
+                raise RuntimeError("simulated forward failure")
+            return real_evaluate(model, tokenizer, sample, config, **kwargs)
+
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "failed-v3"
+            metadata, _, calls = self.run_fake(output, evaluator=score, include_uncertainty=True)
+            self.assertEqual(len(calls), 40)
+            self.assertEqual(metadata["status"], "validation_failed")
+            self.assertEqual(metadata["alignment_error_count"], 0)
+            self.assertEqual(metadata["computation_error_count"], 1)
+            self.assertEqual(metadata["validation"]["v3_schema_valid_count"], 39)
+            rows = baseline.read_jsonl(output / "results.jsonl")
+            self.assertEqual(baseline.read_results_csv(output / "results.csv"), rows)
+            failure = rows[11]
+            self.assertEqual(failure["status"], "computation_error")
+            self.assertIsNone(failure["model_result"])
+            self.assertEqual(failure["alignment_check"]["status"], "ok")
+            self.assertIn("simulated forward failure", failure["error"]["message"])
 
     def test_interruption_preserves_completed_journal_records(self):
         with tempfile.TemporaryDirectory() as directory:

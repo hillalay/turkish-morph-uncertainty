@@ -20,6 +20,7 @@ from time import perf_counter
 
 from turkish_llm_morphology.models.nafie import MODEL_ID, REVISION, cuda_memory, load_nafie
 from turkish_llm_morphology.morphology.dataset import FIELDS, record_sha256, validate_manual_review
+from turkish_llm_morphology.result_contract import RESULT_V3_SCHEMA_ID, v3_result_config
 from turkish_llm_morphology.token_boundary import (
     MEASUREMENT_POLICY, TOKENIZATION_SETTINGS, check_alignment, target_char_spans,
 )
@@ -141,11 +142,11 @@ def write_results_csv(rows, path, *, include_uncertainty=False):
             writer.writerow({key: encode(value) for key, value in {**row, **metrics}.items()})
 
 
-def read_results_csv(path):
+def read_results_csv(path, *, require_uncertainty=False):
     with path.open(encoding="utf-8", newline="") as stream:
         reader = csv.DictReader(stream)
         include_uncertainty = reader.fieldnames == list(SPRINT2_CSV_FIELDS)
-        if not include_uncertainty and reader.fieldnames != list(CSV_FIELDS):
+        if not include_uncertainty and (require_uncertainty or reader.fieldnames != list(CSV_FIELDS)):
             raise ValueError("Experiment CSV header mismatch")
         rows = []
         for cells in reader:
@@ -153,7 +154,7 @@ def read_results_csv(path):
             expected = csv_metrics(row, include_uncertainty=include_uncertainty)
             projected = {field: row.pop(field) for field in expected}
             if projected != expected:
-                raise ValueError("CSV metrics disagree with the v2 model_result payload")
+                raise ValueError("CSV metrics disagree with the model_result payload")
             rows.append(row)
     return rows
 
@@ -184,35 +185,41 @@ def summaries(rows):
     }}
 
 
-def validate_outputs(rows, samples, output, input_hashes, *, include_uncertainty=False):
+def validate_outputs(rows, samples, output, input_hashes, *, include_uncertainty=False, config_id=None):
     by_id = {s["sample_id"]: s for s in samples}
-    validated = alignment_ok = hashes_ok = 0
+    results = [row["model_result"] for row in rows if row["model_result"] is not None]
+    validate_result_records(results, samples)
+    alignment_ok = hashes_ok = 0
     for row in rows:
         sample = by_id[row["sample_id"]]
         if {field: row[field] for field in FIELDS} != sample:
             raise ValueError("Experiment morphology differs from the approved dataset")
         hashes_ok += row["sample_sha256"] == record_sha256(sample)
         result = row["model_result"]
+        if include_uncertainty:
+            if row["status"] == "computation_error":
+                error = row["error"]
+                if result is not None or not isinstance(error, dict) or not error.get("type"):
+                    raise ValueError("Computation error requires an envelope error and no model_result")
+            elif result is None or result["schema_id"] != RESULT_V3_SCHEMA_ID:
+                raise ValueError("Experiment 002 requires a v3 model_result for evaluated samples")
+            elif result["evaluation_config_id"] != config_id:
+                raise ValueError("Model result evaluation_config_id differs from the experiment configuration")
         if result is not None:
-            validate_result_records([result], samples)
             if result["sample_id"] != row["sample_id"] or result["status"] != row["status"]:
                 raise ValueError("Envelope differs from model_result")
+            if include_uncertainty and result["error"] != row["error"]:
+                raise ValueError("Envelope error differs from model_result")
             if result["alignment"] != row["alignment_check"]["alignment"]:
                 raise ValueError("Alignment precheck differs from model_result")
-            validated += 1
-        if include_uncertainty and row["status"] == "ok" and not (result and result.get("uncertainty")):
-            raise ValueError(f"{row['sample_id']}: successful Sprint 2 result is missing uncertainty")
         alignment_ok += (row["alignment_check"] or {}).get("status") == "ok"
-    # Also enforce uniqueness/configuration consistency across the entire v2 set.
-    validate_result_records([r["model_result"] for r in rows if r["model_result"] is not None], samples)
+    schema_count_key = "v3_schema_valid_count" if include_uncertainty else "v2_schema_valid_count"
     return {
         "exact_40_ids": len(rows) == 40 and {r["sample_id"] for r in rows} == EXPECTED_IDS,
-        "alignment_ok_count": alignment_ok, "v2_schema_valid_count": validated,
+        "alignment_ok_count": alignment_ok, schema_count_key: len(results),
         "sample_hash_match_count": hashes_ok,
         "inputs_unchanged": all(sha256(ROOT / path) == value for path, value in input_hashes.items()),
-        "csv_jsonl_equal": read_results_csv(output / "results.csv") == rows,
-        # The existing v2 validator checks finite, nonpositive logprobs, both NLL
-        # equations, token-array lengths and exact target spans for every ok row.
+        "csv_jsonl_equal": read_results_csv(output / "results.csv", require_uncertainty=include_uncertainty) == rows,
         "finite_valid_nll_count": sum(r["status"] == "ok" for r in rows),
     }
 
@@ -240,7 +247,8 @@ def write_report(output, metadata, rows):
     def number(value):
         return "undefined (n=1)" if value is None else f"{value:.6f}"
 
-    include_uncertainty = "uncertainty" in metadata["scoring_settings"]
+    include_uncertainty = metadata.get("result_schema_id") == RESULT_V3_SCHEMA_ID
+    result_version = "v3" if include_uncertainty else "v2"
     title = ("Experiment 002 — Nafie morphology uncertainty" if include_uncertainty
              else "Experiment 001 — Nafie morphology baseline")
     command = r".venv\Scripts\python.exe -B scripts/run_morphology_baseline.py"
@@ -261,8 +269,8 @@ def write_report(output, metadata, rows):
              "uses causal logits i-1, CUDA FP16 forwards and FP32 log_softmax. "
              "Batch size 1; no special tokens, padding or truncation. NLL units are nats.", "",
              "Each JSONL row retains the full approved morphology record, its sample hash, "
-             "the alignment precheck and the v2 payload under model_result. "
-             "The v2 validator is applied to that payload, not to the experiment envelope. "
+             f"the alignment precheck and a {result_version} payload under model_result when available. "
+             "The model result schema validates that payload. Experiment checks validate the envelope. "
              "CSV includes the same row plus directly accessible metric columns; complex cells "
              "and strings use JSON encoding for lossless import (read_results_csv).", "",
              "results.jsonl is flushed and fsynced after every completed sample. Metadata is "
@@ -301,7 +309,8 @@ def write_report(output, metadata, rows):
         lines += ["", "## Predictive entropy and target rank", "",
                   "Token metrics are in model_result.uncertainty. CSV exposes both word-level "
                   "means. Entropy is in nats over the model output vocabulary. Rank starts at 1 "
-                  "and ties share a rank."]
+                  "and ties share a rank.", "",
+                  "## Result configuration", "", "```json", encode(metadata.get("result_config")), "```"]
     lines += ["", "## Runtime and memory", "", "```json", encode({key: metadata.get(key) for key in (
         "started_at_utc", "finished_at_utc", "duration_seconds", "load_seconds", "inference_seconds",
         "gpu", "memory_before_load", "memory_after_load", "memory_after_evaluation", "environment")}),
@@ -333,6 +342,7 @@ def run_experiment(output=None, *, include_uncertainty=False):
     samples = preflight()
     default_output = SPRINT2_OUTPUT if include_uncertainty else OUTPUT
     output = Path(output) if output is not None else default_output
+    result_options = {"result_schema_id": RESULT_V3_SCHEMA_ID} if include_uncertainty else {}
     input_hashes = {str(path.relative_to(ROOT)): sha256(path) for path in (DATASET, REVIEW, EVIDENCE)}
     output.parent.mkdir(parents=True, exist_ok=True)
     output.mkdir(exist_ok=False)
@@ -361,12 +371,10 @@ def run_experiment(output=None, *, include_uncertainty=False):
         "successful_count": 0, "failed_count": 0, "not_attempted_count": 40,
     }
     if include_uncertainty:
-        metadata["scoring_settings"]["uncertainty"] = {
-            "predictive_entropy_dtype": "torch.float32",
-            "predictive_entropy_unit": "nats",
-            "target_rank_input": "raw logits",
-            "target_rank_ties": "1 + count(logits strictly greater than target logit)",
-        }
+        metadata["result_schema_id"] = RESULT_V3_SCHEMA_ID
+        metadata.update(alignment_error_count=0, computation_error_count=0)
+        for path in ("src/turkish_llm_morphology/result_contract.py", "data/schema/model_result.v3.schema.json"):
+            metadata["source_sha256"][path] = sha256(ROOT / path)
     save_metadata(output, metadata)
     rows = []
     try:
@@ -389,6 +397,8 @@ def run_experiment(output=None, *, include_uncertainty=False):
                       "transformers_version": version("transformers"),
                       "tokenizers_version": version("tokenizers"), **TOKENIZATION_SETTINGS}
             metadata["tokenization_config"] = config
+            if include_uncertainty:
+                metadata["result_config"] = v3_result_config(config)
             handler = LoadWarningRecorder(metadata["load_warnings"])
             logger = logging.getLogger("transformers.configuration_utils")
             logger.addHandler(handler)
@@ -417,8 +427,7 @@ def run_experiment(output=None, *, include_uncertainty=False):
                            "alignment_check": None, "model_result": None, "error": None}
                     try:
                         row["alignment_check"] = check_alignment(tokenizer, sample["prefix"], sample["target"])
-                        result = evaluate_sample(model, tokenizer, sample, config,
-                                                 include_uncertainty=include_uncertainty)
+                        result = evaluate_sample(model, tokenizer, sample, config, **result_options)
                         validate_result_records([result], samples)
                         row.update(model_result=result, status=result["status"], error=result["error"])
                     except Exception as exc:
@@ -431,6 +440,11 @@ def run_experiment(output=None, *, include_uncertainty=False):
                     metadata.update(successful_count=sum(r["status"] == "ok" for r in rows),
                                     failed_count=sum(r["status"] != "ok" for r in rows),
                                     not_attempted_count=40 - len(rows))
+                    if include_uncertainty:
+                        metadata.update(
+                            alignment_error_count=sum(r["status"] == "alignment_error" for r in rows),
+                            computation_error_count=sum(r["status"] == "computation_error" for r in rows),
+                        )
                     save_metadata(output, metadata)
                     print(f"{sample['sample_id']}: {row['status']}", flush=True)
                     if len(rows) == 4 and not all(r["pass"] for r in compare_references(rows)):
@@ -450,10 +464,12 @@ def run_experiment(output=None, *, include_uncertainty=False):
     metadata["statistics"] = summaries(rows)
     try:
         metadata["validation"] = validate_outputs(rows, samples, output, input_hashes,
-                                                  include_uncertainty=include_uncertainty)
+                                                  include_uncertainty=include_uncertainty,
+                                                  config_id=metadata.get("result_config", {}).get("evaluation_config_id"))
         checks = metadata["validation"]
+        schema_count_key = "v3_schema_valid_count" if include_uncertainty else "v2_schema_valid_count"
         passed = (checks["exact_40_ids"] and checks["alignment_ok_count"] == 40
-                  and checks["v2_schema_valid_count"] == 40 and checks["sample_hash_match_count"] == 40
+                  and checks[schema_count_key] == 40 and checks["sample_hash_match_count"] == 40
                   and checks["finite_valid_nll_count"] == 40 and checks["inputs_unchanged"]
                   and checks["csv_jsonl_equal"] and all(r["pass"] for r in metadata["reference_comparisons"]))
         if metadata["status"] == "running":
