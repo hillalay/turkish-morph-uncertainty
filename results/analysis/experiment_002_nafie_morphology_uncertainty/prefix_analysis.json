@@ -1,0 +1,1060 @@
+{
+  "prefix_definition": "exact stored text, including trailing spaces",
+  "token_alignment": "Under the pinned tokenizer and leading_space_in_target_v1, successful alignment checks that isolated context (prefix without its final ASCII space) matches the start of full tokenization. A shared textual prefix and tokenizer imply the same isolated token IDs; the archive retains alignment indices and offsets.",
+  "distinct_textual_prefix_count": 32,
+  "repeated_groups": [
+    {
+      "prefix": "Dün akşam bu kitabı ",
+      "sample_count": 2,
+      "members": [
+        {
+          "sample_id": "morph-v1-013",
+          "prefix": "Dün akşam bu kitabı ",
+          "target": "okudum",
+          "lemma": "oku",
+          "pos": "VERB",
+          "affix_count": 2,
+          "word_char_length": 6,
+          "token_count": 1,
+          "word_nll": 2.974445343017578,
+          "token_normalized_nll": 2.974445343017578,
+          "mean_token_predictive_entropy": 6.056276321411133,
+          "first_token_predictive_entropy": 6.056276321411133,
+          "mean_subsequent_token_entropy": null,
+          "mean_token_target_rank": 3.0,
+          "is_single_token": true
+        },
+        {
+          "sample_id": "morph-v1-014",
+          "prefix": "Dün akşam bu kitabı ",
+          "target": "okumadık",
+          "lemma": "oku",
+          "pos": "VERB",
+          "affix_count": 3,
+          "word_char_length": 8,
+          "token_count": 2,
+          "word_nll": 13.14043140411377,
+          "token_normalized_nll": 6.570215702056885,
+          "mean_token_predictive_entropy": 4.723954916000366,
+          "first_token_predictive_entropy": 6.056276321411133,
+          "mean_subsequent_token_entropy": 3.3916335105895996,
+          "mean_token_target_rank": 147.5,
+          "is_single_token": false
+        }
+      ],
+      "metrics": {
+        "affix_count": {
+          "count": 2,
+          "mean": 2.5,
+          "median": 2.5,
+          "sample_stddev": 0.7071067811865476,
+          "min": 2,
+          "max": 3,
+          "q1": 2.25,
+          "q3": 2.75,
+          "iqr": 0.5
+        },
+        "first_token_predictive_entropy": {
+          "count": 2,
+          "mean": 6.056276321411133,
+          "median": 6.056276321411133,
+          "sample_stddev": 0.0,
+          "min": 6.056276321411133,
+          "max": 6.056276321411133,
+          "q1": 6.056276321411133,
+          "q3": 6.056276321411133,
+          "iqr": 0.0
+        },
+        "mean_token_predictive_entropy": {
+          "count": 2,
+          "mean": 5.3901156187057495,
+          "median": 5.3901156187057495,
+          "sample_stddev": 0.9420935004859444,
+          "min": 4.723954916000366,
+          "max": 6.056276321411133,
+          "q1": 5.057035267353058,
+          "q3": 5.723195970058441,
+          "iqr": 0.6661607027053833
+        },
+        "mean_subsequent_token_entropy": {
+          "count": 1,
+          "mean": 3.3916335105895996,
+          "median": 3.3916335105895996,
+          "sample_stddev": null,
+          "min": 3.3916335105895996,
+          "max": 3.3916335105895996,
+          "q1": 3.3916335105895996,
+          "q3": 3.3916335105895996,
+          "iqr": 0.0
+        },
+        "word_nll": {
+          "count": 2,
+          "mean": 8.057438373565674,
+          "median": 8.057438373565674,
+          "sample_stddev": 7.188437681249037,
+          "min": 2.974445343017578,
+          "max": 13.14043140411377,
+          "q1": 5.515941858291626,
+          "q3": 10.598934888839722,
+          "iqr": 5.082993030548096
+        },
+        "token_normalized_nll": {
+          "count": 2,
+          "mean": 4.7723305225372314,
+          "median": 4.7723305225372314,
+          "sample_stddev": 2.5425936044662802,
+          "min": 2.974445343017578,
+          "max": 6.570215702056885,
+          "q1": 3.873387932777405,
+          "q3": 5.671273112297058,
+          "iqr": 1.7978851795196533
+        },
+        "mean_token_target_rank": {
+          "count": 2,
+          "mean": 75.25,
+          "median": 75.25,
+          "sample_stddev": 102.17692988145612,
+          "min": 3.0,
+          "max": 147.5,
+          "q1": 39.125,
+          "q3": 111.375,
+          "iqr": 72.25
+        }
+      },
+      "context_token_counts": [
+        4
+      ],
+      "prefix_token_id_equality": {
+        "status": "inferred_from_alignment",
+        "raw_token_ids_available": false
+      },
+      "first_token_entropy_exact_match": true,
+      "first_token_entropy_spread": 0.0
+    },
+    {
+      "prefix": "Dün akşam eve ",
+      "sample_count": 4,
+      "members": [
+        {
+          "sample_id": "morph-v1-001",
+          "prefix": "Dün akşam eve ",
+          "target": "geldim",
+          "lemma": "gel",
+          "pos": "VERB",
+          "affix_count": 2,
+          "word_char_length": 6,
+          "token_count": 1,
+          "word_nll": 5.288098335266113,
+          "token_normalized_nll": 5.288098335266113,
+          "mean_token_predictive_entropy": 4.469564437866211,
+          "first_token_predictive_entropy": 4.469564437866211,
+          "mean_subsequent_token_entropy": null,
+          "mean_token_target_rank": 24.0,
+          "is_single_token": true
+        },
+        {
+          "sample_id": "morph-v1-002",
+          "prefix": "Dün akşam eve ",
+          "target": "geldik",
+          "lemma": "gel",
+          "pos": "VERB",
+          "affix_count": 2,
+          "word_char_length": 6,
+          "token_count": 1,
+          "word_nll": 9.115246772766113,
+          "token_normalized_nll": 9.115246772766113,
+          "mean_token_predictive_entropy": 4.469564437866211,
+          "first_token_predictive_entropy": 4.469564437866211,
+          "mean_subsequent_token_entropy": null,
+          "mean_token_target_rank": 258.0,
+          "is_single_token": true
+        },
+        {
+          "sample_id": "morph-v1-003",
+          "prefix": "Dün akşam eve ",
+          "target": "gelmedim",
+          "lemma": "gel",
+          "pos": "VERB",
+          "affix_count": 3,
+          "word_char_length": 8,
+          "token_count": 2,
+          "word_nll": 7.93630576133728,
+          "token_normalized_nll": 3.96815288066864,
+          "mean_token_predictive_entropy": 4.768526554107666,
+          "first_token_predictive_entropy": 4.469564437866211,
+          "mean_subsequent_token_entropy": 5.067488670349121,
+          "mean_token_target_rank": 16.0,
+          "is_single_token": false
+        },
+        {
+          "sample_id": "morph-v1-004",
+          "prefix": "Dün akşam eve ",
+          "target": "gelmedik",
+          "lemma": "gel",
+          "pos": "VERB",
+          "affix_count": 3,
+          "word_char_length": 8,
+          "token_count": 2,
+          "word_nll": 11.65505599975586,
+          "token_normalized_nll": 5.82752799987793,
+          "mean_token_predictive_entropy": 4.768526554107666,
+          "first_token_predictive_entropy": 4.469564437866211,
+          "mean_subsequent_token_entropy": 5.067488670349121,
+          "mean_token_target_rank": 49.5,
+          "is_single_token": false
+        }
+      ],
+      "metrics": {
+        "affix_count": {
+          "count": 4,
+          "mean": 2.5,
+          "median": 2.5,
+          "sample_stddev": 0.5773502691896257,
+          "min": 2,
+          "max": 3,
+          "q1": 2.0,
+          "q3": 3.0,
+          "iqr": 1.0
+        },
+        "first_token_predictive_entropy": {
+          "count": 4,
+          "mean": 4.469564437866211,
+          "median": 4.469564437866211,
+          "sample_stddev": 0.0,
+          "min": 4.469564437866211,
+          "max": 4.469564437866211,
+          "q1": 4.469564437866211,
+          "q3": 4.469564437866211,
+          "iqr": 0.0
+        },
+        "mean_token_predictive_entropy": {
+          "count": 4,
+          "mean": 4.6190454959869385,
+          "median": 4.6190454959869385,
+          "sample_stddev": 0.17260585828950428,
+          "min": 4.469564437866211,
+          "max": 4.768526554107666,
+          "q1": 4.469564437866211,
+          "q3": 4.768526554107666,
+          "iqr": 0.2989621162414551
+        },
+        "mean_subsequent_token_entropy": {
+          "count": 2,
+          "mean": 5.067488670349121,
+          "median": 5.067488670349121,
+          "sample_stddev": 0.0,
+          "min": 5.067488670349121,
+          "max": 5.067488670349121,
+          "q1": 5.067488670349121,
+          "q3": 5.067488670349121,
+          "iqr": 0.0
+        },
+        "word_nll": {
+          "count": 4,
+          "mean": 8.498676717281342,
+          "median": 8.525776267051697,
+          "sample_stddev": 2.643669384731999,
+          "min": 5.288098335266113,
+          "max": 11.65505599975586,
+          "q1": 7.2742539048194885,
+          "q3": 9.75019907951355,
+          "iqr": 2.4759451746940613
+        },
+        "token_normalized_nll": {
+          "count": 4,
+          "mean": 6.049756497144699,
+          "median": 5.5578131675720215,
+          "sample_stddev": 2.1878309583245055,
+          "min": 3.96815288066864,
+          "max": 9.115246772766113,
+          "q1": 4.958111971616745,
+          "q3": 6.649457693099976,
+          "iqr": 1.6913457214832306
+        },
+        "mean_token_target_rank": {
+          "count": 4,
+          "mean": 86.875,
+          "median": 36.75,
+          "sample_stddev": 114.97418188445613,
+          "min": 16.0,
+          "max": 258.0,
+          "q1": 22.0,
+          "q3": 101.625,
+          "iqr": 79.625
+        }
+      },
+      "context_token_counts": [
+        3
+      ],
+      "prefix_token_id_equality": {
+        "status": "inferred_from_alignment",
+        "raw_token_ids_available": false
+      },
+      "first_token_entropy_exact_match": true,
+      "first_token_entropy_spread": 0.0
+    },
+    {
+      "prefix": "Dün akşam uzun bir mektup ",
+      "sample_count": 2,
+      "members": [
+        {
+          "sample_id": "morph-v1-009",
+          "prefix": "Dün akşam uzun bir mektup ",
+          "target": "yazdım",
+          "lemma": "yaz",
+          "pos": "VERB",
+          "affix_count": 2,
+          "word_char_length": 6,
+          "token_count": 1,
+          "word_nll": 2.3400416374206543,
+          "token_normalized_nll": 2.3400416374206543,
+          "mean_token_predictive_entropy": 5.468596935272217,
+          "first_token_predictive_entropy": 5.468596935272217,
+          "mean_subsequent_token_entropy": null,
+          "mean_token_target_rank": 2.0,
+          "is_single_token": true
+        },
+        {
+          "sample_id": "morph-v1-010",
+          "prefix": "Dün akşam uzun bir mektup ",
+          "target": "yazmadık",
+          "lemma": "yaz",
+          "pos": "VERB",
+          "affix_count": 3,
+          "word_char_length": 8,
+          "token_count": 2,
+          "word_nll": 12.32422685623169,
+          "token_normalized_nll": 6.162113428115845,
+          "mean_token_predictive_entropy": 6.1093268394470215,
+          "first_token_predictive_entropy": 5.468596935272217,
+          "mean_subsequent_token_entropy": 6.750056743621826,
+          "mean_token_target_rank": 113.0,
+          "is_single_token": false
+        }
+      ],
+      "metrics": {
+        "affix_count": {
+          "count": 2,
+          "mean": 2.5,
+          "median": 2.5,
+          "sample_stddev": 0.7071067811865476,
+          "min": 2,
+          "max": 3,
+          "q1": 2.25,
+          "q3": 2.75,
+          "iqr": 0.5
+        },
+        "first_token_predictive_entropy": {
+          "count": 2,
+          "mean": 5.468596935272217,
+          "median": 5.468596935272217,
+          "sample_stddev": 0.0,
+          "min": 5.468596935272217,
+          "max": 5.468596935272217,
+          "q1": 5.468596935272217,
+          "q3": 5.468596935272217,
+          "iqr": 0.0
+        },
+        "mean_token_predictive_entropy": {
+          "count": 2,
+          "mean": 5.788961887359619,
+          "median": 5.788961887359619,
+          "sample_stddev": 0.4530644601510112,
+          "min": 5.468596935272217,
+          "max": 6.1093268394470215,
+          "q1": 5.628779411315918,
+          "q3": 5.94914436340332,
+          "iqr": 0.32036495208740234
+        },
+        "mean_subsequent_token_entropy": {
+          "count": 1,
+          "mean": 6.750056743621826,
+          "median": 6.750056743621826,
+          "sample_stddev": null,
+          "min": 6.750056743621826,
+          "max": 6.750056743621826,
+          "q1": 6.750056743621826,
+          "q3": 6.750056743621826,
+          "iqr": 0.0
+        },
+        "word_nll": {
+          "count": 2,
+          "mean": 7.332134246826172,
+          "median": 7.332134246826172,
+          "sample_stddev": 7.059885072843777,
+          "min": 2.3400416374206543,
+          "max": 12.32422685623169,
+          "q1": 4.836087942123413,
+          "q3": 9.82818055152893,
+          "iqr": 4.992092609405518
+        },
+        "token_normalized_nll": {
+          "count": 2,
+          "mean": 4.2510775327682495,
+          "median": 4.2510775327682495,
+          "sample_stddev": 2.7026128813823798,
+          "min": 2.3400416374206543,
+          "max": 6.162113428115845,
+          "q1": 3.295559585094452,
+          "q3": 5.206595480442047,
+          "iqr": 1.9110358953475952
+        },
+        "mean_token_target_rank": {
+          "count": 2,
+          "mean": 57.5,
+          "median": 57.5,
+          "sample_stddev": 78.48885271170677,
+          "min": 2.0,
+          "max": 113.0,
+          "q1": 29.75,
+          "q3": 85.25,
+          "iqr": 55.5
+        }
+      },
+      "context_token_counts": [
+        5
+      ],
+      "prefix_token_id_equality": {
+        "status": "inferred_from_alignment",
+        "raw_token_ids_available": false
+      },
+      "first_token_entropy_exact_match": true,
+      "first_token_entropy_spread": 0.0
+    },
+    {
+      "prefix": "Dün erkenden okula ",
+      "sample_count": 2,
+      "members": [
+        {
+          "sample_id": "morph-v1-005",
+          "prefix": "Dün erkenden okula ",
+          "target": "gittim",
+          "lemma": "git",
+          "pos": "VERB",
+          "affix_count": 2,
+          "word_char_length": 6,
+          "token_count": 1,
+          "word_nll": 3.736283302307129,
+          "token_normalized_nll": 3.736283302307129,
+          "mean_token_predictive_entropy": 5.289943695068359,
+          "first_token_predictive_entropy": 5.289943695068359,
+          "mean_subsequent_token_entropy": null,
+          "mean_token_target_rank": 9.0,
+          "is_single_token": true
+        },
+        {
+          "sample_id": "morph-v1-006",
+          "prefix": "Dün erkenden okula ",
+          "target": "gitmedik",
+          "lemma": "git",
+          "pos": "VERB",
+          "affix_count": 3,
+          "word_char_length": 8,
+          "token_count": 2,
+          "word_nll": 11.014905452728271,
+          "token_normalized_nll": 5.507452726364136,
+          "mean_token_predictive_entropy": 4.4316980838775635,
+          "first_token_predictive_entropy": 5.289943695068359,
+          "mean_subsequent_token_entropy": 3.5734524726867676,
+          "mean_token_target_rank": 37.5,
+          "is_single_token": false
+        }
+      ],
+      "metrics": {
+        "affix_count": {
+          "count": 2,
+          "mean": 2.5,
+          "median": 2.5,
+          "sample_stddev": 0.7071067811865476,
+          "min": 2,
+          "max": 3,
+          "q1": 2.25,
+          "q3": 2.75,
+          "iqr": 0.5
+        },
+        "first_token_predictive_entropy": {
+          "count": 2,
+          "mean": 5.289943695068359,
+          "median": 5.289943695068359,
+          "sample_stddev": 0.0,
+          "min": 5.289943695068359,
+          "max": 5.289943695068359,
+          "q1": 5.289943695068359,
+          "q3": 5.289943695068359,
+          "iqr": 0.0
+        },
+        "mean_token_predictive_entropy": {
+          "count": 2,
+          "mean": 4.860820889472961,
+          "median": 4.860820889472961,
+          "sample_stddev": 0.6068712915966049,
+          "min": 4.4316980838775635,
+          "max": 5.289943695068359,
+          "q1": 4.6462594866752625,
+          "q3": 5.07538229227066,
+          "iqr": 0.42912280559539795
+        },
+        "mean_subsequent_token_entropy": {
+          "count": 1,
+          "mean": 3.5734524726867676,
+          "median": 3.5734524726867676,
+          "sample_stddev": null,
+          "min": 3.5734524726867676,
+          "max": 3.5734524726867676,
+          "q1": 3.5734524726867676,
+          "q3": 3.5734524726867676,
+          "iqr": 0.0
+        },
+        "word_nll": {
+          "count": 2,
+          "mean": 7.3755943775177,
+          "median": 7.3755943775177,
+          "sample_stddev": 5.146763080257401,
+          "min": 3.736283302307129,
+          "max": 11.014905452728271,
+          "q1": 5.5559388399124146,
+          "q3": 9.195249915122986,
+          "iqr": 3.6393110752105713
+        },
+        "token_normalized_nll": {
+          "count": 2,
+          "mean": 4.621868014335632,
+          "median": 4.621868014335632,
+          "sample_stddev": 1.2524059103809813,
+          "min": 3.736283302307129,
+          "max": 5.507452726364136,
+          "q1": 4.179075658321381,
+          "q3": 5.064660370349884,
+          "iqr": 0.8855847120285034
+        },
+        "mean_token_target_rank": {
+          "count": 2,
+          "mean": 23.25,
+          "median": 23.25,
+          "sample_stddev": 20.152543263816604,
+          "min": 9.0,
+          "max": 37.5,
+          "q1": 16.125,
+          "q3": 30.375,
+          "iqr": 14.25
+        }
+      },
+      "context_token_counts": [
+        3
+      ],
+      "prefix_token_id_equality": {
+        "status": "inferred_from_alignment",
+        "raw_token_ids_available": false
+      },
+      "first_token_entropy_exact_match": true,
+      "first_token_entropy_spread": 0.0
+    },
+    {
+      "prefix": "Dün parkta arkadaşımı ",
+      "sample_count": 2,
+      "members": [
+        {
+          "sample_id": "morph-v1-017",
+          "prefix": "Dün parkta arkadaşımı ",
+          "target": "gördüm",
+          "lemma": "gör",
+          "pos": "VERB",
+          "affix_count": 2,
+          "word_char_length": 6,
+          "token_count": 1,
+          "word_nll": 1.8312289714813232,
+          "token_normalized_nll": 1.8312289714813232,
+          "mean_token_predictive_entropy": 3.437037467956543,
+          "first_token_predictive_entropy": 3.437037467956543,
+          "mean_subsequent_token_entropy": null,
+          "mean_token_target_rank": 2.0,
+          "is_single_token": true
+        },
+        {
+          "sample_id": "morph-v1-019",
+          "prefix": "Dün parkta arkadaşımı ",
+          "target": "görmedim",
+          "lemma": "gör",
+          "pos": "VERB",
+          "affix_count": 3,
+          "word_char_length": 8,
+          "token_count": 1,
+          "word_nll": 5.893728733062744,
+          "token_normalized_nll": 5.893728733062744,
+          "mean_token_predictive_entropy": 3.437037467956543,
+          "first_token_predictive_entropy": 3.437037467956543,
+          "mean_subsequent_token_entropy": null,
+          "mean_token_target_rank": 19.0,
+          "is_single_token": true
+        }
+      ],
+      "metrics": {
+        "affix_count": {
+          "count": 2,
+          "mean": 2.5,
+          "median": 2.5,
+          "sample_stddev": 0.7071067811865476,
+          "min": 2,
+          "max": 3,
+          "q1": 2.25,
+          "q3": 2.75,
+          "iqr": 0.5
+        },
+        "first_token_predictive_entropy": {
+          "count": 2,
+          "mean": 3.437037467956543,
+          "median": 3.437037467956543,
+          "sample_stddev": 0.0,
+          "min": 3.437037467956543,
+          "max": 3.437037467956543,
+          "q1": 3.437037467956543,
+          "q3": 3.437037467956543,
+          "iqr": 0.0
+        },
+        "mean_token_predictive_entropy": {
+          "count": 2,
+          "mean": 3.437037467956543,
+          "median": 3.437037467956543,
+          "sample_stddev": 0.0,
+          "min": 3.437037467956543,
+          "max": 3.437037467956543,
+          "q1": 3.437037467956543,
+          "q3": 3.437037467956543,
+          "iqr": 0.0
+        },
+        "mean_subsequent_token_entropy": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "sample_stddev": null,
+          "min": null,
+          "max": null,
+          "q1": null,
+          "q3": null,
+          "iqr": null
+        },
+        "word_nll": {
+          "count": 2,
+          "mean": 3.8624788522720337,
+          "median": 3.8624788522720337,
+          "sample_stddev": 2.872621129982955,
+          "min": 1.8312289714813232,
+          "max": 5.893728733062744,
+          "q1": 2.8468539118766785,
+          "q3": 4.878103792667389,
+          "iqr": 2.0312498807907104
+        },
+        "token_normalized_nll": {
+          "count": 2,
+          "mean": 3.8624788522720337,
+          "median": 3.8624788522720337,
+          "sample_stddev": 2.872621129982955,
+          "min": 1.8312289714813232,
+          "max": 5.893728733062744,
+          "q1": 2.8468539118766785,
+          "q3": 4.878103792667389,
+          "iqr": 2.0312498807907104
+        },
+        "mean_token_target_rank": {
+          "count": 2,
+          "mean": 10.5,
+          "median": 10.5,
+          "sample_stddev": 12.020815280171307,
+          "min": 2.0,
+          "max": 19.0,
+          "q1": 6.25,
+          "q3": 14.75,
+          "iqr": 8.5
+        }
+      },
+      "context_token_counts": [
+        4
+      ],
+      "prefix_token_id_equality": {
+        "status": "inferred_from_alignment",
+        "raw_token_ids_available": false
+      },
+      "first_token_entropy_exact_match": true,
+      "first_token_entropy_spread": 0.0
+    },
+    {
+      "prefix": "Dün parkta arkadaşımızı ",
+      "sample_count": 2,
+      "members": [
+        {
+          "sample_id": "morph-v1-018",
+          "prefix": "Dün parkta arkadaşımızı ",
+          "target": "gördük",
+          "lemma": "gör",
+          "pos": "VERB",
+          "affix_count": 2,
+          "word_char_length": 6,
+          "token_count": 1,
+          "word_nll": 5.225343704223633,
+          "token_normalized_nll": 5.225343704223633,
+          "mean_token_predictive_entropy": 6.135786533355713,
+          "first_token_predictive_entropy": 6.135786533355713,
+          "mean_subsequent_token_entropy": null,
+          "mean_token_target_rank": 17.0,
+          "is_single_token": true
+        },
+        {
+          "sample_id": "morph-v1-020",
+          "prefix": "Dün parkta arkadaşımızı ",
+          "target": "görmedik",
+          "lemma": "gör",
+          "pos": "VERB",
+          "affix_count": 3,
+          "word_char_length": 8,
+          "token_count": 1,
+          "word_nll": 10.666749954223633,
+          "token_normalized_nll": 10.666749954223633,
+          "mean_token_predictive_entropy": 6.135786533355713,
+          "first_token_predictive_entropy": 6.135786533355713,
+          "mean_subsequent_token_entropy": null,
+          "mean_token_target_rank": 2591.0,
+          "is_single_token": true
+        }
+      ],
+      "metrics": {
+        "affix_count": {
+          "count": 2,
+          "mean": 2.5,
+          "median": 2.5,
+          "sample_stddev": 0.7071067811865476,
+          "min": 2,
+          "max": 3,
+          "q1": 2.25,
+          "q3": 2.75,
+          "iqr": 0.5
+        },
+        "first_token_predictive_entropy": {
+          "count": 2,
+          "mean": 6.135786533355713,
+          "median": 6.135786533355713,
+          "sample_stddev": 0.0,
+          "min": 6.135786533355713,
+          "max": 6.135786533355713,
+          "q1": 6.135786533355713,
+          "q3": 6.135786533355713,
+          "iqr": 0.0
+        },
+        "mean_token_predictive_entropy": {
+          "count": 2,
+          "mean": 6.135786533355713,
+          "median": 6.135786533355713,
+          "sample_stddev": 0.0,
+          "min": 6.135786533355713,
+          "max": 6.135786533355713,
+          "q1": 6.135786533355713,
+          "q3": 6.135786533355713,
+          "iqr": 0.0
+        },
+        "mean_subsequent_token_entropy": {
+          "count": 0,
+          "mean": null,
+          "median": null,
+          "sample_stddev": null,
+          "min": null,
+          "max": null,
+          "q1": null,
+          "q3": null,
+          "iqr": null
+        },
+        "word_nll": {
+          "count": 2,
+          "mean": 7.946046829223633,
+          "median": 7.946046829223633,
+          "sample_stddev": 3.847655258565862,
+          "min": 5.225343704223633,
+          "max": 10.666749954223633,
+          "q1": 6.585695266723633,
+          "q3": 9.306398391723633,
+          "iqr": 2.720703125
+        },
+        "token_normalized_nll": {
+          "count": 2,
+          "mean": 7.946046829223633,
+          "median": 7.946046829223633,
+          "sample_stddev": 3.847655258565862,
+          "min": 5.225343704223633,
+          "max": 10.666749954223633,
+          "q1": 6.585695266723633,
+          "q3": 9.306398391723633,
+          "iqr": 2.720703125
+        },
+        "mean_token_target_rank": {
+          "count": 2,
+          "mean": 1304.0,
+          "median": 1304.0,
+          "sample_stddev": 1820.0928547741732,
+          "min": 17.0,
+          "max": 2591.0,
+          "q1": 660.5,
+          "q3": 1947.5,
+          "iqr": 1287.0
+        }
+      },
+      "context_token_counts": [
+        4
+      ],
+      "prefix_token_id_equality": {
+        "status": "inferred_from_alignment",
+        "raw_token_ids_available": false
+      },
+      "first_token_entropy_exact_match": true,
+      "first_token_entropy_spread": 0.0
+    }
+  ],
+  "target_token_checks": {
+    "single_token_count": 31,
+    "single_token_mean_first_mismatch_ids": [],
+    "single_token_non_null_subsequent_ids": [],
+    "multi_token_count": 9,
+    "multi_token_metrics": {
+      "affix_count": {
+        "count": 9,
+        "mean": 2.5555555555555554,
+        "median": 3,
+        "sample_stddev": 0.7264831572567789,
+        "min": 1,
+        "max": 3,
+        "q1": 2.0,
+        "q3": 3.0,
+        "iqr": 1.0
+      },
+      "first_token_predictive_entropy": {
+        "count": 9,
+        "mean": 4.705343352423774,
+        "median": 5.289943695068359,
+        "sample_stddev": 1.6641399274347117,
+        "min": 1.724151849746704,
+        "max": 6.834990501403809,
+        "q1": 4.469564437866211,
+        "q3": 5.5867719650268555,
+        "iqr": 1.1172075271606445
+      },
+      "mean_token_predictive_entropy": {
+        "count": 9,
+        "mean": 4.547776215606266,
+        "median": 4.723954916000366,
+        "sample_stddev": 1.5111516870963464,
+        "min": 1.3214288353919983,
+        "max": 6.7245869636535645,
+        "q1": 4.1564894914627075,
+        "q3": 4.768526554107666,
+        "iqr": 0.6120370626449585
+      },
+      "mean_subsequent_token_entropy": {
+        "count": 9,
+        "mean": 4.390209078788757,
+        "median": 5.067488670349121,
+        "sample_stddev": 1.9950703485702541,
+        "min": 0.9187058210372925,
+        "max": 6.750056743621826,
+        "q1": 3.3916335105895996,
+        "q3": 5.864748954772949,
+        "iqr": 2.4731154441833496
+      },
+      "word_nll": {
+        "count": 9,
+        "mean": 11.061418094568783,
+        "median": 11.65505599975586,
+        "sample_stddev": 3.5036669177422994,
+        "min": 4.339883506298065,
+        "max": 16.469409465789795,
+        "q1": 9.388056516647339,
+        "q3": 13.14043140411377,
+        "iqr": 3.7523748874664307
+      },
+      "token_normalized_nll": {
+        "count": 9,
+        "mean": 5.530709047284391,
+        "median": 5.82752799987793,
+        "sample_stddev": 1.7518334588711497,
+        "min": 2.1699417531490326,
+        "max": 8.234704732894897,
+        "q1": 4.694028258323669,
+        "q3": 6.570215702056885,
+        "iqr": 1.8761874437332153
+      },
+      "mean_token_target_rank": {
+        "count": 9,
+        "mean": 100.0,
+        "median": 49.5,
+        "sample_stddev": 118.43167861682954,
+        "min": 1.5,
+        "max": 386.5,
+        "q1": 34.5,
+        "q3": 114.0,
+        "iqr": 79.5
+      }
+    },
+    "multi_token_subsequent_minus_first": {
+      "count": 9,
+      "mean": -0.31513427363501656,
+      "median": -0.22080707550048828,
+      "sample_stddev": 2.0892623344129744,
+      "min": -3.322648525238037,
+      "max": 3.4165189266204834,
+      "q1": -1.7164912223815918,
+      "q3": 0.5979242324829102,
+      "iqr": 2.314415454864502
+    },
+    "multi_token_members": [
+      {
+        "sample_id": "morph-v1-003",
+        "prefix": "Dün akşam eve ",
+        "target": "gelmedim",
+        "lemma": "gel",
+        "pos": "VERB",
+        "affix_count": 3,
+        "word_char_length": 8,
+        "token_count": 2,
+        "word_nll": 7.93630576133728,
+        "token_normalized_nll": 3.96815288066864,
+        "mean_token_predictive_entropy": 4.768526554107666,
+        "first_token_predictive_entropy": 4.469564437866211,
+        "mean_subsequent_token_entropy": 5.067488670349121,
+        "mean_token_target_rank": 16.0,
+        "is_single_token": false
+      },
+      {
+        "sample_id": "morph-v1-004",
+        "prefix": "Dün akşam eve ",
+        "target": "gelmedik",
+        "lemma": "gel",
+        "pos": "VERB",
+        "affix_count": 3,
+        "word_char_length": 8,
+        "token_count": 2,
+        "word_nll": 11.65505599975586,
+        "token_normalized_nll": 5.82752799987793,
+        "mean_token_predictive_entropy": 4.768526554107666,
+        "first_token_predictive_entropy": 4.469564437866211,
+        "mean_subsequent_token_entropy": 5.067488670349121,
+        "mean_token_target_rank": 49.5,
+        "is_single_token": false
+      },
+      {
+        "sample_id": "morph-v1-006",
+        "prefix": "Dün erkenden okula ",
+        "target": "gitmedik",
+        "lemma": "git",
+        "pos": "VERB",
+        "affix_count": 3,
+        "word_char_length": 8,
+        "token_count": 2,
+        "word_nll": 11.014905452728271,
+        "token_normalized_nll": 5.507452726364136,
+        "mean_token_predictive_entropy": 4.4316980838775635,
+        "first_token_predictive_entropy": 5.289943695068359,
+        "mean_subsequent_token_entropy": 3.5734524726867676,
+        "mean_token_target_rank": 37.5,
+        "is_single_token": false
+      },
+      {
+        "sample_id": "morph-v1-010",
+        "prefix": "Dün akşam uzun bir mektup ",
+        "target": "yazmadık",
+        "lemma": "yaz",
+        "pos": "VERB",
+        "affix_count": 3,
+        "word_char_length": 8,
+        "token_count": 2,
+        "word_nll": 12.32422685623169,
+        "token_normalized_nll": 6.162113428115845,
+        "mean_token_predictive_entropy": 6.1093268394470215,
+        "first_token_predictive_entropy": 5.468596935272217,
+        "mean_subsequent_token_entropy": 6.750056743621826,
+        "mean_token_target_rank": 113.0,
+        "is_single_token": false
+      },
+      {
+        "sample_id": "morph-v1-014",
+        "prefix": "Dün akşam bu kitabı ",
+        "target": "okumadık",
+        "lemma": "oku",
+        "pos": "VERB",
+        "affix_count": 3,
+        "word_char_length": 8,
+        "token_count": 2,
+        "word_nll": 13.14043140411377,
+        "token_normalized_nll": 6.570215702056885,
+        "mean_token_predictive_entropy": 4.723954916000366,
+        "first_token_predictive_entropy": 6.056276321411133,
+        "mean_subsequent_token_entropy": 3.3916335105895996,
+        "mean_token_target_rank": 147.5,
+        "is_single_token": false
+      },
+      {
+        "sample_id": "morph-v1-016",
+        "prefix": "Yarın birlikte bu kitabı ",
+        "target": "okuyacağız",
+        "lemma": "oku",
+        "pos": "VERB",
+        "affix_count": 2,
+        "word_char_length": 10,
+        "token_count": 2,
+        "word_nll": 4.339883506298065,
+        "token_normalized_nll": 2.1699417531490326,
+        "mean_token_predictive_entropy": 3.925447702407837,
+        "first_token_predictive_entropy": 5.5867719650268555,
+        "mean_subsequent_token_entropy": 2.2641234397888184,
+        "mean_token_target_rank": 1.5,
+        "is_single_token": false
+      },
+      {
+        "sample_id": "morph-v1-024",
+        "prefix": "Taşınırken eşyaları çıkardık ",
+        "target": "evlerimizden",
+        "lemma": "ev",
+        "pos": "NOUN",
+        "affix_count": 3,
+        "word_char_length": 12,
+        "token_count": 2,
+        "word_nll": 16.469409465789795,
+        "token_normalized_nll": 8.234704732894897,
+        "mean_token_predictive_entropy": 4.1564894914627075,
+        "first_token_predictive_entropy": 2.448230028152466,
+        "mean_subsequent_token_entropy": 5.864748954772949,
+        "mean_token_target_rank": 114.0,
+        "is_single_token": false
+      },
+      {
+        "sample_id": "morph-v1-039",
+        "prefix": "Eşyaları dikkatle indirdik ",
+        "target": "arabadan",
+        "lemma": "araba",
+        "pos": "NOUN",
+        "affix_count": 1,
+        "word_char_length": 8,
+        "token_count": 2,
+        "word_nll": 13.284487888216972,
+        "token_normalized_nll": 6.642243944108486,
+        "mean_token_predictive_entropy": 1.3214288353919983,
+        "first_token_predictive_entropy": 1.724151849746704,
+        "mean_subsequent_token_entropy": 0.9187058210372925,
+        "mean_token_target_rank": 386.5,
+        "is_single_token": false
+      },
+      {
+        "sample_id": "morph-v1-040",
+        "prefix": "Yeni lastikler takıldı bütün ",
+        "target": "arabalara",
+        "lemma": "araba",
+        "pos": "NOUN",
+        "affix_count": 2,
+        "word_char_length": 9,
+        "token_count": 2,
+        "word_nll": 9.388056516647339,
+        "token_normalized_nll": 4.694028258323669,
+        "mean_token_predictive_entropy": 6.7245869636535645,
+        "first_token_predictive_entropy": 6.834990501403809,
+        "mean_subsequent_token_entropy": 6.61418342590332,
+        "mean_token_target_rank": 34.5,
+        "is_single_token": false
+      }
+    ]
+  }
+}

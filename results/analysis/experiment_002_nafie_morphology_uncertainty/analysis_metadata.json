@@ -1,0 +1,74 @@
+{
+  "source_analysis_sha256": {
+    "analysis_dataset.csv": "cb3285b0f7840b58c80a02d2618c19027f081f03dea8804ea4fae60928cbd2fd",
+    "descriptive_statistics.json": "c2618bc80b5cecee4bc66cc57f5ddd4c573a3edf7dc338005ba7df4429c8fb84",
+    "validation.json": "6f489dd63e02e1d203c0c56c41d26c11ff80766cb556a314f400ca4fccaed0b4"
+  },
+  "source_experiment": {
+    "experiment_id": "experiment_002_nafie_morphology_uncertainty",
+    "inference_git_head": "274c5d02bc22c6e98e2c12256566ce2fee57daab",
+    "metadata_sha256": "292efe89edf1b233de23464a9c4ceb8c09aff830ff514673367545be00564c06",
+    "input_sha256": {
+      "data/pilot/morphology_pilot_dataset.jsonl": "84a3a48d0aa39816e5158441d59426f48a508f2a4b167ec51bacb0c90b56a31e",
+      "data/pilot/morphology_pilot_review.json": "63f0c9e77fd354ca88c2d7ce8bf4ca1882577b07f0c18e0bfd7f0919349ec147",
+      "data/pilot/morphology_pilot_analyses.jsonl": "6dc8542704a40ebe8187135773e6ad0d8808f67c439ec33f2701e9aff8f1eb4b"
+    },
+    "output_sha256": {
+      "results.jsonl": "a2371ba9f40ea6ab389a61184f5638749085c530c85080d60f7c6b75a035acc3",
+      "results.csv": "b06f41e1850bddd5caab3460cd2f3411fb8e2ada0871955d055f5796516034ca"
+    },
+    "result_schema_id": "urn:turkish-llm-morphology:schema:model-result:v3",
+    "evaluation_config_id": "measurement-v1:sha256:62770c98ff651b72a79e771e7c03f0df5b6378baf253232ac21aa3dbc3c179e9"
+  },
+  "environment": {
+    "python": "3.13.5",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "packages": {
+      "matplotlib": "3.11.2",
+      "numpy": "2.5.4",
+      "Pillow": "13.0.0"
+    }
+  },
+  "group_counts": {
+    "overall": 40,
+    "noun": 20,
+    "verb": 20,
+    "single_token": 31,
+    "multi_token": 9
+  },
+  "plot_style": {
+    "backend": "Agg",
+    "font": "DejaVu Sans",
+    "svg_text": "glyph paths",
+    "png_dpi": 180
+  },
+  "output_sha256": {
+    "correlations.json": "f216c82b6d5a0bfb1a07ea3c67b246b0ab844c736030a95700961b490c2d44b6",
+    "prefix_analysis.json": "a2ff8551af79a22fe86679d1f9bf6ff5af6cfca11188abfbd11b890905d49a68",
+    "lemma_analysis.json": "73295f8b3fd8486666a16056505dc77728a913c47801be643f8ca3211fff4788",
+    "correlations.csv": "567a06977935f3aeede76860cb8bdd77a2f29cbf91031d0c92507c0c966c1c36",
+    "exploratory_analysis.md": "061ee5ea69d42f352f96f0217ea3c0043d847ec9c69334d4438e0712a524b2b4",
+    "figures/affix_vs_mean_entropy.png": "7eac7ac098f5e69f2966597445ecea3ebc00457c7808105edd08e770c19e14e4",
+    "figures/affix_vs_mean_entropy.svg": "5a3107feac7aa8ea05e4c5806c898fa1c01834b6b106a09b8172f84880222ffb",
+    "figures/affix_vs_word_nll.png": "c09493f3efba29df1ad1a9a5f44e269cd6e22381a2a4d97ae5432a09dacc4821",
+    "figures/affix_vs_word_nll.svg": "a2974e379df3f390a944a0af3ca8cd82657776220f01ed9c995d3584b3f42013",
+    "figures/affix_vs_normalized_nll.png": "1fa1fae3ba47f30bac638da00191628f8b44db3e86316b2d96951aa5bd5d53d5",
+    "figures/affix_vs_normalized_nll.svg": "5608aedeca6a168eca2b2bfcb4069d8794ca0255ca27e1e41624330170b83bb7",
+    "figures/token_count_vs_mean_entropy.png": "4f7c7bfc702754e10136bc3228955eef242b7f51abc0e8507da9d35714bf5e67",
+    "figures/token_count_vs_mean_entropy.svg": "8497cf8f5a95f4d8e58a21b9f0508302b540a3635d452ed467d5909c42c4ddb3",
+    "figures/word_length_vs_nll.png": "890756baa57df16124b5e5865eec040d65075aeeecff88b6471856b3ad5ff7fb",
+    "figures/word_length_vs_nll.svg": "236a0bd6c92dc604bb45374d713c451f166b6f145be0a3781ef8644a8fe488b5",
+    "figures/first_vs_mean_entropy.png": "c1b8c6d547e6d5a4bc87bf06016b2f0a1da7aa63a0e9a98f0a2c3927efc86d0d",
+    "figures/first_vs_mean_entropy.svg": "847ad4b902a6aab9bb778f372194bdffd4a5c28cb1a9b4da10580e4b51d88829",
+    "figures/affix_entropy_box.png": "db8ed1d017f9999c49984f8003d0217d60e09cabea829de8fe50bb29f9873e51",
+    "figures/affix_entropy_box.svg": "d4eeccab73b7d887d3acdd701fdb97223651eb495ef61f9c92c7620be84814e3",
+    "figures/pos_affix_distribution.png": "3cb1b3142638264f4e4c22378cc0a3e0a75657ed113da55e66facd51236412fb",
+    "figures/pos_affix_distribution.svg": "01e58add1dedc753af8c536e7e4158041eae50799d6c444235da351bc5b59fee",
+    "figures/target_rank_distribution.png": "a4e23d9c4f6fd025a5e837ca92208d68eb9d016c8f0f3669822b3de02b613118",
+    "figures/target_rank_distribution.svg": "ace30b76f2194d794fc8833febc94f52fea17222b7500c3a7760291f0553d93f",
+    "figures/pearson_matrix.png": "21a5acdb53760b1fe4204f26ace60a7905961e828e39c22b667beaeccb11cca7",
+    "figures/pearson_matrix.svg": "31ded31022bdc8ae6eca042204b641e901bd2145341f41e481b9919bd55b6eeb",
+    "figures/spearman_matrix.png": "83505c68e6459ec8f3d445a2f0f34c78f92ac5b87b4621564299bb313a516bd9",
+    "figures/spearman_matrix.svg": "75b7dc32f7eb90c992c4549e2b3ad898372bd189fa4da448795b243792bb9224"
+  }
+}
