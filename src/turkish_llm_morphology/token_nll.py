@@ -1,4 +1,4 @@
-"""Teacher-forced target NLL, with one unpadded sequence and FP32 log-softmax."""
+"""Teacher-forced target NLL and optional predictive entropy and rank."""
 
 import math
 
@@ -8,7 +8,8 @@ from turkish_llm_morphology.token_boundary import (
 )
 
 
-def compute_token_nll(logits, input_ids, target_token_indices: list[int], vocab_size: int) -> dict:
+def compute_token_nll(logits, input_ids, target_token_indices: list[int], vocab_size: int,
+                      *, include_uncertainty: bool = False) -> dict:
     import torch
 
     if input_ids.ndim != 2 or input_ids.shape[0] != 1 or input_ids.shape[1] < 2:
@@ -30,23 +31,42 @@ def compute_token_nll(logits, input_ids, target_token_indices: list[int], vocab_
 
     start = target_token_indices[0]
     with torch.inference_mode():
-        shifted_logits = logits[0, start - 1:-1, :].float()
-        if not torch.isfinite(shifted_logits).all().item():
+        shifted_logits = logits[0, start - 1:-1, :]
+        fp32_logits = shifted_logits.float()
+        if not torch.isfinite(fp32_logits).all().item():
             raise RuntimeError("Target logits cannot be represented as finite FP32 values")
-        target_ids = input_ids[0, start:]
-        logprobs = torch.log_softmax(shifted_logits, dim=-1).gather(
-            dim=-1, index=target_ids.unsqueeze(-1)
-        ).squeeze(-1).tolist()
-    if any(not math.isfinite(value) or value > 0 for value in logprobs):
-        raise RuntimeError("Target token log probabilities must be finite and <= 0")
+        target_ids = input_ids[0, start:].unsqueeze(-1)
+        vocab_logprobs = torch.log_softmax(fp32_logits, dim=-1)
+        logprobs = vocab_logprobs.gather(-1, target_ids).squeeze(-1).tolist()
+        if any(not math.isfinite(value) or value > 0 for value in logprobs):
+            raise RuntimeError("Target token log probabilities must be finite and <= 0")
+
+        if include_uncertainty:
+            probabilities = vocab_logprobs.exp()
+            # Zero-probability alternatives contribute zero, including log p = -inf.
+            vocab_logprobs.masked_fill_(vocab_logprobs.isneginf(), 0.0)
+            entropies = (-probabilities.mul_(vocab_logprobs).sum(dim=-1)).tolist()
+            target_logits = shifted_logits.gather(-1, target_ids)
+            ranks = ((shifted_logits > target_logits).sum(dim=-1) + 1).tolist()
+
     word_nll = -sum(logprobs)
-    return {
+    result = {
         "token_count": len(logprobs), "token_logprobs": logprobs,
         "word_nll": word_nll, "token_normalized_nll": word_nll / len(logprobs),
     }
+    if include_uncertainty:
+        result["uncertainty"] = {
+            "vocab_size": vocab_size,
+            "token_predictive_entropies": entropies,
+            "token_target_ranks": ranks,
+            "mean_token_predictive_entropy": sum(entropies) / len(entropies),
+            "mean_token_target_rank": sum(ranks) / len(ranks),
+        }
+    return result
 
 
-def evaluate_sample(model, tokenizer, sample: dict, tokenization_config: dict) -> dict:
+def evaluate_sample(model, tokenizer, sample: dict, tokenization_config: dict,
+                    *, include_uncertainty: bool = False) -> dict:
     """Return a v2 record; computation failures raise instead of fabricating a result."""
     aligned = tokenize_aligned_target(tokenizer, sample["prefix"], sample["target"])
     full_ids = aligned.pop("input_ids", None)
@@ -61,6 +81,8 @@ def evaluate_sample(model, tokenizer, sample: dict, tokenization_config: dict) -
         **aligned,
     }
     if record["status"] == "alignment_error":
+        if include_uncertainty:
+            record["uncertainty"] = None
         return record
 
     import torch
@@ -75,6 +97,6 @@ def evaluate_sample(model, tokenizer, sample: dict, tokenization_config: dict) -
                         return_dict=True, output_hidden_states=False)
         record.update(compute_token_nll(
             outputs.logits, input_ids, record["alignment"]["target_token_indices"],
-            model.config.vocab_size,
+            model.config.vocab_size, include_uncertainty=include_uncertainty,
         ))
     return record
