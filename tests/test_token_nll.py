@@ -95,6 +95,57 @@ class TokenNLLTests(unittest.TestCase):
         self.assertEqual(result["word_nll"], -sum(result["token_logprobs"]))
         self.assertEqual(result["token_normalized_nll"], result["word_nll"] / 2)
 
+    def test_uniform_distribution_has_log_vocab_entropy(self):
+        result = compute_token_nll(self.torch.zeros_like(self.logits), self.ids, [2, 3], 3,
+                                   include_uncertainty=True)["uncertainty"]
+        self.assertEqual(result["vocab_size"], 3)
+        self.assertEqual(result["token_target_ranks"], [1, 1])
+        for entropy in result["token_predictive_entropies"]:
+            self.assertAlmostEqual(entropy, math.log(3), places=6)
+
+    def test_multiple_target_tokens_have_distinct_known_entropies_and_ranks(self):
+        ids = self.torch.tensor([[0, 0, 2, 0]])
+        result = compute_token_nll(self.logits, ids, [2, 3], 3, include_uncertainty=True)["uncertainty"]
+        self.assertEqual(result["token_target_ranks"], [1, 3])
+        self.assertEqual(result["mean_token_target_rank"], 2.0)
+        expected = [-sum(p * math.log(p) for p in row) for row in ((0.1, 0.3, 0.6), (0.2, 0.5, 0.3))]
+        for actual, entropy in zip(result["token_predictive_entropies"], expected, strict=True):
+            self.assertAlmostEqual(actual, entropy, places=6)
+        self.assertAlmostEqual(result["mean_token_predictive_entropy"], sum(expected) / 2, places=6)
+
+    def test_target_rank_shares_ties_and_skips_positions(self):
+        logits = self.torch.tensor([[[2.0, 2.0, 1.0], [0.0, 0.0, 0.0]]])
+        for target, rank in enumerate((1, 1, 3)):
+            with self.subTest(target=target):
+                ids = self.torch.tensor([[0, target]])
+                metrics = compute_token_nll(logits, ids, [1], 3, include_uncertainty=True)["uncertainty"]
+                self.assertEqual(metrics["token_target_ranks"], [rank])
+                self.assertEqual(metrics["mean_token_target_rank"], rank)
+                self.assertEqual(metrics["mean_token_predictive_entropy"], metrics["token_predictive_entropies"][0])
+
+    def test_target_rank_compares_raw_logits_before_fp32_rounding(self):
+        logits = self.torch.tensor([[[1.0, 1.0 + 1e-12], [0.0, 0.0]]], dtype=self.torch.float64)
+        ids = self.torch.tensor([[0, 0]])
+        metrics = compute_token_nll(logits, ids, [1], 2, include_uncertainty=True)["uncertainty"]
+        self.assertEqual(metrics["token_target_ranks"], [2])
+
+    def test_uncertainty_mode_preserves_exact_legacy_nll(self):
+        for dtype in (self.torch.float16, self.torch.float32, self.torch.float64):
+            with self.subTest(dtype=dtype):
+                logits = self.logits.to(dtype)
+                old_logprobs = self.torch.log_softmax(logits[0, 1:-1, :].float(), dim=-1).gather(
+                    dim=-1, index=self.ids[0, 2:].unsqueeze(-1)
+                ).squeeze(-1).tolist()
+                old_nll = -sum(old_logprobs)
+                expected = {"token_count": 2, "token_logprobs": old_logprobs,
+                            "word_nll": old_nll, "token_normalized_nll": old_nll / 2}
+                default = compute_token_nll(logits, self.ids, [2, 3], 3)
+                extended = compute_token_nll(logits, self.ids, [2, 3], 3, include_uncertainty=True)
+                self.assertEqual(json.dumps(default), json.dumps(expected))
+                self.assertIn("uncertainty", extended)
+                del extended["uncertainty"]
+                self.assertEqual(json.dumps(extended), json.dumps(expected))
+
     def test_final_token_own_logits_do_not_affect_its_probability(self):
         expected = compute_token_nll(self.logits, self.ids, [3], 3)
         self.logits[0, -1] = self.torch.tensor([100.0, -100.0, -100.0])
@@ -106,6 +157,21 @@ class TokenNLLTests(unittest.TestCase):
         result = compute_token_nll(logits, ids, [1], 2)
         self.assertEqual(result["token_logprobs"], [-131008.0])
         self.assertEqual(result["word_nll"], 131008.0)
+        extended = compute_token_nll(logits, ids, [1], 2, include_uncertainty=True)
+        self.assertEqual(extended["token_logprobs"], [-131008.0])
+        self.assertEqual(extended["uncertainty"]["token_predictive_entropies"], [0.0])
+        self.assertEqual(extended["uncertainty"]["token_target_ranks"], [2])
+
+    def test_zero_probability_from_negative_infinite_logprob_contributes_zero(self):
+        logits = self.torch.tensor([[[3e38, -3e38, 3e38], [0.0, 0.0, 0.0]]], dtype=self.torch.float32)
+        ids = self.torch.tensor([[0, 2]])
+        self.assertEqual(logits[0, 0].log_softmax(dim=-1)[1].item(), -math.inf)
+        ordinary = compute_token_nll(logits, ids, [1], 3)
+        extended = compute_token_nll(logits, ids, [1], 3, include_uncertainty=True)
+        metrics = extended.pop("uncertainty")
+        self.assertEqual(extended, ordinary)
+        self.assertAlmostEqual(metrics["token_predictive_entropies"][0], math.log(2), places=6)
+        self.assertEqual(metrics["token_target_ranks"], [1])
 
     def test_empty_or_insufficient_context_and_invalid_indices(self):
         for indices in ([], [0, 1, 2, 3], [1, 3], [2], [4], [2.0, 3], [True, 2, 3]):
@@ -171,6 +237,20 @@ class SampleScoringTests(unittest.TestCase):
         self.assertAlmostEqual(result["word_nll"], result["token_count"] * math.log(512), places=5)
         validate_result_records([result], self.dataset)
 
+    def test_all_metrics_share_one_forward_and_one_log_softmax(self):
+        import torch
+
+        model = make_model()
+        with patch("torch.log_softmax", wraps=torch.log_softmax) as log_softmax:
+            result = evaluate_sample(model, CharacterTokenizer(), self.dataset[0], tokenization_config(),
+                                     include_uncertainty=True)
+        self.assertEqual(len(model.seen), 1)
+        log_softmax.assert_called_once()
+        self.assertEqual(log_softmax.call_args.args[0].dtype, torch.float32)
+        self.assertEqual(log_softmax.call_args.args[0].shape, (result["token_count"], 512))
+        self.assertEqual(result["uncertainty"]["token_target_ranks"], [1] * result["token_count"])
+        validate_result_records([result], self.dataset)
+
     def test_alignment_errors_produce_valid_v2_error_records_without_forward(self):
         for prefix in ("", " ", "Dün", "Dün  "):
             with self.subTest(prefix=prefix):
@@ -183,6 +263,12 @@ class SampleScoringTests(unittest.TestCase):
                     self.assertIsNone(result[field])
                 self.assertEqual(model.seen, [])
                 validate_result_records([result], [sample])
+                self.assertNotIn("uncertainty", result)
+                extended = evaluate_sample(model, CharacterTokenizer(), sample, tokenization_config(),
+                                           include_uncertainty=True)
+                self.assertEqual(extended, {**result, "uncertainty": None})
+                self.assertEqual(model.seen, [])
+                validate_result_records([extended], [sample])
 
     def test_context_window_overflow_is_not_truncated(self):
         model = make_model()

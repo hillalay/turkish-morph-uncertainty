@@ -215,6 +215,28 @@ anahtarı da değişmez. Başarılı kayıtta bütün metrikler ile hizalama zor
 `error.code="TARGET_ALIGNMENT_FAILED"` ve açıklayıcı `error.message` yazılır;
 dört metrik alanı ve `alignment` null olur. Politika/config kimliği korunur.
 
+### İsteğe bağlı Sprint 2 metrikleri
+
+v2 kayıtları isteğe bağlı `uncertainty` alanını taşıyabilir. Alan mevcutsa
+`ok` kaydında aşağıdaki alanları içeren bir nesne, `alignment_error` kaydında
+`null` olur. Eski v2 kayıtları bu alan olmadan da geçerlidir.
+
+| Alan | Anlamı |
+| --- | --- |
+| `vocab_size` | Modelin çıktı sözlüğünün boyutu. |
+| `token_predictive_entropies` | Her hedef token konumu için tüm çıktı sözlüğünün FP32 entropisi, nat cinsinden. |
+| `token_target_ranks` | Her hedef için 1 tabanlı sıra. Hedefin ham logitinden kesinlikle büyük skorlar sayılır. |
+| `mean_token_predictive_entropy` | Hedef token entropilerinin aritmetik ortalaması. |
+| `mean_token_target_rank` | Hedef token sıralarının aritmetik ortalaması. |
+
+Her iki dizi `token_count` uzunluğunda ve `alignment.target_token_indices`
+sırasındadır. Entropi sonlu ve negatif olmayan bir sayı olmalı. Doğrulayıcı
+`ln(vocab_size)` üst sınırında FP32 yuvarlaması için `1e-5` nat tolerans tanır.
+Rank değerleri `1` ile `vocab_size` arasında tamsayılardır. Ortalama değerler
+dizilerle tutarlı olmalıdır. Benzersiz sonuç anahtarı aynı kaldığı için aynı
+sonucun eski ve genişletilmiş kopyası birlikte doğrulanırsa yinelenen kayıt
+olarak reddedilir. Genişletilmiş kayıtlar güncel v2 şemasını gerektirir.
+
 ### Ayarlar ve deney kimliği
 
 `tokenization_config` şu alanların tamamını taşır:
@@ -316,8 +338,9 @@ CUDA/FP16 yüklendi; beş gerçek pilot sonucu v2 doğrulamasından geçti. Say�
 profil ve çalışma hataları ayrı çalışma raporunda tutulur; v2 sonuç şeması
 yalnız `alignment_error` durumunu desteklediğinden sayısal hatalar bu durumla
 karıştırılmaz. Ayrıntılar [token_nll.md](token_nll.md) belgesindedir.
-Predictive entropy hâlâ uygulanmadı. Transformers'ın tokenizer aşamasındaki
-`nafie` model tipi uyarısı bu sabit ortamda model yükleme/ölçümünü engellemedi.
+Predictive entropy ve target rank, Sprint 2 çalıştırmasında isteğe bağlıdır.
+Transformers'ın tokenizer aşamasındaki `nafie` model tipi uyarısı bu sabit
+ortamda model yükleme/ölçümünü engellemedi.
 
 Doğrulama
 Kurulum ve temel kontroller:
@@ -330,12 +353,11 @@ JSON Schema alanları, türleri, kontrollü değerleri ve başarı/hata kayıt
 benzersizliğini, NFC kullanımını, seçili çözümlemeyi, ek sayısını, hedef/token
 aralıklarını ve NLL denklemlerini kontrol eder.
 Planlanan araştırma genişletmeleri ve açık metodolojik kararlar
-Bu bölüm araştırma yol haritasıdır; hizalama pilotunun güncel durumu 4. maddede
-belirtilir. Diğer genişletmeler planlandı, henüz uygulanmadı. Bu bölüm yukarıdaki
+Bu bölüm araştırma yol haritasını ve uygulama durumunu özetler. Yukarıdaki
 normatif alanları ve geçerli kayıt koşullarını değiştirmez. Yeni genişletmeler
 uygulanmadan önce deney protokolü ve uygun şema sürümü güncellenmelidir.
 
-1. Predictive entropy — temel araştırma metriği (planlandı)
+1. Predictive entropy ve target rank — Sprint 2
 Token düzeyindeki predictive entropy, modelin hedef tokenı üretmeden hemen önce, sözlükteki tüm olası sonraki tokenlara dağıttığı olasılığın belirsizliğini ölçer:
 \[
 H_t = -\sum_{v \in V} p(v\mid c_t)\log p(v\mid c_t)
@@ -344,9 +366,9 @@ Burada V modelin token sözlüğü, c_t ise hedef konumdaki önceki bağlam ile 
 - NLL, gerçekleşen hedef tokenın modele göre ne kadar düşük olasılıklı olduğunu ölçer.
 - Predictive entropy, gerçekleşen hedef ne olursa olsun modelin tüm olası sonraki tokenlar arasında ne kadar kararsız olduğunu ölçer.
 - Bu metrikler birbirinin yerine geçmez; düşük entropy yanlış fakat çok emin bir tahmine eşlik edebilir.
-- Gelecekte token_entropies gibi konum bazlı değerler ve hedef kelime boyunca mean_entropy gibi önceden tanımlanmış özetler tutulabilir. Alan adları, null davranışı, BOS/EOS/padding dahil edilmesi ve hata durumları uygulama Issue'sunda kesinleştirilecektir.
+- Token dizileri, kelime ortalamaları ve hata davranışı yukarıdaki isteğe bağlı Sprint 2 metrikleri bölümünde tanımlıdır.
 - Farklı modellerin sözlük boyutu, token birimleri ve koşullandırma biçimi farklı olabilir. Bu nedenle ham entropy (ve token-normalized NLL) değerleri modeller arasında doğrudan eşdeğer ölçekler olarak yorumlanmayacaktır.
-Durum: Planned / Not Implemented. Mevcut model_result.schema.json değişmez; entropy değerleri henüz zorunlu değildir.
+Durum: Sprint 2'de isteğe bağlı v2 metrikleri olarak uygulandı.
 2. Kontrollü karşılaştırma grupları (veri kümesi büyütülmeden önce karar)
 Morfolojik karmaşıklık ile model belirsizliği arasındaki ilişkiyi yorumlarken kök, bağlam ve sözcük sıklığı gibi karıştırıcı etkenleri kontrol etmek için aşağıdaki aday alanlar değerlendirilecektir:
 Planlanan alan	Açıklama
@@ -377,11 +399,12 @@ affix_count ve ek türleri	Morfolojik bağımsız değişkenler	Veri sözleşmes
 Token/subword sayısı	Tokenizer parçalanma etkisi	Hizalama kapısında hedef token konumları mevcut; model ölçümü henüz yok
 word_nll	Hedef dizinin toplam negatif log olabilirliği	Nafie pilotunda teacher forcing ile uygulandı
 token_normalized_nll	Model içi token başına ortalama NLL	Nafie pilotunda teacher forcing ile uygulandı
-Token-level predictive entropy	Konum başına tüm sözlük dağılımının entropisi	Sonraki LLM Issue — planlandı
-Hedef sözcük entropy özeti	Hedef token konumları boyunca ortalama vb.	Sonraki LLM Issue — planlandı
+Token-level predictive entropy	Konum başına tüm sözlük dağılımının entropisi	Sprint 2 — isteğe bağlı
+Token-level target rank	Hedef tokenın logit sırası	Sprint 2 — isteğe bağlı
+Hedef sözcük entropy ve rank özeti	Hedef token konumları boyunca aritmetik ortalama	Sprint 2 — isteğe bağlı
 Perplexity	Uygun birim/normalizasyonla ortalama NLL'nin üstel dönüşümü	Gerekirse analiz aşamasında
 
 
 Araştırma yorumu: Morfolojik ek sayısı, kelime uzunluğu, modelin subword sayısı ve bağlam uygunluğu birbirinden ayrı tutulacaktır. word_nll ve entropy farklı olguları ölçer. Modeller arası kıyas yapılırken farklı tokenizerların tanımladığı birimler ve geçerli örnek kümeleri raporlanacaktır.
 6. Kararlar için tamamlanma koşulları
-Veri kümesi pilotun ötesine büyütülmeden önce kontrollü karşılaştırma grupları ile sıfır ekli kontrol grubunun dahil edilip edilmeyeceği karara bağlanacak. Geniş tokenizer pilotundan sonra v2 hizalama politikasının kapsama oranı değerlendirilecek. Entropy alanlarının kesin şeması, hesaplama testleri ve çıktı biçimi ayrı bir geliştirme Issue'sunda belirlenecek. Her normatif değişiklik, ilgili JSON Schema / doğrulayıcı / testler ve belge birlikte güncellenerek sürümlendirilecektir.
+Veri kümesi pilotun ötesine büyütülmeden önce kontrollü karşılaştırma grupları ile sıfır ekli kontrol grubunun dahil edilip edilmeyeceği karara bağlanacak. Geniş tokenizer pilotundan sonra v2 hizalama politikasının kapsama oranı değerlendirilecek. Her normatif değişiklik, ilgili JSON Schema / doğrulayıcı / testler ve belge birlikte güncellenerek sürümlendirilecektir.

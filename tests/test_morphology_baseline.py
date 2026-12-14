@@ -1,6 +1,7 @@
 """Experiment orchestration tests; actual scoring is covered by test_token_nll."""
 
 import copy
+import csv
 import io
 import json
 import tempfile
@@ -17,7 +18,7 @@ class MorphologyBaselineTests(unittest.TestCase):
     def setUp(self):
         self.samples = baseline.preflight()
 
-    def run_fake(self, output, *, evaluator=None, interrupt_at=None):
+    def run_fake(self, output, *, evaluator=None, interrupt_at=None, include_uncertainty=False):
         import torch
 
         model = make_model()
@@ -27,13 +28,13 @@ class MorphologyBaselineTests(unittest.TestCase):
         original_evaluate = baseline.evaluate_sample
         calls = []
 
-        def score(*args):
+        def score(*args, **kwargs):
             calls.append(args[2]["sample_id"])
             if interrupt_at == len(calls):
                 raise KeyboardInterrupt()
             if evaluator is not None:
-                return evaluator(*args)
-            return original_evaluate(*args)
+                return evaluator(*args, **kwargs)
+            return original_evaluate(*args, **kwargs)
 
         # These are synthetic references for the CPU uniform-logit fixture only.
         # Production references are tested independently below and never altered on disk.
@@ -51,7 +52,7 @@ class MorphologyBaselineTests(unittest.TestCase):
             stack.enter_context(patch.object(baseline, "REFERENCES", references))
             stack.enter_context(patch.object(baseline, "evaluate_sample", side_effect=score))
             stack.enter_context(redirect_stdout(io.StringIO()))
-            metadata = baseline.run_experiment(output)
+            metadata = baseline.run_experiment(output, include_uncertainty=include_uncertainty)
         return metadata, loader.call_count, calls
 
     def test_full_run_loads_once_scores_all_and_roundtrips_nested_alternatives(self):
@@ -69,6 +70,41 @@ class MorphologyBaselineTests(unittest.TestCase):
             self.assertEqual({p.name for p in output.iterdir()}, {
                 "metadata.json", "results.jsonl", "results.csv", "experiment_report.md"})
 
+    def test_sprint2_run_roundtrips_uncertainty_and_checks_projected_csv_metrics(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "sprint2"
+            metadata, loads, calls = self.run_fake(output, include_uncertainty=True)
+            self.assertEqual(metadata["status"], "ok", metadata.get("validation_error"))
+            self.assertEqual(metadata["experiment_id"], baseline.SPRINT2_OUTPUT.name)
+            self.assertEqual(metadata["scoring_settings"]["uncertainty"]["predictive_entropy_dtype"], "torch.float32")
+            self.assertEqual(loads, 1)
+            self.assertEqual(len(calls), 40)
+            path = output / "results.csv"
+            rows = baseline.read_jsonl(output / "results.jsonl")
+            self.assertEqual(baseline.read_results_csv(path), rows)
+            for row in rows:
+                result = row["model_result"]
+                uncertainty = result["uncertainty"]
+                self.assertEqual(uncertainty["token_target_ranks"], [1] * result["token_count"])
+                self.assertEqual(uncertainty["mean_token_target_rank"], 1.0)
+
+            incomplete = copy.deepcopy(rows)
+            del incomplete[0]["model_result"]["uncertainty"]
+            with self.assertRaisesRegex(ValueError, "Sprint 2 result is missing uncertainty"):
+                baseline.validate_outputs(incomplete, self.samples, output, {}, include_uncertainty=True)
+
+            with path.open(encoding="utf-8", newline="") as stream:
+                reader = csv.DictReader(stream)
+                self.assertEqual(reader.fieldnames, list(baseline.SPRINT2_CSV_FIELDS))
+                cells = list(reader)
+            cells[0]["mean_token_target_rank"] = "2.0"
+            with path.open("w", encoding="utf-8", newline="") as stream:
+                writer = csv.DictWriter(stream, fieldnames=baseline.SPRINT2_CSV_FIELDS)
+                writer.writeheader()
+                writer.writerows(cells)
+            with self.assertRaisesRegex(ValueError, "metrics disagree"):
+                baseline.read_results_csv(path)
+
     def test_interruption_preserves_completed_journal_records(self):
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / "run"
@@ -83,10 +119,10 @@ class MorphologyBaselineTests(unittest.TestCase):
     def test_forward_failure_is_persisted_with_successful_alignment(self):
         real_evaluate = baseline.evaluate_sample
 
-        def score(model, tokenizer, sample, config):
+        def score(model, tokenizer, sample, config, **kwargs):
             if sample["sample_id"] == "morph-v1-012":
                 raise RuntimeError("simulated forward failure")
-            return real_evaluate(model, tokenizer, sample, config)
+            return real_evaluate(model, tokenizer, sample, config, **kwargs)
 
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / "run"
@@ -107,8 +143,9 @@ class MorphologyBaselineTests(unittest.TestCase):
             sentinel = output / "results.jsonl"
             sentinel.write_text("existing results", encoding="utf-8")
             with patch.object(baseline, "load_nafie") as loader:
-                with self.assertRaises(FileExistsError):
-                    baseline.run_experiment(output)
+                for include_uncertainty in (False, True):
+                    with self.subTest(include_uncertainty=include_uncertainty), self.assertRaises(FileExistsError):
+                        baseline.run_experiment(output, include_uncertainty=include_uncertainty)
                 loader.assert_not_called()
             self.assertEqual(sentinel.read_text(encoding="utf-8"), "existing results")
 
@@ -146,8 +183,8 @@ class MorphologyBaselineTests(unittest.TestCase):
     def test_reference_mismatch_halts_after_four_durable_records(self):
         real_evaluate = baseline.evaluate_sample
 
-        def score(model, tokenizer, sample, config):
-            result = real_evaluate(model, tokenizer, sample, config)
+        def score(model, tokenizer, sample, config, **kwargs):
+            result = real_evaluate(model, tokenizer, sample, config, **kwargs)
             # A different but internally consistent NLL is schema-valid, reference-invalid.
             result["token_logprobs"] = [value - 0.1 for value in result["token_logprobs"]]
             result["word_nll"] = -sum(result["token_logprobs"])
@@ -180,7 +217,6 @@ class MorphologyBaselineTests(unittest.TestCase):
             path = Path(directory) / "results.csv"
             baseline.write_results_csv([row], path)
             self.assertEqual(baseline.read_results_csv(path), [row])
-            import csv
             with path.open(encoding="utf-8", newline="") as stream:
                 cells = list(csv.DictReader(stream))
             cells[0]["word_nll"] = "123"

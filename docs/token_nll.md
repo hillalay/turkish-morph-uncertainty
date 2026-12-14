@@ -94,6 +94,32 @@ model/normalizasyon hassasiyetleri karşılaştırılmadan önce bunları deney 
 bağlayan sözleşme sürümlendirilmelidir. Şimdiki kimlik tek başına farklı sayısal
 profilleri ayıramaz; sonuçlar bağlı çalışma raporuyla birlikte kullanılmalıdır.
 
+## Sprint 2 — Predictive Entropy ve Target Rank
+
+Onaylı 40 morfoloji örneğinde ek metrikleri etkinleştirmek için:
+
+```powershell
+.venv/Scripts/python.exe -B scripts/run_morphology_baseline.py --include-uncertainty
+```
+
+Çıktılar `experiments/experiment_002_nafie_morphology_uncertainty` dizinine
+yazılır. Tekrar çalıştırmak için yeni bir `--output-dir` belirtin. Çalıştırıcı
+çıktı dizinini özel olarak oluşturur ve var olan bir dizini reddeder.
+
+Predictive Entropy her hedef konumunda, mevcut FP32 `log_softmax` çıktısından
+tüm model sözlüğü için `-sum(p * log(p))` olarak hesaplanır. Birim nattır.
+Sıfıra yuvarlanan olasılığın katkısı sıfırdır. Target Rank sayımı aynı hedef
+satırının ham logitleri üzerinde yapılır. Sıra, hedef logitinden kesinlikle
+büyük logitlerin sayısının bir fazlasıdır. Eşit skorlar aynı sırayı alır.
+Her üç metrik bir model forward'ını paylaşır.
+
+JSONL'deki `model_result.uncertainty`, hedef token sırasıyla entropi ve rank
+dizilerini ve bu dizilerin aritmetik ortalamalarını içerir. CSV iki kelime
+ortalamasını doğrudan sütunlarda gösterir ve tüm nesneyi `model_result`
+hücresinde saklar. Ortalamalar, baştaki boşluk dahil ölçülen token yolunu
+özetler. FP16 forward yuvarlaması rank eşitliklerini etkileyebilir. Çalışma
+metadata'sı entropi hassasiyetini ve rank kuralını kaydeder.
+
 ## Gerçek pilot — 1 Kasım 2026
 
 Model, tokenizer ve kod revizyonu:

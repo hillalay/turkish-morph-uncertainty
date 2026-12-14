@@ -42,6 +42,21 @@
     "token_logprobs": {"type": ["array", "null"], "minItems": 1, "items": {"type": "number"}},
     "word_nll": {"type": ["number", "null"], "minimum": 0},
     "token_normalized_nll": {"type": ["number", "null"], "minimum": 0},
+    "uncertainty": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": [
+        "vocab_size", "token_predictive_entropies", "token_target_ranks",
+        "mean_token_predictive_entropy", "mean_token_target_rank"
+      ],
+      "properties": {
+        "vocab_size": {"type": "integer", "minimum": 1},
+        "token_predictive_entropies": {"type": "array", "minItems": 1, "items": {"type": "number", "minimum": 0}},
+        "token_target_ranks": {"type": "array", "minItems": 1, "items": {"type": "integer", "minimum": 1}},
+        "mean_token_predictive_entropy": {"type": "number", "minimum": 0},
+        "mean_token_target_rank": {"type": "number", "minimum": 1}
+      }
+    },
     "alignment": {
       "type": ["object", "null"],
       "additionalProperties": false,
@@ -74,6 +89,7 @@
         "token_logprobs": {"type": "array", "minItems": 1},
         "word_nll": {"type": "number", "minimum": 0},
         "token_normalized_nll": {"type": "number", "minimum": 0},
+        "uncertainty": {"type": "object"},
         "alignment": {"type": "object"},
         "error": {"type": "null"}
       }
@@ -85,6 +101,7 @@
         "token_logprobs": {"type": "null"},
         "word_nll": {"type": "null"},
         "token_normalized_nll": {"type": "null"},
+        "uncertainty": {"type": "null"},
         "alignment": {"type": "null"},
         "error": {"type": "object"}
       }

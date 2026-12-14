@@ -1,4 +1,4 @@
-"""Run the approved 40-sample Nafie baseline into a new, exclusive directory."""
+"""Score the approved Nafie morphology samples in a new, exclusive directory."""
 
 from __future__ import annotations
 
@@ -35,6 +35,7 @@ DATASET = ROOT / "data/pilot/morphology_pilot_dataset.jsonl"
 REVIEW = ROOT / "data/pilot/morphology_pilot_review.json"
 EVIDENCE = ROOT / "data/pilot/morphology_pilot_analyses.jsonl"
 OUTPUT = ROOT / "experiments/experiment_001_nafie_morphology"
+SPRINT2_OUTPUT = ROOT / "experiments/experiment_002_nafie_morphology_uncertainty"
 EXPECTED_IDS = {f"morph-v1-{i:03d}" for i in range(1, 41)}
 REFERENCES = {
     "morph-v1-001": ("geldim", 1, 5.2880983353, 5.2880983353),
@@ -44,8 +45,10 @@ REFERENCES = {
 }
 REFERENCE_TOLERANCE = {"abs_tol": 1e-4, "rel_tol": 1e-5}
 METRICS = ("token_count", "token_logprobs", "word_nll", "token_normalized_nll")
+UNCERTAINTY_MEANS = ("mean_token_predictive_entropy", "mean_token_target_rank")
 EXTRAS = ("sample_sha256", "status", "alignment_check", "model_result", "error")
 CSV_FIELDS = (*FIELDS, *EXTRAS, *METRICS)
+SPRINT2_CSV_FIELDS = (*CSV_FIELDS, *UNCERTAINTY_MEANS)
 WARNING_ASSESSMENT = (
     "AutoTokenizer uses trust_remote_code=False. In Transformers 5.22.1, "
     "tokenization_auto.py catches the unknown/custom AutoConfig ValueError and falls "
@@ -118,30 +121,38 @@ def compare_references(rows):
     return comparisons
 
 
-def csv_metrics(row):
+def csv_metrics(row, *, include_uncertainty=False):
     result = row["model_result"] or {}
-    return {field: result.get(field) for field in METRICS}
+    metrics = {field: result.get(field) for field in METRICS}
+    if include_uncertainty:
+        uncertainty = result.get("uncertainty") or {}
+        metrics.update({field: uncertainty.get(field) for field in UNCERTAINTY_MEANS})
+    return metrics
 
 
-def write_results_csv(rows, path):
+def write_results_csv(rows, path, *, include_uncertainty=False):
     # Complex cells are JSON; scalar metrics stay directly readable in a spreadsheet.
+    fields = SPRINT2_CSV_FIELDS if include_uncertainty else CSV_FIELDS
     with path.open("x", encoding="utf-8", newline="") as stream:
-        writer = csv.DictWriter(stream, fieldnames=CSV_FIELDS, lineterminator="\n")
+        writer = csv.DictWriter(stream, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
         for row in rows:
-            writer.writerow({key: encode(value) for key, value in {**row, **csv_metrics(row)}.items()})
+            metrics = csv_metrics(row, include_uncertainty=include_uncertainty)
+            writer.writerow({key: encode(value) for key, value in {**row, **metrics}.items()})
 
 
 def read_results_csv(path):
     with path.open(encoding="utf-8", newline="") as stream:
         reader = csv.DictReader(stream)
-        if reader.fieldnames != list(CSV_FIELDS):
+        include_uncertainty = reader.fieldnames == list(SPRINT2_CSV_FIELDS)
+        if not include_uncertainty and reader.fieldnames != list(CSV_FIELDS):
             raise ValueError("Experiment CSV header mismatch")
         rows = []
         for cells in reader:
             row = {key: json.loads(value) for key, value in cells.items()}
-            projected = {field: row.pop(field) for field in METRICS}
-            if projected != csv_metrics(row):
+            expected = csv_metrics(row, include_uncertainty=include_uncertainty)
+            projected = {field: row.pop(field) for field in expected}
+            if projected != expected:
                 raise ValueError("CSV metrics disagree with the v2 model_result payload")
             rows.append(row)
     return rows
@@ -173,7 +184,7 @@ def summaries(rows):
     }}
 
 
-def validate_outputs(rows, samples, output, input_hashes):
+def validate_outputs(rows, samples, output, input_hashes, *, include_uncertainty=False):
     by_id = {s["sample_id"]: s for s in samples}
     validated = alignment_ok = hashes_ok = 0
     for row in rows:
@@ -189,6 +200,8 @@ def validate_outputs(rows, samples, output, input_hashes):
             if result["alignment"] != row["alignment_check"]["alignment"]:
                 raise ValueError("Alignment precheck differs from model_result")
             validated += 1
+        if include_uncertainty and row["status"] == "ok" and not (result and result.get("uncertainty")):
+            raise ValueError(f"{row['sample_id']}: successful Sprint 2 result is missing uncertainty")
         alignment_ok += (row["alignment_check"] or {}).get("status") == "ok"
     # Also enforce uniqueness/configuration consistency across the entire v2 set.
     validate_result_records([r["model_result"] for r in rows if r["model_result"] is not None], samples)
@@ -227,13 +240,20 @@ def write_report(output, metadata, rows):
     def number(value):
         return "undefined (n=1)" if value is None else f"{value:.6f}"
 
-    lines = ["# Experiment 001 — Nafie morphology baseline", "",
+    include_uncertainty = "uncertainty" in metadata["scoring_settings"]
+    title = ("Experiment 002 — Nafie morphology uncertainty" if include_uncertainty
+             else "Experiment 001 — Nafie morphology baseline")
+    command = r".venv\Scripts\python.exe -B scripts/run_morphology_baseline.py"
+    if include_uncertainty:
+        command += " --include-uncertainty"
+
+    lines = [f"# {title}", "",
              f"Status: **{metadata['status']}**. Successful: {metadata['successful_count']}; "
              f"failed: {metadata['failed_count']}; not attempted: {metadata['not_attempted_count']}.", "",
              "## Reproduction and measurement", "", "```powershell",
-             ".venv\\Scripts\\python.exe -B scripts/run_morphology_baseline.py",
+             command,
              "# For another run, specify a fresh directory:",
-             ".venv\\Scripts\\python.exe -B scripts/run_morphology_baseline.py --output-dir experiments/experiment_001_repeat",
+             f"{command} --output-dir experiments/{metadata['experiment_id']}_repeat",
              "```", "",
              f"Model: `{MODEL_ID}`; model and tokenizer revision: `{REVISION}`.",
              "The existing load_nafie/evaluate_sample/compute_token_nll functions are reused. "
@@ -241,7 +261,7 @@ def write_report(output, metadata, rows):
              "uses causal logits i-1, CUDA FP16 forwards and FP32 log_softmax. "
              "Batch size 1; no special tokens, padding or truncation. NLL units are nats.", "",
              "Each JSONL row retains the full approved morphology record, its sample hash, "
-             "the alignment precheck and the unchanged v2 payload under model_result. "
+             "the alignment precheck and the v2 payload under model_result. "
              "The v2 validator is applied to that payload, not to the experiment envelope. "
              "CSV includes the same row plus directly accessible metric columns; complex cells "
              "and strings use JSON encoding for lossless import (read_results_csv).", "",
@@ -277,6 +297,11 @@ def write_report(output, metadata, rows):
                 "word_nll_mean", "word_nll_median", "word_nll_sample_stdev", "word_nll_min",
                 "word_nll_max", "normalized_nll_mean", "normalized_nll_median",
                 "token_count_mean", "affix_count_mean")) + " |")
+    if include_uncertainty:
+        lines += ["", "## Predictive entropy and target rank", "",
+                  "Token metrics are in model_result.uncertainty. CSV exposes both word-level "
+                  "means. Entropy is in nats over the model output vocabulary. Rank starts at 1 "
+                  "and ties share a rank."]
     lines += ["", "## Runtime and memory", "", "```json", encode({key: metadata.get(key) for key in (
         "started_at_utc", "finished_at_utc", "duration_seconds", "load_seconds", "inference_seconds",
         "gpu", "memory_before_load", "memory_after_load", "memory_after_evaluation", "environment")}),
@@ -303,16 +328,17 @@ def write_report(output, metadata, rows):
     (output / "experiment_report.md").write_text("\n".join(lines), encoding="utf-8", newline="\n")
 
 
-def run_experiment(output=OUTPUT):
+def run_experiment(output=None, *, include_uncertainty=False):
     # All input checks and the exclusive directory claim precede expensive loading.
     samples = preflight()
-    output = Path(output)
+    default_output = SPRINT2_OUTPUT if include_uncertainty else OUTPUT
+    output = Path(output) if output is not None else default_output
     input_hashes = {str(path.relative_to(ROOT)): sha256(path) for path in (DATASET, REVIEW, EVIDENCE)}
     output.parent.mkdir(parents=True, exist_ok=True)
     output.mkdir(exist_ok=False)
     started = perf_counter()
     metadata = {
-        "experiment_id": "experiment_001_nafie_morphology", "status": "running",
+        "experiment_id": default_output.name, "status": "running",
         "started_at_utc": utc_now(), "finished_at_utc": None,
         "model_id": MODEL_ID, "model_revision": REVISION, "tokenizer_revision": REVISION,
         "measurement_policy": MEASUREMENT_POLICY,
@@ -334,6 +360,13 @@ def run_experiment(output=OUTPUT):
         "warning_assessment": WARNING_ASSESSMENT,
         "successful_count": 0, "failed_count": 0, "not_attempted_count": 40,
     }
+    if include_uncertainty:
+        metadata["scoring_settings"]["uncertainty"] = {
+            "predictive_entropy_dtype": "torch.float32",
+            "predictive_entropy_unit": "nats",
+            "target_rank_input": "raw logits",
+            "target_rank_ties": "1 + count(logits strictly greater than target logit)",
+        }
     save_metadata(output, metadata)
     rows = []
     try:
@@ -384,7 +417,8 @@ def run_experiment(output=OUTPUT):
                            "alignment_check": None, "model_result": None, "error": None}
                     try:
                         row["alignment_check"] = check_alignment(tokenizer, sample["prefix"], sample["target"])
-                        result = evaluate_sample(model, tokenizer, sample, config)
+                        result = evaluate_sample(model, tokenizer, sample, config,
+                                                 include_uncertainty=include_uncertainty)
                         validate_result_records([result], samples)
                         row.update(model_result=result, status=result["status"], error=result["error"])
                     except Exception as exc:
@@ -411,11 +445,12 @@ def run_experiment(output=OUTPUT):
                              "traceback": traceback.format_exc()}
     # Re-read the durable journal; validation must cover persisted bytes, not only memory.
     rows = read_jsonl(output / "results.jsonl")
-    write_results_csv(rows, output / "results.csv")
+    write_results_csv(rows, output / "results.csv", include_uncertainty=include_uncertainty)
     metadata["reference_comparisons"] = compare_references(rows)
     metadata["statistics"] = summaries(rows)
     try:
-        metadata["validation"] = validate_outputs(rows, samples, output, input_hashes)
+        metadata["validation"] = validate_outputs(rows, samples, output, input_hashes,
+                                                  include_uncertainty=include_uncertainty)
         checks = metadata["validation"]
         passed = (checks["exact_40_ids"] and checks["alignment_ok_count"] == 40
                   and checks["v2_schema_valid_count"] == 40 and checks["sample_hash_match_count"] == 40
@@ -436,9 +471,11 @@ def run_experiment(output=OUTPUT):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output-dir", type=Path, default=OUTPUT, help="must not already exist")
+    parser.add_argument("--include-uncertainty", action="store_true",
+                        help="run Sprint 2 with predictive entropy and target rank")
+    parser.add_argument("--output-dir", type=Path, help="must not already exist")
     args = parser.parse_args()
-    metadata = run_experiment(args.output_dir)
+    metadata = run_experiment(args.output_dir, include_uncertainty=args.include_uncertainty)
     print(encode({key: metadata[key] for key in (
         "status", "successful_count", "failed_count", "not_attempted_count", "duration_seconds")}))
     raise SystemExit(0 if metadata["status"] == "ok" else 1)

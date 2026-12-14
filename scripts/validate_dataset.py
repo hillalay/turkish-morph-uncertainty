@@ -205,6 +205,28 @@ def validate_result_records(
             raise ContractValidationError(
                 f"record {index}: token_normalized_nll does not equal word_nll / token_count"
             )
+        if "uncertainty" in record:
+            _validate_uncertainty(record["uncertainty"], token_count, index)
+
+
+def _validate_uncertainty(uncertainty: dict, token_count: int, index: int) -> None:
+    vocab_size = uncertainty["vocab_size"]
+    # FP32 reduction can round the entropy of a uniform distribution above ln(V).
+    max_entropy = math.log(vocab_size) + 1e-5
+    for array_field, mean_field, lower, upper in (
+        ("token_predictive_entropies", "mean_token_predictive_entropy", 0, max_entropy),
+        ("token_target_ranks", "mean_token_target_rank", 1, vocab_size),
+    ):
+        values = uncertainty[array_field]
+        if len(values) != token_count:
+            raise ContractValidationError(f"record {index}: {array_field} must match token_count")
+        if any(not lower <= value <= upper for value in values):
+            raise ContractValidationError(f"record {index}: {array_field} values must be finite and in range")
+        mean = uncertainty[mean_field]
+        if not lower <= mean <= upper or not math.isclose(
+            mean, sum(values) / token_count, rel_tol=1e-9, abs_tol=1e-9
+        ):
+            raise ContractValidationError(f"record {index}: {mean_field} must equal the mean of {array_field}")
 
 
 def validate_morphology_records(records, analyzer, tokenizer=None) -> None:
