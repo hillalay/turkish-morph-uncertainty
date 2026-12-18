@@ -12,6 +12,7 @@ from typing import Any
 
 from jsonschema import Draft202012Validator
 
+from turkish_llm_morphology.result_contract import RESULT_V3_SCHEMA_ID, v3_config_id, v3_result_config
 from turkish_llm_morphology.token_boundary import (
     AlignmentError,
     RESULT_SCHEMA_ID,
@@ -54,6 +55,8 @@ def _validate_schema(records: list[dict[str, Any]], schema_name: str | None) -> 
                 name = "model_result.schema.json"
             elif record["schema_id"] == RESULT_SCHEMA_ID:
                 name = "model_result.v2.schema.json"
+            elif record["schema_id"] == RESULT_V3_SCHEMA_ID:
+                name = "model_result.v3.schema.json"
             else:
                 raise ContractValidationError(f"record {index}: unsupported schema_id")
         if name not in validators:
@@ -140,13 +143,32 @@ def validate_result_records(
     configurations = {}
 
     for index, record in enumerate(records, start=1):
-        is_v2 = record.get("schema_id") == RESULT_SCHEMA_ID
+        schema_id = record.get("schema_id")
+        versioned = schema_id is not None
         config_id = record["evaluation_config_id"]
-        signature = (record["measurement_policy"], record["tokenization_config"]) if is_v2 else ("v1",)
+        if schema_id == RESULT_V3_SCHEMA_ID:
+            tokenization_config = record["tokenization_config"]
+            expected = v3_result_config(tokenization_config)
+            if (tokenization_config["tokenizer_id"], tokenization_config["tokenizer_revision"]) != (
+                expected["model_id"], expected["model_revision"]
+            ):
+                raise ContractValidationError(f"record {index}: v3 tokenizer must use the pinned model snapshot")
+            identity = {field: record[field] for field in expected if field != "evaluation_config_id"}
+            measurement_policy = identity["measurement_config"]["measurement_policy"]
+            if v3_config_id(identity) != expected["evaluation_config_id"]:
+                raise ContractValidationError(f"record {index}: v3 model or measurement config differs from the pinned profile")
+            if config_id != expected["evaluation_config_id"]:
+                raise ContractValidationError(f"record {index}: evaluation_config_id does not match v3 measurement settings")
+            signature = (schema_id, identity)
+        elif versioned:
+            measurement_policy = record["measurement_policy"]
+            signature = (measurement_policy, record["tokenization_config"])
+        else:
+            signature = ("v1",)
         if config_id in configurations and configurations[config_id] != signature:
             raise ContractValidationError(f"record {index}: evaluation_config_id mixes measurement policies/settings")
         configurations[config_id] = signature
-        if is_v2 and config_id != evaluation_config_id(*signature):
+        if schema_id == RESULT_SCHEMA_ID and config_id != evaluation_config_id(*signature):
             raise ContractValidationError(f"record {index}: evaluation_config_id does not match policy/settings")
         key = tuple(
             record[field]
@@ -173,10 +195,10 @@ def validate_result_records(
             raise ContractValidationError(f"record {index}: token_logprobs must be finite and <= 0")
 
         expected_char_span = [len(sample["prefix"]), len(sample["prefix"]) + len(sample["target"])]
-        if is_v2:
+        if versioned:
             try:
                 linguistic_span, expected_char_span = target_char_spans(
-                    sample["prefix"], sample["target"], record["measurement_policy"]
+                    sample["prefix"], sample["target"], measurement_policy
                 )
             except AlignmentError as exc:
                 raise ContractValidationError(f"record {index}: {exc}") from exc
@@ -206,7 +228,11 @@ def validate_result_records(
                 f"record {index}: token_normalized_nll does not equal word_nll / token_count"
             )
         if "uncertainty" in record:
-            _validate_uncertainty(record["uncertainty"], token_count, index)
+            uncertainty = record["uncertainty"]
+            if (schema_id == RESULT_V3_SCHEMA_ID
+                    and uncertainty["vocab_size"] != record["measurement_config"]["vocab_size"]):
+                raise ContractValidationError(f"record {index}: uncertainty vocab_size does not match the pinned profile")
+            _validate_uncertainty(uncertainty, token_count, index)
 
 
 def _validate_uncertainty(uncertainty: dict, token_count: int, index: int) -> None:

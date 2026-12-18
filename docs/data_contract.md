@@ -1,9 +1,10 @@
 Veri Sözleşmesi
 Bu belge, morfoloji modülünün ürettiği deney örnekleri ile LLM modülünün
 ürettiği olasılık sonuçları arasındaki sözleşmedir. Veri kümesi v1 olarak kalır;
-sonuçlar v1 veya aşağıda tanımlanan v2 olabilir. Normatif makine şemaları
-data/schema/dataset.schema.json, data/schema/model_result.schema.json ve
-data/schema/model_result.v2.schema.json dosyalarıdır. Dosyalar UTF-8, her satırda
+sonuçlar v1, v2 veya v3 olabilir. Normatif makine şemaları
+`data/schema/dataset.schema.json`, `data/schema/model_result.schema.json`,
+`data/schema/model_result.v2.schema.json` ve `data/schema/model_result.v3.schema.json`
+dosyalarıdır. Dosyalar UTF-8, her satırda
 tek JSON nesnesi bulunan JSONL biçimindedir ve boş satırlar yok sayılır.
 Deney örneği
 Her kayıt aşağıdaki alanları taşır:
@@ -215,7 +216,7 @@ anahtarı da değişmez. Başarılı kayıtta bütün metrikler ile hizalama zor
 `error.code="TARGET_ALIGNMENT_FAILED"` ve açıklayıcı `error.message` yazılır;
 dört metrik alanı ve `alignment` null olur. Politika/config kimliği korunur.
 
-### İsteğe bağlı Sprint 2 metrikleri
+### PR #9 ile eklenen isteğe bağlı v2 metrikleri
 
 v2 kayıtları isteğe bağlı `uncertainty` alanını taşıyabilir. Alan mevcutsa
 `ok` kaydında aşağıdaki alanları içeren bir nesne, `alignment_error` kaydında
@@ -338,9 +339,64 @@ CUDA/FP16 yüklendi; beş gerçek pilot sonucu v2 doğrulamasından geçti. Say�
 profil ve çalışma hataları ayrı çalışma raporunda tutulur; v2 sonuç şeması
 yalnız `alignment_error` durumunu desteklediğinden sayısal hatalar bu durumla
 karıştırılmaz. Ayrıntılar [token_nll.md](token_nll.md) belgesindedir.
-Predictive entropy ve target rank, Sprint 2 çalıştırmasında isteğe bağlıdır.
+Predictive entropy ve target rank, yeni Sprint 2 çalıştırmasında v3 ile kaydedilir.
 Transformers'ın tokenizer aşamasındaki `nafie` model tipi uyarısı bu sabit
 ortamda model yükleme/ölçümünü engellemedi.
+
+## Model sonucu v3
+
+### Okuma ve geçiş politikası
+
+| Kaynak | Okuma ve yazma davranışı |
+| --- | --- |
+| Kimliksiz v1 ve özgün v2 | Mevcut şemaları ve config kimlikleriyle okunur. Standart NLL çalıştırması v2 üretir. Experiment 001 arşiv olarak aynı dosya ve kimliklerle saklanır. |
+| PR #9 ile genişletilen v2 | Güncel v2 okuyucu `uncertainty` alanı olan veya olmayan kayıtları kabul eder. PR #9 öncesindeki kapalı v2 şeması bu ek alanı reddeder. İki v2 biçimi aynı kimlik algoritmasını kullanır ve aynı sonuç anahtarı altında yinelenemez. |
+| Yeni entropy koşusu | `--include-uncertainty` ile ayrı deney dizinine v3 yazılır. Kimlik ölçüm profilini içerir. Önceki kayıtların sürümü veya config kimliği yeniden yazılmaz. |
+
+### Model sonucu ve deney zarfı
+
+V3 kimliği `urn:turkish-llm-morphology:schema:model-result:v3` değeridir. NLL,
+entropy ve rank aynı hedef token konumlarına aittir. Başarılı bir v3 kaydı
+dört NLL alanını, hizalamayı ve beş zorunlu alanıyla `uncertainty` nesnesini taşır.
+Başarılı kayıtta `error` null olur.
+
+`alignment_error` durumunda dört NLL alanı, `uncertainty` ve `alignment` null
+olur. `error`, `TARGET_ALIGNMENT_FAILED` kodu ve boş olmayan bir mesaj taşır.
+Model, tokenizer, ölçüm profili ve config kimliği hata kaydında da bulunur.
+
+Forward, şekil, sayısal hesaplama veya doğrulama istisnaları çalıştırıcıda
+`computation_error` olarak kaydedilir. Bu satırın `model_result` değeri null,
+hata ayrıntısı ve varsa bağımsız hizalama kontrolü deney zarfındadır. Kesintiyle
+denenmemiş örnekler metadata'daki `not_attempted_count` sayısına yansır.
+Zarf morfoloji kaydını, örnek hash'ini ve çalışma durumunu taşır. Model sonucu
+şeması zarf içindeki `model_result` nesnesine uygulanır. Çalıştırıcı zarf ile
+nesnenin kimlik, durum ve hata tutarlılığını ayrıca doğrular.
+
+### Ölçüm profili ve kimlik
+
+`measurement_config`, `nafie_teacher_forced_uncertainty_v1` profilini taşır.
+Profil `leading_space_in_target_v1` ölçüm politikasını, causal `i-1`
+konumunu, FP16 forward logits değerlerini, FP32 log-softmax'ı ve tam çıktı
+sözlüğü üzerinde nat cinsinden predictive entropy hesabını sabitler.
+Rank, hedef logitinden kesinlikle büyük ham logitlerin sayısına bir ekler.
+Eşit logitler aynı sırayı alır.
+
+`evaluation_config_id`, `schema_id`, `model_id`, `model_revision`,
+`tokenization_config` ve `measurement_config` alanlarının kanonik JSON
+özetidir. UTF-8 JSON, anahtarları sıralı, boşluksuz ve sonlu değerlerle
+serileştirilir. Kimlik `measurement-v1:sha256:<64 küçük hex karakter>`
+biçimindedir. Doğrulayıcı bu kimliği başarı ve hizalama hatası kayıtlarında
+yeniden hesaplar. Çalıştırıcı aynı konfigürasyonu metadata'daki
+`result_config` nesnesinde saklar ve satır kimliklerini onunla karşılaştırır.
+
+Sabit Nafie revizyonunun `config.json` dosyası 65.536 çıktı tokenı tanımlar.
+Evaluator, yüklenen modelin `config.vocab_size` alanını bu değerle, logits
+şeklini de girdi boyutları ve beklenen sözlük boyutuyla karşılaştırır.
+Çevrimdışı doğrulayıcı `measurement_config.vocab_size` ve başarılı kayıttaki
+`uncertainty.vocab_size` değerlerinin aynı sabit sözlüğe uymasını ister.
+Entropy için `0..ln(V)+1e-5` nat ve rank için `1..V` aralıkları uygulanır.
+İki dizi `token_count` ile aynı uzunluktadır. Ortalama kontrolleri mutlak
+ve göreli `1e-9` tolerans kullanır.
 
 Doğrulama
 Kurulum ve temel kontroller:
@@ -366,9 +422,9 @@ Burada V modelin token sözlüğü, c_t ise hedef konumdaki önceki bağlam ile 
 - NLL, gerçekleşen hedef tokenın modele göre ne kadar düşük olasılıklı olduğunu ölçer.
 - Predictive entropy, gerçekleşen hedef ne olursa olsun modelin tüm olası sonraki tokenlar arasında ne kadar kararsız olduğunu ölçer.
 - Bu metrikler birbirinin yerine geçmez; düşük entropy yanlış fakat çok emin bir tahmine eşlik edebilir.
-- Token dizileri, kelime ortalamaları ve hata davranışı yukarıdaki isteğe bağlı Sprint 2 metrikleri bölümünde tanımlıdır.
+- Token dizileri, kelime ortalamaları ve hata davranışı yukarıdaki v3 sözleşmesinde tanımlıdır.
 - Farklı modellerin sözlük boyutu, token birimleri ve koşullandırma biçimi farklı olabilir. Bu nedenle ham entropy (ve token-normalized NLL) değerleri modeller arasında doğrudan eşdeğer ölçekler olarak yorumlanmayacaktır.
-Durum: Sprint 2'de isteğe bağlı v2 metrikleri olarak uygulandı.
+Durum: Yeni Sprint 2 çıktıları v3 kullanır. PR #9 dönemindeki isteğe bağlı v2 kayıtları okunabilir.
 2. Kontrollü karşılaştırma grupları (veri kümesi büyütülmeden önce karar)
 Morfolojik karmaşıklık ile model belirsizliği arasındaki ilişkiyi yorumlarken kök, bağlam ve sözcük sıklığı gibi karıştırıcı etkenleri kontrol etmek için aşağıdaki aday alanlar değerlendirilecektir:
 Planlanan alan	Açıklama

@@ -3,6 +3,7 @@
 import math
 
 from turkish_llm_morphology.models.nafie import MODEL_ID, REVISION, validate_logits
+from turkish_llm_morphology.result_contract import RESULT_V3_SCHEMA_ID, v3_result_config
 from turkish_llm_morphology.token_boundary import (
     MEASUREMENT_POLICY, RESULT_SCHEMA_ID, evaluation_config_id, tokenize_aligned_target,
 )
@@ -66,16 +67,24 @@ def compute_token_nll(logits, input_ids, target_token_indices: list[int], vocab_
 
 
 def evaluate_sample(model, tokenizer, sample: dict, tokenization_config: dict,
-                    *, include_uncertainty: bool = False) -> dict:
-    """Return a v2 record; computation failures raise instead of fabricating a result."""
+                    *, include_uncertainty: bool = False, result_schema_id: str = RESULT_SCHEMA_ID) -> dict:
+    """Evaluate one sample; only alignment failures are returned as model results."""
+    if result_schema_id == RESULT_V3_SCHEMA_ID:
+        identity = v3_result_config(tokenization_config)
+        include_uncertainty = True
+    elif result_schema_id == RESULT_SCHEMA_ID:
+        identity = {
+            "schema_id": RESULT_SCHEMA_ID, "model_id": MODEL_ID, "model_revision": REVISION,
+            "measurement_policy": MEASUREMENT_POLICY, "tokenization_config": tokenization_config,
+            "evaluation_config_id": evaluation_config_id(MEASUREMENT_POLICY, tokenization_config),
+        }
+    else:
+        raise ValueError(f"Unsupported result schema: {result_schema_id!r}")
+
     aligned = tokenize_aligned_target(tokenizer, sample["prefix"], sample["target"])
     full_ids = aligned.pop("input_ids", None)
     record = {
-        "schema_id": RESULT_SCHEMA_ID, "sample_id": sample["sample_id"],
-        "model_id": MODEL_ID, "model_revision": REVISION,
-        "measurement_policy": MEASUREMENT_POLICY,
-        "tokenization_config": tokenization_config,
-        "evaluation_config_id": evaluation_config_id(MEASUREMENT_POLICY, tokenization_config),
+        **identity, "sample_id": sample["sample_id"],
         "token_count": None, "token_logprobs": None,
         "word_nll": None, "token_normalized_nll": None,
         **aligned,
@@ -87,6 +96,12 @@ def evaluate_sample(model, tokenizer, sample: dict, tokenization_config: dict,
 
     import torch
 
+    vocab_size = model.config.vocab_size
+    if result_schema_id == RESULT_V3_SCHEMA_ID:
+        expected_vocab_size = identity["measurement_config"]["vocab_size"]
+        if type(vocab_size) is not int or vocab_size != expected_vocab_size:
+            raise ValueError(f"Model config vocab_size {vocab_size!r} does not match pinned size {expected_vocab_size}")
+
     if len(full_ids) > model.config.max_position_embeddings:
         raise ValueError("Input exceeds the model context window; truncation is disabled")
     input_ids = torch.tensor([full_ids], dtype=torch.long, device=model.device)
@@ -95,8 +110,10 @@ def evaluate_sample(model, tokenizer, sample: dict, tokenization_config: dict,
     with torch.inference_mode():
         outputs = model(input_ids=input_ids, attention_mask=torch.ones_like(input_ids),
                         return_dict=True, output_hidden_states=False)
+        if result_schema_id == RESULT_V3_SCHEMA_ID and outputs.logits.dtype != torch.float16:
+            raise RuntimeError("v3 requires FP16 forward logits")
         record.update(compute_token_nll(
             outputs.logits, input_ids, record["alignment"]["target_token_indices"],
-            model.config.vocab_size, include_uncertainty=include_uncertainty,
+            vocab_size, include_uncertainty=include_uncertainty,
         ))
     return record
