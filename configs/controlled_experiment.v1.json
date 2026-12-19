@@ -6,17 +6,17 @@
   "dataset_release": {"status": "candidate", "manifest_sha256": null},
   "protocol": {
     "path": "docs/research_protocol.md",
-    "version": "v0.5",
+    "version": "v0.6",
     "status": "draft",
     "document_sha256": null,
-    "primary_metric": null,
+    "primary_metric": "word_nll",
     "reviewers": []
   },
   "compute": {
     "model_id": "nafie-ai/nafie-473M",
     "model_revision": "20477766abe4ca9e5ef3ef8891164a346887bba8",
     "profile": "single_cuda_fp16_logsoftmax_fp32_v1",
-    "allowed_gpu_names": [],
+    "allowed_gpu_names": ["NVIDIA GeForce RTX 3060 Laptop GPU"],
     "reference_policy": "historical_four_strict"
   }
 }

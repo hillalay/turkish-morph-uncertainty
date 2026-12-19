@@ -192,6 +192,10 @@ def validate_rows(rows, records, config_id):
             validate_result_records([result], [by_id[sample_id]['sample']])
             if result['sample_id'] != sample_id or row['status'] != result['status'] or row['error'] != result['error']:
                 raise ValueError('Result row and v3 payload disagree')
+            frozen = by_id[sample_id]['tokenization']
+            if row['status'] == 'ok' and (result['token_count'] != frozen['token_count']
+                                           or result['alignment'] != frozen['alignment']):
+                raise ValueError('Result tokenization differs from the frozen controlled record')
     counts = Counter(row['status'] for row in rows)
     return {'successful_count': counts.get('ok', 0),
             'alignment_error_count': counts.get('alignment_error', 0),

@@ -149,6 +149,10 @@ Sonraki ayrı tanıda iki Python sürecinde 40'ar kayıt ölçüldü. Yerel sonu
 - [x] B3. Ana ölçütü hedef tokenları boyunca **ortalama predictive entropy** olarak
   tanımla; token entropy dizisini de sakla. Word NLL ve token başına NLL yardımcı
   ölçütlerdir. Bu özet, sözcüğün bütün olası biçimlerinin entropisi değildir.
+
+  Bu, ilk pilot taslağındaki önceliktir. V0.6 teknik önerisi ortak-prefix entropy
+  sınırı nedeniyle word NLL'yi ana; entropy, token başına NLL ve rank'i
+  tamamlayıcı yapar. Ekip incelemesi ve kabul kaydı hâlâ bekleniyor.
 - [x] B4. Baştaki boşluğun dahil olduğu ölçüm aralığını ve ilk tokenın anlamını
   protokole yaz. Entropy, teacher forcing altında ziyaret edilen konumlardaki
   sonraki-token dağılımlarından hesaplanır.
@@ -270,6 +274,12 @@ görevleri tamamlandı işaretlenmez.
 doğrulama başarılıdır; tekrar üretim komutu ve kullanılan sürümler kayıtlıdır.
 
 ### G — Ana analiz ve sağlamlık kontrolleri
+
+Kod hazırlığı: `analyze_controlled_pairs.py`, sabit girdileri ve ölçüm
+çıktılarını doğrulayıp çift farkları, kök düzeyinde özet/bootstrap, token
+tabakaları ve PNG/SVG figürleri üretir. Eksik aileler açıkça listelenir; tek
+ailede popülasyon aralığı verilmez. Gerçek ana ölçüm olmadığı için aşağıdaki
+sonuç görevleri kapatılmaz. [Yöntem ve paylaşılmış inceleme](paired_analysis_and_shared_review.md).
 
 - [ ] G1. POS, ek sayısı, kök ve token sayısı grupları için örnek sayıları,
   dağılımlar ve hizalama başarı oranlarını raporla.

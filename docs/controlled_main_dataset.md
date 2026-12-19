@@ -86,6 +86,11 @@ ayrıca bağlanmalıdır.
 
 ## Tekrar üretim ve inceleme
 
+Kullanıcı incelemeyi iki kişinin paylaşacağını belirtti. Aynı kökü bölmeyen
+120+120 hazır tablolar ve kısmi kararları birleştirme komutları
+[paylaşılan inceleme kılavuzundadır](paired_analysis_and_shared_review.md).
+Özgün inceleme manifesti ve bu sayfadaki tam tablo yöntemi korunur.
+
 Kurulu morfoloji/Transformers ortamı ve önbellekte sabit Nafie tokenizer'ı
 gereklidir. Model ağırlıkları yüklenmez; CUDA çıkarımı yapılmaz.
 

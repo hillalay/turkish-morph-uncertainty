@@ -23,8 +23,10 @@ $env:TRANSFORMERS_OFFLINE = '1'
 ```
 
 Varsayılan ayarlar [controlled_experiment.v1.json](../configs/controlled_experiment.v1.json)
-dosyasındadır. Bu dosya özellikle **draft/candidate** bırakıldı; sahte inceleyen
-adları, onay tarihleri, metrik kararı veya donanım kabulü yazılmadı.
+dosyasındadır. Bu dosya özellikle **draft/candidate** bırakıldı; inceleyen
+adları, onay tarihleri veya ortak kabul yazılmadı. V0.6 teknik önerisi word NLL
+ve önceki referansları geçen RTX 3060 Laptop GPU'yu varsayılan olarak seçer;
+[gerekçe ve kalan insan kararları](paired_analysis_and_shared_review.md) ayrıdır.
 Hazırlık kontrolü çıkış kodu `0` ile hazır, `2` ile bekleyen işler olduğunu,
 `1` ile geçersiz girdi/çalışma hatasını bildirir. Bugünkü beklenen sonuç `2`'dir.
 
