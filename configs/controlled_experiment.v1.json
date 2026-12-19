@@ -1,0 +1,22 @@
+{
+  "config_version": "controlled-experiment-v1",
+  "experiment_id": "experiment_003_controlled_morphology",
+  "dataset_dir": "data/main/controlled_v2_draft",
+  "plan_path": "data/design/controlled_main_plan.v1.json",
+  "dataset_release": {"status": "candidate", "manifest_sha256": null},
+  "protocol": {
+    "path": "docs/research_protocol.md",
+    "version": "v0.5",
+    "status": "draft",
+    "document_sha256": null,
+    "primary_metric": null,
+    "reviewers": []
+  },
+  "compute": {
+    "model_id": "nafie-ai/nafie-473M",
+    "model_revision": "20477766abe4ca9e5ef3ef8891164a346887bba8",
+    "profile": "single_cuda_fp16_logsoftmax_fp32_v1",
+    "allowed_gpu_names": [],
+    "reference_policy": "historical_four_strict"
+  }
+}

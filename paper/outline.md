@@ -189,6 +189,12 @@ karşılaştırmalarını ve tek/çok token ayrımını korumalıdır.
 
 ### 4.3. Ana deney
 
+V2 veriyi ve incelemeleri sabit içerik manifestine bağlayan ayrı deney
+çalıştırıcısı hazırlandı. Çalıştırıcı, ana veri öncesinde eski dört referansı
+korunan toleransla sınar; kesinti/hata günlüğü ve v3/CSV doğrulaması içerir.
+Akış sentetik model testleriyle doğrulandı; gerçek hazırlık kontrolü veri ve
+protokol kararlarının beklediğini gösterdi. Bu hazırlık ana deney sonucu değildir.
+
 İP4 tamamlandığında dondurulmuş veri, ölçüm kapsama oranı, hata dağılımları,
 etki büyüklükleri ve uygun belirsizlik aralıkları eklenecek.
 
