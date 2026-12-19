@@ -130,17 +130,22 @@ morfoloji etkisi gibi sunulmayacaktır.
 
 ### 3.4. Kontrollü karşılaştırma ve analiz
 
-[Protokol v0.5](../docs/research_protocol.md) kök/bağlam içi önceden tanımlı
+[Protokol v0.6](../docs/research_protocol.md) kök/bağlam içi önceden tanımlı
 çiftleri, POS ve karşıtlık türlerini ayrı raporlamayı önerir. Bağlam farkları
 önce kök içinde ortalanacak; kökler eşit ağırlıkla özetlenecektir. Ana veri
 için önerilen belirsizlik hesabı kök ailesi düzeyinde 5.000 yeniden örnekleme,
-seed `20261213` ve %95 percentile aralığıdır. Bu yöntem henüz uygulanmadı;
-protokolün ekip incelemesi ve ana veri dondurma kararı bekleniyor.
+seed `20261213` ve %95 percentile aralığıdır. Analiz kodu sentetik verilerle
+test edildi; gerçek ana ölçüm henüz yoktur. V0.6 teknik önerisinde word NLL
+ana ölçüt, entropy/token başına NLL/rank tamamlayıcıdır. Ortak-prefix entropy
+sınırı bu ayrımı gerektirir; araştırmanın entropy kapsamı korunur.
+Protokolün ekip incelemesi ve veri dondurma kararı bekleniyor.
 
 Token ve karakter sayıları çiftlerle birlikte verilecek; tek/çok tokenlı ve
 aynı token sayılı çiftler ayrıca özetlenecektir. Sıklık kontrol edilmiş değildir.
 Eksik bir üyesi olan çift birincil analize alınmayacak, eksik ve hatalı kayıtların
-sayıları saklanacaktır. Bu kararlar yeni ana deney sonuçlarına bakılarak seçilmedi.
+sayıları saklanacaktır. Bir metrik/karşıtlık/token tabakasında planlı çifti eksik
+olan aile, kalan bağlamlarla doldurulmadan o özette eksik sayılır. Bu kararlar
+yeni ana deney sonuçlarına bakılarak seçilmedi.
 
 ## 4. Deneyler ve bulgular
 

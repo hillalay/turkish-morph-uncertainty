@@ -1,0 +1,452 @@
+{
+  "status": "assigned_not_human_approved",
+  "source_input_sha256": {
+    "dataset.jsonl": "148f57040a990d0a967e2fdeff345f246623b8043235a9b8722088136790e45f",
+    "groups.json": "b9274d300d62e47a320570b430916280eb190abc9586d8f5526e68a528071733",
+    "review_sheet.csv": "9fe915843e35a32d33376e764cb8267c61f4cc7c7b156ec6e8133db61a36f37c"
+  },
+  "assignments": {
+    "ceren": {
+      "assignee": "Ceren",
+      "sample_count": 120,
+      "pos_counts": {
+        "NOUN": 64,
+        "VERB": 56
+      },
+      "family_ids": [
+        "main-n01",
+        "main-n03",
+        "main-n05",
+        "main-n07",
+        "main-n09",
+        "main-n11",
+        "main-n13",
+        "main-n15",
+        "main-v02",
+        "main-v04",
+        "main-v06",
+        "main-v08",
+        "main-v10",
+        "main-v12",
+        "main-v14"
+      ],
+      "sample_ids": [
+        "main-n01-c01-f1",
+        "main-n01-c01-f2",
+        "main-n01-c01-f3",
+        "main-n01-c01-f4",
+        "main-n01-c02-f1",
+        "main-n01-c02-f2",
+        "main-n01-c02-f3",
+        "main-n01-c02-f4",
+        "main-n03-c01-f1",
+        "main-n03-c01-f2",
+        "main-n03-c01-f3",
+        "main-n03-c01-f4",
+        "main-n03-c02-f1",
+        "main-n03-c02-f2",
+        "main-n03-c02-f3",
+        "main-n03-c02-f4",
+        "main-n05-c01-f1",
+        "main-n05-c01-f2",
+        "main-n05-c01-f3",
+        "main-n05-c01-f4",
+        "main-n05-c02-f1",
+        "main-n05-c02-f2",
+        "main-n05-c02-f3",
+        "main-n05-c02-f4",
+        "main-n07-c01-f1",
+        "main-n07-c01-f2",
+        "main-n07-c01-f3",
+        "main-n07-c01-f4",
+        "main-n07-c02-f1",
+        "main-n07-c02-f2",
+        "main-n07-c02-f3",
+        "main-n07-c02-f4",
+        "main-n09-c01-f1",
+        "main-n09-c01-f2",
+        "main-n09-c01-f3",
+        "main-n09-c01-f4",
+        "main-n09-c02-f1",
+        "main-n09-c02-f2",
+        "main-n09-c02-f3",
+        "main-n09-c02-f4",
+        "main-n11-c01-f1",
+        "main-n11-c01-f2",
+        "main-n11-c01-f3",
+        "main-n11-c01-f4",
+        "main-n11-c02-f1",
+        "main-n11-c02-f2",
+        "main-n11-c02-f3",
+        "main-n11-c02-f4",
+        "main-n13-c01-f1",
+        "main-n13-c01-f2",
+        "main-n13-c01-f3",
+        "main-n13-c01-f4",
+        "main-n13-c02-f1",
+        "main-n13-c02-f2",
+        "main-n13-c02-f3",
+        "main-n13-c02-f4",
+        "main-n15-c01-f1",
+        "main-n15-c01-f2",
+        "main-n15-c01-f3",
+        "main-n15-c01-f4",
+        "main-n15-c02-f1",
+        "main-n15-c02-f2",
+        "main-n15-c02-f3",
+        "main-n15-c02-f4",
+        "main-v02-c01-f1",
+        "main-v02-c01-f2",
+        "main-v02-c01-f3",
+        "main-v02-c01-f4",
+        "main-v02-c02-f1",
+        "main-v02-c02-f2",
+        "main-v02-c02-f3",
+        "main-v02-c02-f4",
+        "main-v04-c01-f1",
+        "main-v04-c01-f2",
+        "main-v04-c01-f3",
+        "main-v04-c01-f4",
+        "main-v04-c02-f1",
+        "main-v04-c02-f2",
+        "main-v04-c02-f3",
+        "main-v04-c02-f4",
+        "main-v06-c01-f1",
+        "main-v06-c01-f2",
+        "main-v06-c01-f3",
+        "main-v06-c01-f4",
+        "main-v06-c02-f1",
+        "main-v06-c02-f2",
+        "main-v06-c02-f3",
+        "main-v06-c02-f4",
+        "main-v08-c01-f1",
+        "main-v08-c01-f2",
+        "main-v08-c01-f3",
+        "main-v08-c01-f4",
+        "main-v08-c02-f1",
+        "main-v08-c02-f2",
+        "main-v08-c02-f3",
+        "main-v08-c02-f4",
+        "main-v10-c01-f1",
+        "main-v10-c01-f2",
+        "main-v10-c01-f3",
+        "main-v10-c01-f4",
+        "main-v10-c02-f1",
+        "main-v10-c02-f2",
+        "main-v10-c02-f3",
+        "main-v10-c02-f4",
+        "main-v12-c01-f1",
+        "main-v12-c01-f2",
+        "main-v12-c01-f3",
+        "main-v12-c01-f4",
+        "main-v12-c02-f1",
+        "main-v12-c02-f2",
+        "main-v12-c02-f3",
+        "main-v12-c02-f4",
+        "main-v14-c01-f1",
+        "main-v14-c01-f2",
+        "main-v14-c01-f3",
+        "main-v14-c01-f4",
+        "main-v14-c02-f1",
+        "main-v14-c02-f2",
+        "main-v14-c02-f3",
+        "main-v14-c02-f4"
+      ]
+    },
+    "hilal": {
+      "assignee": "Hilal Ay",
+      "sample_count": 120,
+      "pos_counts": {
+        "NOUN": 56,
+        "VERB": 64
+      },
+      "family_ids": [
+        "main-n02",
+        "main-n04",
+        "main-n06",
+        "main-n08",
+        "main-n10",
+        "main-n12",
+        "main-n14",
+        "main-v01",
+        "main-v03",
+        "main-v05",
+        "main-v07",
+        "main-v09",
+        "main-v11",
+        "main-v13",
+        "main-v15"
+      ],
+      "sample_ids": [
+        "main-n02-c01-f1",
+        "main-n02-c01-f2",
+        "main-n02-c01-f3",
+        "main-n02-c01-f4",
+        "main-n02-c02-f1",
+        "main-n02-c02-f2",
+        "main-n02-c02-f3",
+        "main-n02-c02-f4",
+        "main-n04-c01-f1",
+        "main-n04-c01-f2",
+        "main-n04-c01-f3",
+        "main-n04-c01-f4",
+        "main-n04-c02-f1",
+        "main-n04-c02-f2",
+        "main-n04-c02-f3",
+        "main-n04-c02-f4",
+        "main-n06-c01-f1",
+        "main-n06-c01-f2",
+        "main-n06-c01-f3",
+        "main-n06-c01-f4",
+        "main-n06-c02-f1",
+        "main-n06-c02-f2",
+        "main-n06-c02-f3",
+        "main-n06-c02-f4",
+        "main-n08-c01-f1",
+        "main-n08-c01-f2",
+        "main-n08-c01-f3",
+        "main-n08-c01-f4",
+        "main-n08-c02-f1",
+        "main-n08-c02-f2",
+        "main-n08-c02-f3",
+        "main-n08-c02-f4",
+        "main-n10-c01-f1",
+        "main-n10-c01-f2",
+        "main-n10-c01-f3",
+        "main-n10-c01-f4",
+        "main-n10-c02-f1",
+        "main-n10-c02-f2",
+        "main-n10-c02-f3",
+        "main-n10-c02-f4",
+        "main-n12-c01-f1",
+        "main-n12-c01-f2",
+        "main-n12-c01-f3",
+        "main-n12-c01-f4",
+        "main-n12-c02-f1",
+        "main-n12-c02-f2",
+        "main-n12-c02-f3",
+        "main-n12-c02-f4",
+        "main-n14-c01-f1",
+        "main-n14-c01-f2",
+        "main-n14-c01-f3",
+        "main-n14-c01-f4",
+        "main-n14-c02-f1",
+        "main-n14-c02-f2",
+        "main-n14-c02-f3",
+        "main-n14-c02-f4",
+        "main-v01-c01-f1",
+        "main-v01-c01-f2",
+        "main-v01-c01-f3",
+        "main-v01-c01-f4",
+        "main-v01-c02-f1",
+        "main-v01-c02-f2",
+        "main-v01-c02-f3",
+        "main-v01-c02-f4",
+        "main-v03-c01-f1",
+        "main-v03-c01-f2",
+        "main-v03-c01-f3",
+        "main-v03-c01-f4",
+        "main-v03-c02-f1",
+        "main-v03-c02-f2",
+        "main-v03-c02-f3",
+        "main-v03-c02-f4",
+        "main-v05-c01-f1",
+        "main-v05-c01-f2",
+        "main-v05-c01-f3",
+        "main-v05-c01-f4",
+        "main-v05-c02-f1",
+        "main-v05-c02-f2",
+        "main-v05-c02-f3",
+        "main-v05-c02-f4",
+        "main-v07-c01-f1",
+        "main-v07-c01-f2",
+        "main-v07-c01-f3",
+        "main-v07-c01-f4",
+        "main-v07-c02-f1",
+        "main-v07-c02-f2",
+        "main-v07-c02-f3",
+        "main-v07-c02-f4",
+        "main-v09-c01-f1",
+        "main-v09-c01-f2",
+        "main-v09-c01-f3",
+        "main-v09-c01-f4",
+        "main-v09-c02-f1",
+        "main-v09-c02-f2",
+        "main-v09-c02-f3",
+        "main-v09-c02-f4",
+        "main-v11-c01-f1",
+        "main-v11-c01-f2",
+        "main-v11-c01-f3",
+        "main-v11-c01-f4",
+        "main-v11-c02-f1",
+        "main-v11-c02-f2",
+        "main-v11-c02-f3",
+        "main-v11-c02-f4",
+        "main-v13-c01-f1",
+        "main-v13-c01-f2",
+        "main-v13-c01-f3",
+        "main-v13-c01-f4",
+        "main-v13-c02-f1",
+        "main-v13-c02-f2",
+        "main-v13-c02-f3",
+        "main-v13-c02-f4",
+        "main-v15-c01-f1",
+        "main-v15-c01-f2",
+        "main-v15-c01-f3",
+        "main-v15-c01-f4",
+        "main-v15-c02-f1",
+        "main-v15-c02-f2",
+        "main-v15-c02-f3",
+        "main-v15-c02-f4"
+      ]
+    }
+  },
+  "ai_attention_count": 24,
+  "ai_attention": [
+    {
+      "sample_id": "main-n04-c01-f3",
+      "notes": [
+        "İyelikli kamusal mekân: dilbilgisel olabilir; sahiplik/aidiyet yorumunun bu kısa bağlamda doğallığını değerlendirin."
+      ]
+    },
+    {
+      "sample_id": "main-n04-c01-f4",
+      "notes": [
+        "İyelikli kamusal mekân: dilbilgisel olabilir; sahiplik/aidiyet yorumunun bu kısa bağlamda doğallığını değerlendirin."
+      ]
+    },
+    {
+      "sample_id": "main-n04-c02-f3",
+      "notes": [
+        "İyelikli kamusal mekân: dilbilgisel olabilir; sahiplik/aidiyet yorumunun bu kısa bağlamda doğallığını değerlendirin."
+      ]
+    },
+    {
+      "sample_id": "main-n04-c02-f4",
+      "notes": [
+        "İyelikli kamusal mekân: dilbilgisel olabilir; sahiplik/aidiyet yorumunun bu kısa bağlamda doğallığını değerlendirin."
+      ]
+    },
+    {
+      "sample_id": "main-n05-c01-f3",
+      "notes": [
+        "İyelikli kamusal mekân: dilbilgisel olabilir; sahiplik/aidiyet yorumunun bu kısa bağlamda doğallığını değerlendirin."
+      ]
+    },
+    {
+      "sample_id": "main-n05-c01-f4",
+      "notes": [
+        "İyelikli kamusal mekân: dilbilgisel olabilir; sahiplik/aidiyet yorumunun bu kısa bağlamda doğallığını değerlendirin."
+      ]
+    },
+    {
+      "sample_id": "main-n05-c02-f3",
+      "notes": [
+        "İyelikli kamusal mekân: dilbilgisel olabilir; sahiplik/aidiyet yorumunun bu kısa bağlamda doğallığını değerlendirin."
+      ]
+    },
+    {
+      "sample_id": "main-n05-c02-f4",
+      "notes": [
+        "İyelikli kamusal mekân: dilbilgisel olabilir; sahiplik/aidiyet yorumunun bu kısa bağlamda doğallığını değerlendirin."
+      ]
+    },
+    {
+      "sample_id": "main-n07-c01-f3",
+      "notes": [
+        "İyelikli kamusal mekân: dilbilgisel olabilir; sahiplik/aidiyet yorumunun bu kısa bağlamda doğallığını değerlendirin."
+      ]
+    },
+    {
+      "sample_id": "main-n07-c01-f4",
+      "notes": [
+        "İyelikli kamusal mekân: dilbilgisel olabilir; sahiplik/aidiyet yorumunun bu kısa bağlamda doğallığını değerlendirin."
+      ]
+    },
+    {
+      "sample_id": "main-n07-c02-f3",
+      "notes": [
+        "İyelikli kamusal mekân: dilbilgisel olabilir; sahiplik/aidiyet yorumunun bu kısa bağlamda doğallığını değerlendirin."
+      ]
+    },
+    {
+      "sample_id": "main-n07-c02-f4",
+      "notes": [
+        "İyelikli kamusal mekân: dilbilgisel olabilir; sahiplik/aidiyet yorumunun bu kısa bağlamda doğallığını değerlendirin."
+      ]
+    },
+    {
+      "sample_id": "main-n08-c01-f3",
+      "notes": [
+        "İyelikli kamusal mekân: dilbilgisel olabilir; sahiplik/aidiyet yorumunun bu kısa bağlamda doğallığını değerlendirin."
+      ]
+    },
+    {
+      "sample_id": "main-n08-c01-f4",
+      "notes": [
+        "İyelikli kamusal mekân: dilbilgisel olabilir; sahiplik/aidiyet yorumunun bu kısa bağlamda doğallığını değerlendirin."
+      ]
+    },
+    {
+      "sample_id": "main-n08-c02-f3",
+      "notes": [
+        "İyelikli kamusal mekân: dilbilgisel olabilir; sahiplik/aidiyet yorumunun bu kısa bağlamda doğallığını değerlendirin."
+      ]
+    },
+    {
+      "sample_id": "main-n08-c02-f4",
+      "notes": [
+        "İyelikli kamusal mekân: dilbilgisel olabilir; sahiplik/aidiyet yorumunun bu kısa bağlamda doğallığını değerlendirin."
+      ]
+    },
+    {
+      "sample_id": "main-n11-c01-f3",
+      "notes": [
+        "İyelikli kamusal mekân: dilbilgisel olabilir; sahiplik/aidiyet yorumunun bu kısa bağlamda doğallığını değerlendirin."
+      ]
+    },
+    {
+      "sample_id": "main-n11-c01-f4",
+      "notes": [
+        "İyelikli kamusal mekân: dilbilgisel olabilir; sahiplik/aidiyet yorumunun bu kısa bağlamda doğallığını değerlendirin."
+      ]
+    },
+    {
+      "sample_id": "main-n11-c02-f3",
+      "notes": [
+        "İyelikli kamusal mekân: dilbilgisel olabilir; sahiplik/aidiyet yorumunun bu kısa bağlamda doğallığını değerlendirin."
+      ]
+    },
+    {
+      "sample_id": "main-n11-c02-f4",
+      "notes": [
+        "İyelikli kamusal mekân: dilbilgisel olabilir; sahiplik/aidiyet yorumunun bu kısa bağlamda doğallığını değerlendirin."
+      ]
+    },
+    {
+      "sample_id": "main-v13-c02-f1",
+      "notes": [
+        "Şehirle “ilk karşılaşma” ifadesinin doğallığını değerlendirin; “Kısa sürede bu şehri ” olası yeni bağlam önerisidir, mevcut veri değiştirilmedi."
+      ]
+    },
+    {
+      "sample_id": "main-v13-c02-f2",
+      "notes": [
+        "Şehirle “ilk karşılaşma” ifadesinin doğallığını değerlendirin; “Kısa sürede bu şehri ” olası yeni bağlam önerisidir, mevcut veri değiştirilmedi."
+      ]
+    },
+    {
+      "sample_id": "main-v13-c02-f3",
+      "notes": [
+        "Şehirle “ilk karşılaşma” ifadesinin doğallığını değerlendirin; “Kısa sürede bu şehri ” olası yeni bağlam önerisidir, mevcut veri değiştirilmedi."
+      ]
+    },
+    {
+      "sample_id": "main-v13-c02-f4",
+      "notes": [
+        "Şehirle “ilk karşılaşma” ifadesinin doğallığını değerlendirin; “Kısa sürede bu şehri ” olası yeni bağlam önerisidir, mevcut veri değiştirilmedi."
+      ]
+    }
+  ],
+  "human_decisions_created": 0
+}

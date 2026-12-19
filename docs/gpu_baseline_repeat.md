@@ -166,3 +166,18 @@ arşivle uyum, varsayılan backend ayarları ve PyTorch derlemesi karşılaştı
 Bu çalıştırma henüz yapılmadı. Tanı betiği, eksik/yinelenmiş kimlikleri ve
 çalıştırmalar arasındaki yapılandırma farklarını reddeder. Yeni testler, yerel
 eşitliğin eski referans uyumu diye sayılmamasını ayrıca doğrular.
+
+## 19 Aralık güncel ortam kontrolü
+
+Python 3.13.3 ile onarılmış mevcut ortamda onaylı pilot gerçek RTX 4070 modeliyle
+tekrar denendi. [Yeni raporda](../experiments/experiment_001_repeat_2026_12_19_rtx4070/experiment_report.md)
+ilk dört ölçüm başarılı, eski referans karşılaştırması yine **0/4**; 36 örnek
+denenmedi. En büyük mutlak word NLL farkı yaklaşık **0,002621174 nat**.
+Tolerans ve eski arşiv değerleri değiştirilmedi. Yeni denemenin dört kaydındaki
+NLL alanları 13 Aralık yerel tekrarındaki dört kayıtla tam eşleşti;
+[makine kaydı](validation/paired_analysis_shared_review_2026-12-19.json).
+Bu tekrar ana deney değildir ve farklı donanımdaki sapmanın nedenini kanıtlamaz.
+
+Ana deney taslağı, eski NLL sonuçlarını 40/40 yeniden üreten RTX 3060 Laptop
+GPU'yu varsayılan olarak seçer. Bu tercih, 4070'yi eski referans kapısından
+geçmiş saymaz; ana çalıştırıcı aynı dört referansı yine kontrol edecektir.

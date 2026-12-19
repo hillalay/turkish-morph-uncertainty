@@ -20,3 +20,9 @@
 /scripts/build_controlled_dataset.py text eol=lf
 /configs/controlled_experiment.v1.json text eol=lf
 /scripts/run_controlled_experiment.py text eol=lf
+/scripts/analyze_controlled_pairs.py text eol=lf
+/scripts/shared_controlled_review.py text eol=lf
+/data/review_batches/** text eol=lf
+/experiments/experiment_001_repeat_2026_12_19_rtx4070/** text eol=lf
+/results/analysis/experiment_003_controlled_morphology/** text eol=lf
+/results/analysis/experiment_003_controlled_morphology/*.png -text

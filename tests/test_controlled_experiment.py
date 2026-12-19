@@ -14,6 +14,9 @@ from scripts.validate_dataset import ROOT, read_jsonl
 from tests.test_token_nll import CharacterTokenizer, make_model
 from turkish_llm_morphology.result_contract import NAFIE_VOCAB_SIZE
 
+TEST_TMP = ROOT / '.cache/verification_tmp'
+TEST_TMP.mkdir(parents=True, exist_ok=True)
+
 
 def accepted_config():
     """Synthetic in-memory decisions; never written into project attestations."""
@@ -66,7 +69,7 @@ class ControlledExperimentContractTests(unittest.TestCase):
             experiment.workspace_path(ROOT.parent / 'outside')
 
     def test_sealing_does_not_invent_reviews_or_create_a_file_when_not_ready(self):
-        with tempfile.TemporaryDirectory() as directory:
+        with tempfile.TemporaryDirectory(dir=TEST_TMP) as directory:
             output = Path(directory) / 'sealed.json'
             with patch.object(experiment, 'prepare', return_value=({}, [], [], {'blockers': ['240 pending']})):
                 with self.assertRaisesRegex(ValueError, '240 pending'):
@@ -74,7 +77,7 @@ class ControlledExperimentContractTests(unittest.TestCase):
             self.assertFalse(output.exists())
 
     def test_sealing_binds_existing_content_without_overwriting_a_config(self):
-        with tempfile.TemporaryDirectory() as directory:
+        with tempfile.TemporaryDirectory(dir=TEST_TMP) as directory:
             output = Path(directory) / 'sealed.json'
             prepared = (accepted_config(), [], [], {'blockers': [], 'manifest_sha256': 'test-existing-content'})
             with patch.object(experiment, 'prepare', return_value=prepared):
@@ -85,7 +88,7 @@ class ControlledExperimentContractTests(unittest.TestCase):
                     experiment.seal_config(experiment.CONFIG, output)
 
     def test_draft_inputs_stop_before_model_loading_or_creating_experiment_directory(self):
-        with tempfile.TemporaryDirectory() as directory:
+        with tempfile.TemporaryDirectory(dir=TEST_TMP) as directory:
             output = Path(directory) / 'run'
             prepared = (accepted_config(), [], [], {'ready': False, 'blockers': ['240 pending']})
             with patch.object(experiment, 'prepare', return_value=prepared), patch.object(experiment, 'load_nafie') as loader:
@@ -109,6 +112,10 @@ class ControlledExperimentContractTests(unittest.TestCase):
 class ControlledExperimentRunnerTests(unittest.TestCase):
     def setUp(self):
         self.records = read_jsonl(controlled.OUTPUT / 'dataset.jsonl')[:8]
+        # CPU fixture inputs use its character tokenizer, not the real Nafie
+        # tokenization saved in the candidate release.
+        for record in self.records:
+            record['tokenization'] = controlled.tokenize_record(CharacterTokenizer(), record['sample'])
         self.groups = controlled.comparison_groups(self.records)
 
     def run_fixture(self, output, *, references_pass=True, fail_main=False, interrupt=False, cuda=True, change_inputs=False):
@@ -148,7 +155,7 @@ class ControlledExperimentRunnerTests(unittest.TestCase):
         return report, calls
 
     def test_full_fixture_run_persists_v3_results_full_record_bindings_and_equal_csv(self):
-        with tempfile.TemporaryDirectory() as directory:
+        with tempfile.TemporaryDirectory(dir=TEST_TMP) as directory:
             output = Path(directory) / 'run'
             report, calls = self.run_fixture(output)
             self.assertEqual(report['status'], 'ok', report.get('validation_error'))
@@ -160,7 +167,7 @@ class ControlledExperimentRunnerTests(unittest.TestCase):
             self.assertEqual(len(read_jsonl(output / 'reference_controls.jsonl')), 4)
 
     def test_historical_reference_failure_stops_before_any_main_sample(self):
-        with tempfile.TemporaryDirectory() as directory:
+        with tempfile.TemporaryDirectory(dir=TEST_TMP) as directory:
             output = Path(directory) / 'run'
             report, calls = self.run_fixture(output, references_pass=False)
             self.assertEqual(report['status'], 'error')
@@ -170,34 +177,34 @@ class ControlledExperimentRunnerTests(unittest.TestCase):
             self.assertFalse(report['reference_controls_passed'])
 
     def test_per_sample_failure_is_retained_without_hiding_other_samples(self):
-        with tempfile.TemporaryDirectory() as directory:
+        with tempfile.TemporaryDirectory(dir=TEST_TMP) as directory:
             report, _ = self.run_fixture(Path(directory) / 'run', fail_main=True)
             self.assertEqual(report['status'], 'validation_failed')
             self.assertEqual(report['coverage']['computation_error_count'], 1)
             self.assertEqual(report['coverage']['successful_count'], 7)
 
     def test_interrupt_preserves_explicit_unattempted_coverage(self):
-        with tempfile.TemporaryDirectory() as directory:
+        with tempfile.TemporaryDirectory(dir=TEST_TMP) as directory:
             report, calls = self.run_fixture(Path(directory) / 'run', interrupt=True)
             self.assertEqual(report['status'], 'interrupted')
             self.assertEqual(len(calls), 5)
             self.assertEqual(len(report['coverage']['not_attempted_sample_ids']), 8)
 
     def test_cpu_fallback_is_disabled_and_empty_results_are_explicit(self):
-        with tempfile.TemporaryDirectory() as directory:
+        with tempfile.TemporaryDirectory(dir=TEST_TMP) as directory:
             report, calls = self.run_fixture(Path(directory) / 'run', cuda=False)
             self.assertEqual(report['status'], 'error')
             self.assertEqual(calls, [])
             self.assertEqual(report['coverage']['persisted_count'], 0)
 
     def test_changed_inputs_invalidate_an_otherwise_successful_run(self):
-        with tempfile.TemporaryDirectory() as directory:
+        with tempfile.TemporaryDirectory(dir=TEST_TMP) as directory:
             report, _ = self.run_fixture(Path(directory) / 'run', change_inputs=True)
             self.assertEqual(report['status'], 'validation_failed')
             self.assertIn('changed during', report['validation_error'])
 
     def test_row_validator_rejects_duplicates_stale_records_and_config_mismatch(self):
-        with tempfile.TemporaryDirectory() as directory:
+        with tempfile.TemporaryDirectory(dir=TEST_TMP) as directory:
             output = Path(directory) / 'run'
             report, _ = self.run_fixture(output)
             rows = read_jsonl(output / 'results.jsonl')
@@ -210,6 +217,11 @@ class ControlledExperimentRunnerTests(unittest.TestCase):
                 experiment.validate_rows(stale, self.records, identity)
             with self.assertRaisesRegex(ValueError, 'identity'):
                 experiment.validate_rows(rows, self.records, 'wrong config')
+            other_tokenization = copy.deepcopy(self.records)
+            other_tokenization[0]['tokenization']['token_count'] += 1
+            rows[0]['controlled_record_sha256'] = controlled.record_sha256(other_tokenization[0])
+            with self.assertRaisesRegex(ValueError, 'tokenization differs'):
+                experiment.validate_rows(rows, other_tokenization, identity)
 
 
 if __name__ == '__main__':
