@@ -1,0 +1,30 @@
+{
+  "status": "candidate_not_frozen_hilal_review_pending",
+  "previous_decisions": {
+    "path": "data/review_batches/controlled_v2_shared/birlesik.csv",
+    "sha256": "7764c706844dab92b6b217f499b0bbae8d817d41c5eaa7b00f5b2039d196bb5d"
+  },
+  "previous_dataset_sha256": "148f57040a990d0a967e2fdeff345f246623b8043235a9b8722088136790e45f",
+  "revised_dataset_sha256": "62657c7ad7d2a8a39c2c21968a90f0ddf4f3221ee7916d039aac425836b36a45",
+  "migrated_unchanged_records": 236,
+  "comparison_rule": "Complete v2 records equal after removing dataset_version only for migrated rows; existing reviewer, timestamp, status and notes preserved.",
+  "new_context_approved_by": "Ceren",
+  "approval_source": "Explicit acceptance of the four Deneyince sentences in this conversation; timestamp is recording time.",
+  "changed_ids": [
+    "main-v13-c01-f1",
+    "main-v13-c01-f2",
+    "main-v13-c01-f3",
+    "main-v13-c01-f4"
+  ],
+  "changed_checks": [
+    "target text unchanged",
+    "affix counts and morpheme paths unchanged",
+    "comparison group membership unchanged",
+    "target token IDs unchanged"
+  ],
+  "decision_counts": {
+    "approved": 237,
+    "rejected": 3
+  },
+  "model_inference_performed": false
+}
