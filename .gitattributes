@@ -1,0 +1,14 @@
+# These archives use byte-level SHA-256 manifests. Preserve their recorded
+# checkout bytes on every platform; do not rely on core.autocrlf.
+/data/pilot/morphology_pilot_dataset.jsonl text eol=lf
+/data/pilot/morphology_pilot_analyses.jsonl text eol=lf
+/data/pilot/morphology_pilot_review.json text eol=crlf
+/experiments/experiment_001_nafie_morphology/results.* text eol=lf
+/experiments/experiment_002_nafie_morphology_uncertainty/results.* text eol=lf
+/experiments/experiment_001_nafie_morphology/metadata.json text eol=lf
+/experiments/experiment_002_nafie_morphology_uncertainty/metadata.json text eol=lf
+/results/analysis/experiment_002_nafie_morphology_uncertainty/*.json text eol=lf
+/results/analysis/experiment_002_nafie_morphology_uncertainty/*.csv text eol=lf
+/results/analysis/experiment_002_nafie_morphology_uncertainty/*.md text eol=lf
+/results/analysis/experiment_002_nafie_morphology_uncertainty/figures/*.svg text eol=crlf
+/results/analysis/experiment_002_nafie_morphology_uncertainty/figures/*.png -text

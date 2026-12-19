@@ -4,7 +4,7 @@
   "git_commit": "64c9e8d1c025df52d4c1dc16114b427c8ed75263",
   "git_tests_tree": "9fcb501faf955fbd3e30fb960272f1510bdcfb12",
   "worktree_clean_before_run": true,
-  "command": ".\.venv\Scripts\python.exe -B -m unittest discover -s tests -q",
+  "command": ".\\.venv\\Scripts\\python.exe -B -m unittest discover -s tests -q",
   "status": "PASS",
   "tests_run": 138,
   "failures": 0,

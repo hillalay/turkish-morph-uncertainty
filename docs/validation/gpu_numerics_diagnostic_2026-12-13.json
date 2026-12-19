@@ -1,0 +1,581 @@
+{
+  "record_kind": "diagnostic_not_completed_baseline",
+  "checked_at_utc": "2026-12-13T13:23:41.459761+00:00",
+  "torch": "2.14.1+cu126",
+  "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "tolerance_unchanged": {
+    "abs_tol": 0.0001,
+    "rel_tol": 1e-05
+  },
+  "fp16_reduced_precision_reduction": true,
+  "backends": [
+    {
+      "name": "default_repeat",
+      "rows": [
+        {
+          "sample_id": "morph-v1-001",
+          "word_nll": 5.290703773498535,
+          "token_normalized_nll": 5.290703773498535,
+          "delta_from_initial_default": 0.0,
+          "model_result": {
+            "schema_id": "urn:turkish-llm-morphology:schema:model-result:v2",
+            "sample_id": "morph-v1-001",
+            "model_id": "nafie-ai/nafie-473M",
+            "model_revision": "20477766abe4ca9e5ef3ef8891164a346887bba8",
+            "measurement_policy": "leading_space_in_target_v1",
+            "tokenization_config": {
+              "tokenizer_id": "nafie-ai/nafie-473M",
+              "tokenizer_revision": "20477766abe4ca9e5ef3ef8891164a346887bba8",
+              "transformers_version": "5.22.1",
+              "tokenizers_version": "0.23.3",
+              "use_fast": true,
+              "add_special_tokens": false,
+              "padding": false,
+              "truncation": false,
+              "skip_special_tokens": false,
+              "clean_up_tokenization_spaces": false
+            },
+            "evaluation_config_id": "leading_space_in_target_v1:sha256:21cfab8126872fe8943219a33ce78423c929ccaf77bfd4fc14588d816636d194",
+            "token_count": 1,
+            "token_logprobs": [
+              -5.290703773498535
+            ],
+            "word_nll": 5.290703773498535,
+            "token_normalized_nll": 5.290703773498535,
+            "status": "ok",
+            "alignment": {
+              "linguistic_target_char_span": [
+                14,
+                20
+              ],
+              "measured_target_char_span": [
+                13,
+                20
+              ],
+              "target_token_indices": [
+                3
+              ],
+              "target_token_char_spans": [
+                [
+                  13,
+                  20
+                ]
+              ]
+            },
+            "error": null
+          }
+        },
+        {
+          "sample_id": "morph-v1-002",
+          "word_nll": 9.117852210998535,
+          "token_normalized_nll": 9.117852210998535,
+          "delta_from_initial_default": 0.0,
+          "model_result": {
+            "schema_id": "urn:turkish-llm-morphology:schema:model-result:v2",
+            "sample_id": "morph-v1-002",
+            "model_id": "nafie-ai/nafie-473M",
+            "model_revision": "20477766abe4ca9e5ef3ef8891164a346887bba8",
+            "measurement_policy": "leading_space_in_target_v1",
+            "tokenization_config": {
+              "tokenizer_id": "nafie-ai/nafie-473M",
+              "tokenizer_revision": "20477766abe4ca9e5ef3ef8891164a346887bba8",
+              "transformers_version": "5.22.1",
+              "tokenizers_version": "0.23.3",
+              "use_fast": true,
+              "add_special_tokens": false,
+              "padding": false,
+              "truncation": false,
+              "skip_special_tokens": false,
+              "clean_up_tokenization_spaces": false
+            },
+            "evaluation_config_id": "leading_space_in_target_v1:sha256:21cfab8126872fe8943219a33ce78423c929ccaf77bfd4fc14588d816636d194",
+            "token_count": 1,
+            "token_logprobs": [
+              -9.117852210998535
+            ],
+            "word_nll": 9.117852210998535,
+            "token_normalized_nll": 9.117852210998535,
+            "status": "ok",
+            "alignment": {
+              "linguistic_target_char_span": [
+                14,
+                20
+              ],
+              "measured_target_char_span": [
+                13,
+                20
+              ],
+              "target_token_indices": [
+                3
+              ],
+              "target_token_char_spans": [
+                [
+                  13,
+                  20
+                ]
+              ]
+            },
+            "error": null
+          }
+        },
+        {
+          "sample_id": "morph-v1-003",
+          "word_nll": 7.937591075897217,
+          "token_normalized_nll": 3.9687955379486084,
+          "delta_from_initial_default": 0.0,
+          "model_result": {
+            "schema_id": "urn:turkish-llm-morphology:schema:model-result:v2",
+            "sample_id": "morph-v1-003",
+            "model_id": "nafie-ai/nafie-473M",
+            "model_revision": "20477766abe4ca9e5ef3ef8891164a346887bba8",
+            "measurement_policy": "leading_space_in_target_v1",
+            "tokenization_config": {
+              "tokenizer_id": "nafie-ai/nafie-473M",
+              "tokenizer_revision": "20477766abe4ca9e5ef3ef8891164a346887bba8",
+              "transformers_version": "5.22.1",
+              "tokenizers_version": "0.23.3",
+              "use_fast": true,
+              "add_special_tokens": false,
+              "padding": false,
+              "truncation": false,
+              "skip_special_tokens": false,
+              "clean_up_tokenization_spaces": false
+            },
+            "evaluation_config_id": "leading_space_in_target_v1:sha256:21cfab8126872fe8943219a33ce78423c929ccaf77bfd4fc14588d816636d194",
+            "token_count": 2,
+            "token_logprobs": [
+              -5.568047523498535,
+              -2.3695435523986816
+            ],
+            "word_nll": 7.937591075897217,
+            "token_normalized_nll": 3.9687955379486084,
+            "status": "ok",
+            "alignment": {
+              "linguistic_target_char_span": [
+                14,
+                22
+              ],
+              "measured_target_char_span": [
+                13,
+                22
+              ],
+              "target_token_indices": [
+                3,
+                4
+              ],
+              "target_token_char_spans": [
+                [
+                  13,
+                  17
+                ],
+                [
+                  17,
+                  22
+                ]
+              ]
+            },
+            "error": null
+          }
+        },
+        {
+          "sample_id": "morph-v1-004",
+          "word_nll": 11.652434825897217,
+          "token_normalized_nll": 5.826217412948608,
+          "delta_from_initial_default": 0.0,
+          "model_result": {
+            "schema_id": "urn:turkish-llm-morphology:schema:model-result:v2",
+            "sample_id": "morph-v1-004",
+            "model_id": "nafie-ai/nafie-473M",
+            "model_revision": "20477766abe4ca9e5ef3ef8891164a346887bba8",
+            "measurement_policy": "leading_space_in_target_v1",
+            "tokenization_config": {
+              "tokenizer_id": "nafie-ai/nafie-473M",
+              "tokenizer_revision": "20477766abe4ca9e5ef3ef8891164a346887bba8",
+              "transformers_version": "5.22.1",
+              "tokenizers_version": "0.23.3",
+              "use_fast": true,
+              "add_special_tokens": false,
+              "padding": false,
+              "truncation": false,
+              "skip_special_tokens": false,
+              "clean_up_tokenization_spaces": false
+            },
+            "evaluation_config_id": "leading_space_in_target_v1:sha256:21cfab8126872fe8943219a33ce78423c929ccaf77bfd4fc14588d816636d194",
+            "token_count": 2,
+            "token_logprobs": [
+              -5.568047523498535,
+              -6.084387302398682
+            ],
+            "word_nll": 11.652434825897217,
+            "token_normalized_nll": 5.826217412948608,
+            "status": "ok",
+            "alignment": {
+              "linguistic_target_char_span": [
+                14,
+                22
+              ],
+              "measured_target_char_span": [
+                13,
+                22
+              ],
+              "target_token_indices": [
+                3,
+                4
+              ],
+              "target_token_char_spans": [
+                [
+                  13,
+                  17
+                ],
+                [
+                  17,
+                  22
+                ]
+              ]
+            },
+            "error": null
+          }
+        }
+      ],
+      "reference_comparisons": [
+        {
+          "sample_id": "morph-v1-001",
+          "target": "geldim",
+          "pass": false,
+          "expected_token_count": 1,
+          "actual_token_count": 1,
+          "expected_word_nll": 5.2880983353,
+          "actual_word_nll": 5.290703773498535,
+          "word_nll_delta": 0.0026054381985352038,
+          "expected_normalized_nll": 5.2880983353,
+          "actual_normalized_nll": 5.290703773498535,
+          "normalized_nll_delta": 0.0026054381985352038
+        },
+        {
+          "sample_id": "morph-v1-002",
+          "target": "geldik",
+          "pass": false,
+          "expected_token_count": 1,
+          "actual_token_count": 1,
+          "expected_word_nll": 9.1152467728,
+          "actual_word_nll": 9.117852210998535,
+          "word_nll_delta": 0.0026054381985343156,
+          "expected_normalized_nll": 9.1152467728,
+          "actual_normalized_nll": 9.117852210998535,
+          "normalized_nll_delta": 0.0026054381985343156
+        },
+        {
+          "sample_id": "morph-v1-003",
+          "target": "gelmedim",
+          "pass": false,
+          "expected_token_count": 2,
+          "actual_token_count": 2,
+          "expected_word_nll": 7.9363057613,
+          "actual_word_nll": 7.937591075897217,
+          "word_nll_delta": 0.0012853145972169244,
+          "expected_normalized_nll": 3.9681528807,
+          "actual_normalized_nll": 3.9687955379486084,
+          "normalized_nll_delta": 0.0006426572486084581
+        },
+        {
+          "sample_id": "morph-v1-004",
+          "target": "gelmedik",
+          "pass": false,
+          "expected_token_count": 2,
+          "actual_token_count": 2,
+          "expected_word_nll": 11.6550559998,
+          "actual_word_nll": 11.652434825897217,
+          "word_nll_delta": -0.0026211739027832692,
+          "expected_normalized_nll": 5.8275279999,
+          "actual_normalized_nll": 5.826217412948608,
+          "normalized_nll_delta": -0.0013105869513916346
+        }
+      ],
+      "all_reference_comparisons_pass": false
+    },
+    {
+      "name": "math_only",
+      "rows": [
+        {
+          "sample_id": "morph-v1-001",
+          "word_nll": 5.289487838745117,
+          "token_normalized_nll": 5.289487838745117,
+          "delta_from_initial_default": -0.0012159347534179688,
+          "model_result": {
+            "schema_id": "urn:turkish-llm-morphology:schema:model-result:v2",
+            "sample_id": "morph-v1-001",
+            "model_id": "nafie-ai/nafie-473M",
+            "model_revision": "20477766abe4ca9e5ef3ef8891164a346887bba8",
+            "measurement_policy": "leading_space_in_target_v1",
+            "tokenization_config": {
+              "tokenizer_id": "nafie-ai/nafie-473M",
+              "tokenizer_revision": "20477766abe4ca9e5ef3ef8891164a346887bba8",
+              "transformers_version": "5.22.1",
+              "tokenizers_version": "0.23.3",
+              "use_fast": true,
+              "add_special_tokens": false,
+              "padding": false,
+              "truncation": false,
+              "skip_special_tokens": false,
+              "clean_up_tokenization_spaces": false
+            },
+            "evaluation_config_id": "leading_space_in_target_v1:sha256:21cfab8126872fe8943219a33ce78423c929ccaf77bfd4fc14588d816636d194",
+            "token_count": 1,
+            "token_logprobs": [
+              -5.289487838745117
+            ],
+            "word_nll": 5.289487838745117,
+            "token_normalized_nll": 5.289487838745117,
+            "status": "ok",
+            "alignment": {
+              "linguistic_target_char_span": [
+                14,
+                20
+              ],
+              "measured_target_char_span": [
+                13,
+                20
+              ],
+              "target_token_indices": [
+                3
+              ],
+              "target_token_char_spans": [
+                [
+                  13,
+                  20
+                ]
+              ]
+            },
+            "error": null
+          }
+        },
+        {
+          "sample_id": "morph-v1-002",
+          "word_nll": 9.117612838745117,
+          "token_normalized_nll": 9.117612838745117,
+          "delta_from_initial_default": -0.00023937225341796875,
+          "model_result": {
+            "schema_id": "urn:turkish-llm-morphology:schema:model-result:v2",
+            "sample_id": "morph-v1-002",
+            "model_id": "nafie-ai/nafie-473M",
+            "model_revision": "20477766abe4ca9e5ef3ef8891164a346887bba8",
+            "measurement_policy": "leading_space_in_target_v1",
+            "tokenization_config": {
+              "tokenizer_id": "nafie-ai/nafie-473M",
+              "tokenizer_revision": "20477766abe4ca9e5ef3ef8891164a346887bba8",
+              "transformers_version": "5.22.1",
+              "tokenizers_version": "0.23.3",
+              "use_fast": true,
+              "add_special_tokens": false,
+              "padding": false,
+              "truncation": false,
+              "skip_special_tokens": false,
+              "clean_up_tokenization_spaces": false
+            },
+            "evaluation_config_id": "leading_space_in_target_v1:sha256:21cfab8126872fe8943219a33ce78423c929ccaf77bfd4fc14588d816636d194",
+            "token_count": 1,
+            "token_logprobs": [
+              -9.117612838745117
+            ],
+            "word_nll": 9.117612838745117,
+            "token_normalized_nll": 9.117612838745117,
+            "status": "ok",
+            "alignment": {
+              "linguistic_target_char_span": [
+                14,
+                20
+              ],
+              "measured_target_char_span": [
+                13,
+                20
+              ],
+              "target_token_indices": [
+                3
+              ],
+              "target_token_char_spans": [
+                [
+                  13,
+                  20
+                ]
+              ]
+            },
+            "error": null
+          }
+        },
+        {
+          "sample_id": "morph-v1-003",
+          "word_nll": 7.943725347518921,
+          "token_normalized_nll": 3.9718626737594604,
+          "delta_from_initial_default": 0.0061342716217041016,
+          "model_result": {
+            "schema_id": "urn:turkish-llm-morphology:schema:model-result:v2",
+            "sample_id": "morph-v1-003",
+            "model_id": "nafie-ai/nafie-473M",
+            "model_revision": "20477766abe4ca9e5ef3ef8891164a346887bba8",
+            "measurement_policy": "leading_space_in_target_v1",
+            "tokenization_config": {
+              "tokenizer_id": "nafie-ai/nafie-473M",
+              "tokenizer_revision": "20477766abe4ca9e5ef3ef8891164a346887bba8",
+              "transformers_version": "5.22.1",
+              "tokenizers_version": "0.23.3",
+              "use_fast": true,
+              "add_special_tokens": false,
+              "padding": false,
+              "truncation": false,
+              "skip_special_tokens": false,
+              "clean_up_tokenization_spaces": false
+            },
+            "evaluation_config_id": "leading_space_in_target_v1:sha256:21cfab8126872fe8943219a33ce78423c929ccaf77bfd4fc14588d816636d194",
+            "token_count": 2,
+            "token_logprobs": [
+              -5.570835113525391,
+              -2.3728902339935303
+            ],
+            "word_nll": 7.943725347518921,
+            "token_normalized_nll": 3.9718626737594604,
+            "status": "ok",
+            "alignment": {
+              "linguistic_target_char_span": [
+                14,
+                22
+              ],
+              "measured_target_char_span": [
+                13,
+                22
+              ],
+              "target_token_indices": [
+                3,
+                4
+              ],
+              "target_token_char_spans": [
+                [
+                  13,
+                  17
+                ],
+                [
+                  17,
+                  22
+                ]
+              ]
+            },
+            "error": null
+          }
+        },
+        {
+          "sample_id": "morph-v1-004",
+          "word_nll": 11.6546630859375,
+          "token_normalized_nll": 5.82733154296875,
+          "delta_from_initial_default": 0.002228260040283203,
+          "model_result": {
+            "schema_id": "urn:turkish-llm-morphology:schema:model-result:v2",
+            "sample_id": "morph-v1-004",
+            "model_id": "nafie-ai/nafie-473M",
+            "model_revision": "20477766abe4ca9e5ef3ef8891164a346887bba8",
+            "measurement_policy": "leading_space_in_target_v1",
+            "tokenization_config": {
+              "tokenizer_id": "nafie-ai/nafie-473M",
+              "tokenizer_revision": "20477766abe4ca9e5ef3ef8891164a346887bba8",
+              "transformers_version": "5.22.1",
+              "tokenizers_version": "0.23.3",
+              "use_fast": true,
+              "add_special_tokens": false,
+              "padding": false,
+              "truncation": false,
+              "skip_special_tokens": false,
+              "clean_up_tokenization_spaces": false
+            },
+            "evaluation_config_id": "leading_space_in_target_v1:sha256:21cfab8126872fe8943219a33ce78423c929ccaf77bfd4fc14588d816636d194",
+            "token_count": 2,
+            "token_logprobs": [
+              -5.570835113525391,
+              -6.083827972412109
+            ],
+            "word_nll": 11.6546630859375,
+            "token_normalized_nll": 5.82733154296875,
+            "status": "ok",
+            "alignment": {
+              "linguistic_target_char_span": [
+                14,
+                22
+              ],
+              "measured_target_char_span": [
+                13,
+                22
+              ],
+              "target_token_indices": [
+                3,
+                4
+              ],
+              "target_token_char_spans": [
+                [
+                  13,
+                  17
+                ],
+                [
+                  17,
+                  22
+                ]
+              ]
+            },
+            "error": null
+          }
+        }
+      ],
+      "reference_comparisons": [
+        {
+          "sample_id": "morph-v1-001",
+          "target": "geldim",
+          "pass": false,
+          "expected_token_count": 1,
+          "actual_token_count": 1,
+          "expected_word_nll": 5.2880983353,
+          "actual_word_nll": 5.289487838745117,
+          "word_nll_delta": 0.001389503445117235,
+          "expected_normalized_nll": 5.2880983353,
+          "actual_normalized_nll": 5.289487838745117,
+          "normalized_nll_delta": 0.001389503445117235
+        },
+        {
+          "sample_id": "morph-v1-002",
+          "target": "geldik",
+          "pass": false,
+          "expected_token_count": 1,
+          "actual_token_count": 1,
+          "expected_word_nll": 9.1152467728,
+          "actual_word_nll": 9.117612838745117,
+          "word_nll_delta": 0.002366065945116347,
+          "expected_normalized_nll": 9.1152467728,
+          "actual_normalized_nll": 9.117612838745117,
+          "normalized_nll_delta": 0.002366065945116347
+        },
+        {
+          "sample_id": "morph-v1-003",
+          "target": "gelmedim",
+          "pass": false,
+          "expected_token_count": 2,
+          "actual_token_count": 2,
+          "expected_word_nll": 7.9363057613,
+          "actual_word_nll": 7.943725347518921,
+          "word_nll_delta": 0.007419586218921026,
+          "expected_normalized_nll": 3.9681528807,
+          "actual_normalized_nll": 3.9718626737594604,
+          "normalized_nll_delta": 0.003709793059460509
+        },
+        {
+          "sample_id": "morph-v1-004",
+          "target": "gelmedik",
+          "pass": false,
+          "expected_token_count": 2,
+          "actual_token_count": 2,
+          "expected_word_nll": 11.6550559998,
+          "actual_word_nll": 11.6546630859375,
+          "word_nll_delta": -0.0003929138625000661,
+          "expected_normalized_nll": 5.8275279999,
+          "actual_normalized_nll": 5.82733154296875,
+          "normalized_nll_delta": -0.00019645693125003305
+        }
+      ],
+      "all_reference_comparisons_pass": false
+    }
+  ]
+}

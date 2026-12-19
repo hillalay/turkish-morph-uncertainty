@@ -1,0 +1,81 @@
+{
+  "record_kind": "issue3_local_progress_not_issue_closure",
+  "checked_at_utc": "2026-12-13T13:38:12.295129+00:00",
+  "issue": "https://github.com/hillalay/turkish-morph-uncertainty/issues/3",
+  "status": "in_progress",
+  "protocol_version": "0.2_review_candidate",
+  "literature_source_count": 10,
+  "literature_coverage": "Initial matrix and selected PDF sections, not exhaustive review",
+  "regression_tests": {
+    "tests_run": 119,
+    "successful": true,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "evidence": "docs/validation/issue3_tests_2026-12-13.json"
+  },
+  "baseline_repeat_completed": false,
+  "archive_tolerance_unchanged": true,
+  "protected_existing_file_count": 57,
+  "changed_protected_files": [],
+  "kernel_diagnostic": {
+    "evidence": "experiments/baseline_numerics_2026_12_13_rtx4070/diagnostic.json",
+    "default_two_runs_exactly_equal": true,
+    "default_attention_operators": [
+      "aten::_efficient_attention_forward",
+      "aten::_scaled_dot_product_efficient_attention",
+      "aten::scaled_dot_product_attention"
+    ],
+    "conditions": [
+      {
+        "name": "default_a",
+        "status": "computed",
+        "reference_pass": false
+      },
+      {
+        "name": "default_b",
+        "status": "computed",
+        "reference_pass": false
+      },
+      {
+        "name": "math_only",
+        "status": "computed",
+        "reference_pass": false
+      },
+      {
+        "name": "efficient_only",
+        "status": "computed",
+        "reference_pass": false
+      },
+      {
+        "name": "cudnn_only",
+        "status": "runtime_error",
+        "reference_pass": null
+      },
+      {
+        "name": "fp16_reduction_disabled",
+        "status": "computed",
+        "reference_pass": false
+      }
+    ]
+  },
+  "course_information": {
+    "user_reported_date_pressure": false,
+    "user_reported_mandatory_article_format": false,
+    "topic_approval_evidence_provided": false
+  },
+  "human_protocol_review_completed": false,
+  "remaining": [
+    "Investigate cross-environment numerical drift; complete 40-record baseline verification",
+    "Complete missing source-method readings listed in the literature matrix",
+    "Hilal/Ceren protocol review and acceptance record"
+  ],
+  "github_issue_updated_this_session": false,
+  "external_access_note": "Additional paper download was not executed because automatic approval review could not refresh login credentials; no bypass attempted.",
+  "evidence_sha256": {
+    "experiments/baseline_numerics_2026_12_13_rtx4070/diagnostic.json": "c11e4240adb42689da8acd402ac279c003cfa97b6fb234a916d7094fd79cb3b0",
+    "scripts/diagnose_baseline_numerics.py": "b1cba2f8107384457868f6a9c22ef5532e8b3b4967f2acfa07882966a6236307",
+    "tests/test_baseline_numerics_diagnostic.py": "21a7bdb8fcb43d2262e37ca9bf292108ed5f84807371c31467c04bb250af4ef4",
+    "docs/validation/issue3_tests_2026-12-13.json": "28490299b8c6fb8d5d163e8aaaebd127d6883616f0bb5a977c199eb3cdcc90f5"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "record_kind": "issue3_followup_not_issue_closure",
+  "checked_at_utc": "2026-12-13T14:05:03.233674+00:00",
+  "status": "in_progress",
+  "protocol_version": "0.3_review_candidate",
+  "previous_record": "docs/validation/issue3_progress_2026-12-13.json",
+  "regression_tests": {
+    "tests_run": 123,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "evidence": "docs/validation/issue3_drift_tests_2026-12-13.json"
+  },
+  "full_pilot_drift": {
+    "compared_count": 40,
+    "local_exact_result_match_count": 40,
+    "historical_within_tolerance_count": 0,
+    "structure_equal_count": 40,
+    "max_absolute_word_nll_drift": 0.017119169235229492,
+    "mean_absolute_word_nll_drift": 0.003884340636432171,
+    "historical_tolerance": {
+      "abs_tol": 0.0001,
+      "rel_tol": 1e-05
+    },
+    "record_kind": "drift_characterization_not_baseline_acceptance",
+    "checked_at_utc": "2026-12-13T14:01:43.545983+00:00",
+    "runs": [
+      "experiments\\baseline_drift_2026_12_13_rtx4070\\run_a",
+      "experiments\\baseline_drift_2026_12_13_rtx4070\\run_b"
+    ],
+    "baseline_acceptance_not_granted": true,
+    "run_results_sha256": [
+      "5b96f313b088697f885a31df6a459c1e4816d059844bca809d3b2b9c8e057ad2",
+      "5b96f313b088697f885a31df6a459c1e4816d059844bca809d3b2b9c8e057ad2"
+    ]
+  },
+  "pilot_design": {
+    "sample_count": 40,
+    "token_count_distribution": {
+      "1": 31,
+      "2": 9
+    },
+    "same_lemma_pos_prefix_group_count": 32,
+    "same_prefix_candidate_pair_count": 11,
+    "noun_same_prefix_candidate_pair_count": 0,
+    "negation_candidate_pair_count": 4
+  },
+  "protected_existing_file_count": 57,
+  "changed_protected_files": [],
+  "relative_document_links_verified": 74,
+  "historical_baseline_acceptance": "NOT_PASSED",
+  "joint_human_review_recorded": false,
+  "remaining": [
+    "Obtain RTX 3060 diagnostic evidence or jointly decide a prospective reference/profile policy without altering old acceptance",
+    "Complete missing source-method readings once external access is restored",
+    "Record actual Ceren/Hilal protocol review decisions"
+  ],
+  "github_updated": false,
+  "evidence_sha256": {
+    "experiments/baseline_drift_2026_12_13_rtx4070/comparison.json": "f9162959054639f19c723a6a88ae3784b08fb6db44e3972f662fc120869dacfa",
+    "docs/validation/pilot_design_audit_2026-12-13.json": "6b26c3cdc01efe36f5f74634e714e7f2fac1c26cc797ebca953a1810653facea",
+    "docs/validation/issue3_drift_tests_2026-12-13.json": "0b586580721a2ffbb8251fb915b091500e57eb0da1385e1764c2cb830002a7a0",
+    "scripts/characterize_baseline_drift.py": "ef0c252a3d4ef6f7e6a2a880327d4da8e6a8c8685e441a3142858cd2e148e41e",
+    "scripts/audit_pilot_design.py": "963699f6c60b2eee57a2569bcbc87fa605b84f4ade0e5f0f3b5ece9eb37fa355",
+    "tests/test_baseline_drift_comparison.py": "1c7b6ddbb484a97b9389ae4e6db99d22da606c4ab83d01a57289d6a7f2fbd195"
+  }
+}
