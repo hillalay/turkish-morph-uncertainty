@@ -27,7 +27,7 @@ tekrarında ilk dört NLL değeri eski referans toleransını aştığından kal
 [başlangıç doğrulamasında](docs/baseline_check.md), farklar
 [GPU tekrar raporunda](docs/gpu_baseline_repeat.md) kayıtlıdır.
 [10 kaynaklık literatür değerlendirmesi](docs/literature_review.md),
-[protokol v0.4](docs/research_protocol.md) ve giriş/ilgili çalışmalar/yöntem içeren
+[protokol v0.5](docs/research_protocol.md) ve giriş/ilgili çalışmalar/yöntem içeren
 [proje raporu taslağı](paper/outline.md) ekip incelemesine hazırdır. Bunlar ana
 deneyin veya ortak protokol kabulünün tamamlandığı anlamına gelmez.
 
@@ -178,6 +178,13 @@ eşittir; altı tekrarlanan prefix grubunda ilk entropy tam eşleşmiştir.
 
 ## Kalan işler ve iki kişilik çalışma düzeni
 
+**İP3 teknik hazırlığı:** [240 adaylık kontrollü ana veri](docs/controlled_main_dataset.md)
+üretildi: 30 kök ailesi, 60 grup ve 180 karşıtlık. Gerçek Zeyrek analizleri ve
+tokenizer hizalaması doğrulandı; v2 şema, grup manifesti ve inceleme CSV'si hazır.
+**0 onaylı / 240 inceleme bekliyor**; ana deney yapılmadı ve veri dondurulmadı.
+Güncel takım **179/179 test** geçti, atlanan yok.
+[Tekrar üretim kaydı](docs/validation/controlled_dataset_2026-12-19.json).
+
 Kalan çalışma beş iş paketiyle izlenir. Tamamlanmış Hilal çalışmalarını yeniden
 yapılacak iş olarak açmak yerine yeni paketlerde başlangıç kanıtı olarak kullanırız.
 Her pakette birden fazla alt görev, çıktı ve kabul koşulu bulunur. GitHub issue ve yerel bağımlılık bağlantıları aşağıdaki paketlerde kayıtlıdır.
@@ -300,6 +307,8 @@ eklenmez. Arayüz, araştırma sorusunu veya ölçüm doğruluğunu tek başına
 | `src/turkish_llm_morphology/` | Morfoloji, token hizalama, model yükleme ve NLL |
 | `scripts/` | Veri/deney komutları, çalışan betimsel analiz, korelasyon ve grafik üretimi |
 | `data/pilot/` | Pilot veri, ham analizler ve insan onayları |
+| `data/design/` | Kontrollü ana veri adaylarının kök, biçim ve bağlam planı |
+| `data/main/controlled_v2_draft/` | 240 aday, gruplar, gerçek analizler ve bekleyen insan incelemesi |
 | `data/schema/` | Veri ve model sonuç şemaları |
 | `experiments/experiment_001_nafie_morphology/` | İlk 40 örneklik baseline'ın sonuçları, metadata'sı ve raporu |
 | `experiments/experiment_002_nafie_morphology_uncertainty/` | Aynı 40 kayıtta v3 NLL, entropy ve rank pilotu |

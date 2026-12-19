@@ -1,11 +1,19 @@
 Veri Sözleşmesi
 Bu belge, morfoloji modülünün ürettiği deney örnekleri ile LLM modülünün
-ürettiği olasılık sonuçları arasındaki sözleşmedir. Veri kümesi v1 olarak kalır;
+ürettiği olasılık sonuçları arasındaki sözleşmedir. Mevcut pilot v1 olarak kalır;
 sonuçlar v1, v2 veya v3 olabilir. Normatif makine şemaları
 `data/schema/dataset.schema.json`, `data/schema/model_result.schema.json`,
 `data/schema/model_result.v2.schema.json` ve `data/schema/model_result.v3.schema.json`
 dosyalarıdır. Dosyalar UTF-8, her satırda
 tek JSON nesnesi bulunan JSONL biçimindedir ve boş satırlar yok sayılır.
+
+Kontrollü ana veri adayları için ayrı `dataset.v2.schema.json` eklenmiştir.
+V2 kayıt, v1 `sample` nesnesini değiştirmeden sarar; tasarım/grup kimlikleri,
+morfem yolu, karakter uzunluğu ve gerçek tokenizer hizalamasını ekler. Aday
+doğrulayıcı `scripts/build_controlled_dataset.py --check` komutudur; v1 CLI'ya
+v2 zarf doğrudan verilmez. Normatif v2 kapsamı ve insan inceleme koşulları
+[kontrollü veri belgesinde](controlled_main_dataset.md) açıklanır. Bu sürüm
+henüz onaylı/dondurulmuş ana veri değildir; mevcut sonuç sürümleri değişmedi.
 Deney örneği
 Her kayıt aşağıdaki alanları taşır:
 Alan	Anlamı
@@ -437,9 +445,9 @@ comparison_group_id	Önceden belirlenmiş, karşılaştırılabilir koşulları 
 
 Karşılaştırmalar yalnızca ek sayısı farklı diye eşdeğer kabul edilmeyecek. Fiil zaman/kişi değişimlerinde bağlamların dilbilgisel ve anlamsal uygunluğu sağlanacak; mümkün olduğunca aynı kök, dengelenmiş bağlamlar ve yinelenen şablonlar kullanılacaktır. Bağlamlar farklıysa bu fark kaydedilip analizde denetlenecektir. Kelime uzunluğu, token sayısı ve uygun olduğunda sıklık da olası karıştırıcı değişkenlerdir.
 
-Bu alanlar şu anki JSON şemasında yoktur. Ekleneceklerse şema ve doğrulayıcı birlikte sürümlendirilecek, veri üretimi başlamadan önce grup üyeliği kuralları belgelenecektir. Karşılaştırılabilirlik ve eşleştirme kalitesi yalnızca bir ID'nin bulunmasıyla garanti edilmez.
+Bu alanlar v1 şemasına eklenmedi; ayrı v2 veri zarfı, grup manifesti ve doğrulayıcı birlikte uygulandı. 240 teknik adayda üyelik kuralları, morfem yolları ve ortak prefix token kimlikleri denetlenir. Karşılaştırılabilirlik ve dilbilgisel uygunluk yalnızca bir ID'nin bulunmasıyla garanti edilmez; insan incelemesi bekleniyor.
 
-Durum: Dataset genişletilmeden önce tasarlanacak; Not Implemented.
+Durum: V2 aday veri ve doğrulama uygulandı; insan incelemesi/protokol kabulü/dondurma bekliyor. Bkz. [ana veri tasarımı](controlled_main_dataset.md).
 3. Sıfır ekli kontrol grubu (veri kümesi büyütülmeden önce karar)
 Mevcut sürüm 1 kapsamı simple_verb_inflection ve noun_case için en az bir açık çekim eki gerektirir; affix_count = 0 örnekleri şimdilik deney kapsamında geçerli değildir. Ancak “ek sayısı arttıkça belirsizlik artıyor mu?” sorusu için sıfır ekli karşılaştırma grubu yararlı olabilir.
 - Yalın isimler (ev) ve çekimli isimler (evde) kontrollü bağlamlarda karşılaştırılabilir; ancak yalın biçimin ve ekli biçimin sözdizimsel rolleri farklı olduğundan doğrudan aynı bağlamı kullanmak her zaman geçerli değildir.

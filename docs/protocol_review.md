@@ -1,4 +1,4 @@
-# Protokol v0.4 inceleme kaydı
+# Protokol v0.5 inceleme kaydı
 
 Güncelleme: 19 Aralık 2026. Kapsam: [İP1 / #3](https://github.com/hillalay/turkish-morph-uncertainty/issues/3).
 Bu belge incelemeyi kolaylaştırır; aşağıdaki kararlar henüz ortak kabul değildir.

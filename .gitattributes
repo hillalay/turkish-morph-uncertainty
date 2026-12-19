@@ -12,3 +12,9 @@
 /results/analysis/experiment_002_nafie_morphology_uncertainty/*.md text eol=lf
 /results/analysis/experiment_002_nafie_morphology_uncertainty/figures/*.svg text eol=crlf
 /results/analysis/experiment_002_nafie_morphology_uncertainty/figures/*.png -text
+
+# New controlled-data releases use LF for portable byte manifests.
+/data/design/** text eol=lf
+/data/main/** text eol=lf
+/data/schema/dataset.v2.schema.json text eol=lf
+/scripts/build_controlled_dataset.py text eol=lf

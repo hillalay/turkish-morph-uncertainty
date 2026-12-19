@@ -1,0 +1,698 @@
+{
+  "plan_version": "controlled-main-plan-v1",
+  "dataset_version": "controlled-main-v2-draft-2026-12-19",
+  "status": "draft_pending_human_review",
+  "source": "Project-authored candidate forms and contexts; automatic Zeyrek selection is not human approval.",
+  "families": [
+    {
+      "lemma_family_id": "main-n01",
+      "lemma": "ev",
+      "pos": "NOUN",
+      "forms": {
+        "f1": "eve",
+        "f2": "evlere",
+        "f3": "evime",
+        "f4": "evlerime"
+      },
+      "contexts": [
+        {
+          "context_template_id": "noun-direction-01",
+          "prefix": "Sabah erkenden ",
+          "continuation_for_review": "gittim."
+        },
+        {
+          "context_template_id": "noun-direction-02",
+          "prefix": "Bir süre sonra ",
+          "continuation_for_review": "ulaştım."
+        }
+      ]
+    },
+    {
+      "lemma_family_id": "main-n02",
+      "lemma": "okul",
+      "pos": "NOUN",
+      "forms": {
+        "f1": "okula",
+        "f2": "okullara",
+        "f3": "okuluma",
+        "f4": "okullarıma"
+      },
+      "contexts": [
+        {
+          "context_template_id": "noun-direction-01",
+          "prefix": "Sabah erkenden ",
+          "continuation_for_review": "gittim."
+        },
+        {
+          "context_template_id": "noun-direction-02",
+          "prefix": "Bir süre sonra ",
+          "continuation_for_review": "ulaştım."
+        }
+      ]
+    },
+    {
+      "lemma_family_id": "main-n03",
+      "lemma": "oda",
+      "pos": "NOUN",
+      "forms": {
+        "f1": "odaya",
+        "f2": "odalara",
+        "f3": "odama",
+        "f4": "odalarıma"
+      },
+      "contexts": [
+        {
+          "context_template_id": "noun-direction-01",
+          "prefix": "Sabah erkenden ",
+          "continuation_for_review": "gittim."
+        },
+        {
+          "context_template_id": "noun-direction-02",
+          "prefix": "Bir süre sonra ",
+          "continuation_for_review": "ulaştım."
+        }
+      ]
+    },
+    {
+      "lemma_family_id": "main-n04",
+      "lemma": "park",
+      "pos": "NOUN",
+      "forms": {
+        "f1": "parka",
+        "f2": "parklara",
+        "f3": "parkıma",
+        "f4": "parklarıma"
+      },
+      "contexts": [
+        {
+          "context_template_id": "noun-direction-01",
+          "prefix": "Sabah erkenden ",
+          "continuation_for_review": "gittim."
+        },
+        {
+          "context_template_id": "noun-direction-02",
+          "prefix": "Bir süre sonra ",
+          "continuation_for_review": "ulaştım."
+        }
+      ]
+    },
+    {
+      "lemma_family_id": "main-n05",
+      "lemma": "sokak",
+      "pos": "NOUN",
+      "forms": {
+        "f1": "sokağa",
+        "f2": "sokaklara",
+        "f3": "sokağıma",
+        "f4": "sokaklarıma"
+      },
+      "contexts": [
+        {
+          "context_template_id": "noun-direction-01",
+          "prefix": "Sabah erkenden ",
+          "continuation_for_review": "gittim."
+        },
+        {
+          "context_template_id": "noun-direction-02",
+          "prefix": "Bir süre sonra ",
+          "continuation_for_review": "ulaştım."
+        }
+      ]
+    },
+    {
+      "lemma_family_id": "main-n06",
+      "lemma": "bahçe",
+      "pos": "NOUN",
+      "forms": {
+        "f1": "bahçeye",
+        "f2": "bahçelere",
+        "f3": "bahçeme",
+        "f4": "bahçelerime"
+      },
+      "contexts": [
+        {
+          "context_template_id": "noun-direction-01",
+          "prefix": "Sabah erkenden ",
+          "continuation_for_review": "gittim."
+        },
+        {
+          "context_template_id": "noun-direction-02",
+          "prefix": "Bir süre sonra ",
+          "continuation_for_review": "ulaştım."
+        }
+      ]
+    },
+    {
+      "lemma_family_id": "main-n07",
+      "lemma": "köy",
+      "pos": "NOUN",
+      "forms": {
+        "f1": "köye",
+        "f2": "köylere",
+        "f3": "köyüme",
+        "f4": "köylerime"
+      },
+      "contexts": [
+        {
+          "context_template_id": "noun-direction-01",
+          "prefix": "Sabah erkenden ",
+          "continuation_for_review": "gittim."
+        },
+        {
+          "context_template_id": "noun-direction-02",
+          "prefix": "Bir süre sonra ",
+          "continuation_for_review": "ulaştım."
+        }
+      ]
+    },
+    {
+      "lemma_family_id": "main-n08",
+      "lemma": "şehir",
+      "pos": "NOUN",
+      "forms": {
+        "f1": "şehre",
+        "f2": "şehirlere",
+        "f3": "şehrime",
+        "f4": "şehirlerime"
+      },
+      "contexts": [
+        {
+          "context_template_id": "noun-direction-01",
+          "prefix": "Sabah erkenden ",
+          "continuation_for_review": "gittim."
+        },
+        {
+          "context_template_id": "noun-direction-02",
+          "prefix": "Bir süre sonra ",
+          "continuation_for_review": "ulaştım."
+        }
+      ]
+    },
+    {
+      "lemma_family_id": "main-n09",
+      "lemma": "ofis",
+      "pos": "NOUN",
+      "forms": {
+        "f1": "ofise",
+        "f2": "ofislere",
+        "f3": "ofisime",
+        "f4": "ofislerime"
+      },
+      "contexts": [
+        {
+          "context_template_id": "noun-direction-01",
+          "prefix": "Sabah erkenden ",
+          "continuation_for_review": "gittim."
+        },
+        {
+          "context_template_id": "noun-direction-02",
+          "prefix": "Bir süre sonra ",
+          "continuation_for_review": "ulaştım."
+        }
+      ]
+    },
+    {
+      "lemma_family_id": "main-n10",
+      "lemma": "salon",
+      "pos": "NOUN",
+      "forms": {
+        "f1": "salona",
+        "f2": "salonlara",
+        "f3": "salonuma",
+        "f4": "salonlarıma"
+      },
+      "contexts": [
+        {
+          "context_template_id": "noun-direction-01",
+          "prefix": "Sabah erkenden ",
+          "continuation_for_review": "gittim."
+        },
+        {
+          "context_template_id": "noun-direction-02",
+          "prefix": "Bir süre sonra ",
+          "continuation_for_review": "ulaştım."
+        }
+      ]
+    },
+    {
+      "lemma_family_id": "main-n11",
+      "lemma": "müze",
+      "pos": "NOUN",
+      "forms": {
+        "f1": "müzeye",
+        "f2": "müzelere",
+        "f3": "müzeme",
+        "f4": "müzelerime"
+      },
+      "contexts": [
+        {
+          "context_template_id": "noun-direction-01",
+          "prefix": "Sabah erkenden ",
+          "continuation_for_review": "gittim."
+        },
+        {
+          "context_template_id": "noun-direction-02",
+          "prefix": "Bir süre sonra ",
+          "continuation_for_review": "ulaştım."
+        }
+      ]
+    },
+    {
+      "lemma_family_id": "main-n12",
+      "lemma": "bina",
+      "pos": "NOUN",
+      "forms": {
+        "f1": "binaya",
+        "f2": "binalara",
+        "f3": "binama",
+        "f4": "binalarıma"
+      },
+      "contexts": [
+        {
+          "context_template_id": "noun-direction-01",
+          "prefix": "Sabah erkenden ",
+          "continuation_for_review": "gittim."
+        },
+        {
+          "context_template_id": "noun-direction-02",
+          "prefix": "Bir süre sonra ",
+          "continuation_for_review": "ulaştım."
+        }
+      ]
+    },
+    {
+      "lemma_family_id": "main-n13",
+      "lemma": "otel",
+      "pos": "NOUN",
+      "forms": {
+        "f1": "otele",
+        "f2": "otellere",
+        "f3": "otelime",
+        "f4": "otellerime"
+      },
+      "contexts": [
+        {
+          "context_template_id": "noun-direction-01",
+          "prefix": "Sabah erkenden ",
+          "continuation_for_review": "gittim."
+        },
+        {
+          "context_template_id": "noun-direction-02",
+          "prefix": "Bir süre sonra ",
+          "continuation_for_review": "ulaştım."
+        }
+      ]
+    },
+    {
+      "lemma_family_id": "main-n14",
+      "lemma": "garaj",
+      "pos": "NOUN",
+      "forms": {
+        "f1": "garaja",
+        "f2": "garajlara",
+        "f3": "garajıma",
+        "f4": "garajlarıma"
+      },
+      "contexts": [
+        {
+          "context_template_id": "noun-direction-01",
+          "prefix": "Sabah erkenden ",
+          "continuation_for_review": "gittim."
+        },
+        {
+          "context_template_id": "noun-direction-02",
+          "prefix": "Bir süre sonra ",
+          "continuation_for_review": "ulaştım."
+        }
+      ]
+    },
+    {
+      "lemma_family_id": "main-n15",
+      "lemma": "depo",
+      "pos": "NOUN",
+      "forms": {
+        "f1": "depoya",
+        "f2": "depolara",
+        "f3": "depoma",
+        "f4": "depolarıma"
+      },
+      "contexts": [
+        {
+          "context_template_id": "noun-direction-01",
+          "prefix": "Sabah erkenden ",
+          "continuation_for_review": "gittim."
+        },
+        {
+          "context_template_id": "noun-direction-02",
+          "prefix": "Bir süre sonra ",
+          "continuation_for_review": "ulaştım."
+        }
+      ]
+    },
+    {
+      "lemma_family_id": "main-v01",
+      "lemma": "gel",
+      "pos": "VERB",
+      "forms": {
+        "f1": "geldi",
+        "f2": "geldim",
+        "f3": "gelmedi",
+        "f4": "gelmedim"
+      },
+      "contexts": [
+        {
+          "context_template_id": "verb-01-01",
+          "prefix": "Dün akşam eve ",
+          "continuation_for_review": "."
+        },
+        {
+          "context_template_id": "verb-01-02",
+          "prefix": "Toplantı bittikten sonra buraya ",
+          "continuation_for_review": "."
+        }
+      ]
+    },
+    {
+      "lemma_family_id": "main-v02",
+      "lemma": "git",
+      "pos": "VERB",
+      "forms": {
+        "f1": "gitti",
+        "f2": "gittim",
+        "f3": "gitmedi",
+        "f4": "gitmedim"
+      },
+      "contexts": [
+        {
+          "context_template_id": "verb-02-01",
+          "prefix": "Dün sabah işe ",
+          "continuation_for_review": "."
+        },
+        {
+          "context_template_id": "verb-02-02",
+          "prefix": "Kahvaltıdan sonra okula ",
+          "continuation_for_review": "."
+        }
+      ]
+    },
+    {
+      "lemma_family_id": "main-v03",
+      "lemma": "gör",
+      "pos": "VERB",
+      "forms": {
+        "f1": "gördü",
+        "f2": "gördüm",
+        "f3": "görmedi",
+        "f4": "görmedim"
+      },
+      "contexts": [
+        {
+          "context_template_id": "verb-03-01",
+          "prefix": "Dün sokakta eski bir arkadaşı ",
+          "continuation_for_review": "."
+        },
+        {
+          "context_template_id": "verb-03-02",
+          "prefix": "Geçen hafta sergide bu resmi ",
+          "continuation_for_review": "."
+        }
+      ]
+    },
+    {
+      "lemma_family_id": "main-v04",
+      "lemma": "oku",
+      "pos": "VERB",
+      "forms": {
+        "f1": "okudu",
+        "f2": "okudum",
+        "f3": "okumadı",
+        "f4": "okumadım"
+      },
+      "contexts": [
+        {
+          "context_template_id": "verb-04-01",
+          "prefix": "Dün akşam bu kitabı ",
+          "continuation_for_review": "."
+        },
+        {
+          "context_template_id": "verb-04-02",
+          "prefix": "Ders başlamadan önce bu metni ",
+          "continuation_for_review": "."
+        }
+      ]
+    },
+    {
+      "lemma_family_id": "main-v05",
+      "lemma": "yaz",
+      "pos": "VERB",
+      "forms": {
+        "f1": "yazdı",
+        "f2": "yazdım",
+        "f3": "yazmadı",
+        "f4": "yazmadım"
+      },
+      "contexts": [
+        {
+          "context_template_id": "verb-05-01",
+          "prefix": "Dün akşam bir mektup ",
+          "continuation_for_review": "."
+        },
+        {
+          "context_template_id": "verb-05-02",
+          "prefix": "Toplantıdan sonra kısa bir not ",
+          "continuation_for_review": "."
+        }
+      ]
+    },
+    {
+      "lemma_family_id": "main-v06",
+      "lemma": "al",
+      "pos": "VERB",
+      "forms": {
+        "f1": "aldı",
+        "f2": "aldım",
+        "f3": "almadı",
+        "f4": "almadım"
+      },
+      "contexts": [
+        {
+          "context_template_id": "verb-06-01",
+          "prefix": "Dün marketten ekmek ",
+          "continuation_for_review": "."
+        },
+        {
+          "context_template_id": "verb-06-02",
+          "prefix": "Geçen hafta yeni bir defter ",
+          "continuation_for_review": "."
+        }
+      ]
+    },
+    {
+      "lemma_family_id": "main-v07",
+      "lemma": "ver",
+      "pos": "VERB",
+      "forms": {
+        "f1": "verdi",
+        "f2": "verdim",
+        "f3": "vermedi",
+        "f4": "vermedim"
+      },
+      "contexts": [
+        {
+          "context_template_id": "verb-07-01",
+          "prefix": "Dün komşuya bir kitap ",
+          "continuation_for_review": "."
+        },
+        {
+          "context_template_id": "verb-07-02",
+          "prefix": "Sabah görevliye gerekli belgeleri ",
+          "continuation_for_review": "."
+        }
+      ]
+    },
+    {
+      "lemma_family_id": "main-v08",
+      "lemma": "bul",
+      "pos": "VERB",
+      "forms": {
+        "f1": "buldu",
+        "f2": "buldum",
+        "f3": "bulmadı",
+        "f4": "bulmadım"
+      },
+      "contexts": [
+        {
+          "context_template_id": "verb-08-01",
+          "prefix": "Dün kaybolan anahtarı ",
+          "continuation_for_review": "."
+        },
+        {
+          "context_template_id": "verb-08-02",
+          "prefix": "Akşam aranan adresi ",
+          "continuation_for_review": "."
+        }
+      ]
+    },
+    {
+      "lemma_family_id": "main-v09",
+      "lemma": "kal",
+      "pos": "VERB",
+      "forms": {
+        "f1": "kaldı",
+        "f2": "kaldım",
+        "f3": "kalmadı",
+        "f4": "kalmadım"
+      },
+      "contexts": [
+        {
+          "context_template_id": "verb-09-01",
+          "prefix": "Dün gece evde ",
+          "continuation_for_review": "."
+        },
+        {
+          "context_template_id": "verb-09-02",
+          "prefix": "Geçen hafta bir otelde ",
+          "continuation_for_review": "."
+        }
+      ]
+    },
+    {
+      "lemma_family_id": "main-v10",
+      "lemma": "yap",
+      "pos": "VERB",
+      "forms": {
+        "f1": "yaptı",
+        "f2": "yaptım",
+        "f3": "yapmadı",
+        "f4": "yapmadım"
+      },
+      "contexts": [
+        {
+          "context_template_id": "verb-10-01",
+          "prefix": "Dün akşam ödevleri ",
+          "continuation_for_review": "."
+        },
+        {
+          "context_template_id": "verb-10-02",
+          "prefix": "Toplantıdan önce hazırlıkları ",
+          "continuation_for_review": "."
+        }
+      ]
+    },
+    {
+      "lemma_family_id": "main-v11",
+      "lemma": "bak",
+      "pos": "VERB",
+      "forms": {
+        "f1": "baktı",
+        "f2": "baktım",
+        "f3": "bakmadı",
+        "f4": "bakmadım"
+      },
+      "contexts": [
+        {
+          "context_template_id": "verb-11-01",
+          "prefix": "Dün pencereden dışarı ",
+          "continuation_for_review": "."
+        },
+        {
+          "context_template_id": "verb-11-02",
+          "prefix": "Ders sırasında tahtaya ",
+          "continuation_for_review": "."
+        }
+      ]
+    },
+    {
+      "lemma_family_id": "main-v12",
+      "lemma": "bil",
+      "pos": "VERB",
+      "forms": {
+        "f1": "bildi",
+        "f2": "bildim",
+        "f3": "bilmedi",
+        "f4": "bilmedim"
+      },
+      "contexts": [
+        {
+          "context_template_id": "verb-12-01",
+          "prefix": "Sınav sırasında doğru cevabı ",
+          "continuation_for_review": "."
+        },
+        {
+          "context_template_id": "verb-12-02",
+          "prefix": "O sırada gerçeği ",
+          "continuation_for_review": "."
+        }
+      ]
+    },
+    {
+      "lemma_family_id": "main-v13",
+      "lemma": "sev",
+      "pos": "VERB",
+      "forms": {
+        "f1": "sevdi",
+        "f2": "sevdim",
+        "f3": "sevmedi",
+        "f4": "sevmedim"
+      },
+      "contexts": [
+        {
+          "context_template_id": "verb-13-01",
+          "prefix": "Çocukken bu oyunu ",
+          "continuation_for_review": "."
+        },
+        {
+          "context_template_id": "verb-13-02",
+          "prefix": "İlk karşılaşmada bu şehri ",
+          "continuation_for_review": "."
+        }
+      ]
+    },
+    {
+      "lemma_family_id": "main-v14",
+      "lemma": "aç",
+      "pos": "VERB",
+      "forms": {
+        "f1": "açtı",
+        "f2": "açtım",
+        "f3": "açmadı",
+        "f4": "açmadım"
+      },
+      "contexts": [
+        {
+          "context_template_id": "verb-14-01",
+          "prefix": "Dün sabah pencereyi ",
+          "continuation_for_review": "."
+        },
+        {
+          "context_template_id": "verb-14-02",
+          "prefix": "Toplantıdan önce kapıyı ",
+          "continuation_for_review": "."
+        }
+      ]
+    },
+    {
+      "lemma_family_id": "main-v15",
+      "lemma": "kapat",
+      "pos": "VERB",
+      "forms": {
+        "f1": "kapattı",
+        "f2": "kapattım",
+        "f3": "kapatmadı",
+        "f4": "kapatmadım"
+      },
+      "contexts": [
+        {
+          "context_template_id": "verb-15-01",
+          "prefix": "Dün gece kapıyı ",
+          "continuation_for_review": "."
+        },
+        {
+          "context_template_id": "verb-15-02",
+          "prefix": "Çıkmadan önce pencereyi ",
+          "continuation_for_review": "."
+        }
+      ]
+    }
+  ]
+}
