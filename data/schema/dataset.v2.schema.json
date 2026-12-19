@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:turkish-llm-morphology:schema:dataset:v2",
+  "title": "Controlled morphology sample with explicit comparison design",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_id", "dataset_version", "sample", "design", "tokenization"],
+  "properties": {
+    "schema_id": {"const": "urn:turkish-llm-morphology:schema:dataset:v2"},
+    "dataset_version": {"type": "string", "minLength": 1},
+    "sample": {"$ref": "urn:turkish-llm-morphology:schema:dataset:v1"},
+    "design": {
+      "type": "object", "additionalProperties": false,
+      "required": ["lemma_family_id", "context_template_id", "comparison_group_id", "form_id", "morpheme_ids", "word_char_length", "continuation_for_review"],
+      "properties": {
+        "lemma_family_id": {"$ref": "#/$defs/id"},
+        "context_template_id": {"$ref": "#/$defs/id"},
+        "comparison_group_id": {"$ref": "#/$defs/id"},
+        "form_id": {"enum": ["f1", "f2", "f3", "f4"]},
+        "morpheme_ids": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+        "word_char_length": {"type": "integer", "minimum": 1},
+        "continuation_for_review": {"type": "string", "minLength": 1}
+      }
+    },
+    "tokenization": {
+      "type": "object", "additionalProperties": false,
+      "required": ["status", "prefix_token_ids", "target_token_ids", "token_count", "alignment"],
+      "properties": {
+        "status": {"const": "ok"},
+        "prefix_token_ids": {"$ref": "#/$defs/token_ids"},
+        "target_token_ids": {"$ref": "#/$defs/token_ids"},
+        "token_count": {"type": "integer", "minimum": 1},
+        "alignment": {
+          "type": "object", "additionalProperties": false,
+          "required": ["linguistic_target_char_span", "measured_target_char_span", "target_token_indices", "target_token_char_spans"],
+          "properties": {
+            "linguistic_target_char_span": {"$ref": "#/$defs/span"},
+            "measured_target_char_span": {"$ref": "#/$defs/span"},
+            "target_token_indices": {"$ref": "#/$defs/token_ids"},
+            "target_token_char_spans": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/span"}}
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,127}$"},
+    "token_ids": {"type": "array", "minItems": 1, "items": {"type": "integer", "minimum": 0}},
+    "span": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer", "minimum": 0}}
+  }
+}

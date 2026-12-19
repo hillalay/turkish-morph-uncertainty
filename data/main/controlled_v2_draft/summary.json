@@ -1,0 +1,30 @@
+{
+  "status": "draft_not_frozen",
+  "sample_count": 240,
+  "lemma_family_count": 30,
+  "comparison_group_count": 60,
+  "contrast_count": 180,
+  "pos_affix_counts": {
+    "NOUN:1": 30,
+    "NOUN:2": 60,
+    "NOUN:3": 30,
+    "VERB:1": 30,
+    "VERB:2": 60,
+    "VERB:3": 30
+  },
+  "target_token_counts": {
+    "1": 122,
+    "2": 118
+  },
+  "word_char_length_range": [
+    3,
+    11
+  ],
+  "exclusions": [],
+  "frequency_controlled": false,
+  "notes": [
+    "Not independent rows; inference must respect lemma-family dependence.",
+    "Shared-prefix first-token entropy cannot identify target morphology.",
+    "No automatic grammaticality, protocol approval or human-review claim."
+  ]
+}

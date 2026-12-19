@@ -88,6 +88,20 @@ Hilal Ay'ın hazırladığı 40 örneklik pilot: 10 lemma, 20 isim, 20 fiil, 79
 alternatif analiz ve 40 insan onayı. Ana veri sürümünün kapsamı, grup üyelikleri,
 inceleme yöntemi ve dışlamaları ana deneyden önce bu bölüme eklenecek.
 
+Kontrollü ana veri için 15 isim ve 15 fiil kökünden 240 aday üretildi. Her
+kökte dört biçim, her biçimde iki ortak bağlam vardır. İsimlerde dative sabit
+tutularak çoğulluk/iyelik; fiillerde geçmiş zaman ve tekil sayı sabit tutularak
+aynı kişide olumlu/olumsuz karşıtlıkları kurulur. POS başına bir/iki/üç ekli
+hücreler 30/60/30 kayıttır. 60 grup ve 180 yönlü karşıtlık bulunur.
+
+Gerçek Zeyrek analizleri ve sabit tokenizer hizalaması 240/240 adayda doğrulandı;
+122 hedef tek, 118 hedef iki tokenlıdır. **İnsan onayı 0/240** olduğundan bu
+sayılar veri hazırlığına aittir; ana deney bulgusu değildir. Seçili analiz,
+bağlam uygunluğu ve grup karşılaştırılabilirliği incelemesinden sonra adaylar
+düzeltilebilir/dışlanabilir. Üç aday eski pilotla tam prefix/hedef eşleşir;
+bağımsız held-out küme iddiası kurulmaz. [Veri belgesi](../docs/controlled_main_dataset.md)
+ve içerik/grup hash'lerine bağlı inceleme manifesti ayrıntıları verir.
+
 ### 3.2. Morfoloji ve ek sayımı
 
 Zeyrek 0.1.3 adapter'ı her hedefin alternatif çözümlemelerini korur. Sayım,
@@ -116,7 +130,7 @@ morfoloji etkisi gibi sunulmayacaktır.
 
 ### 3.4. Kontrollü karşılaştırma ve analiz
 
-[Protokol v0.4](../docs/research_protocol.md) kök/bağlam içi önceden tanımlı
+[Protokol v0.5](../docs/research_protocol.md) kök/bağlam içi önceden tanımlı
 çiftleri, POS ve karşıtlık türlerini ayrı raporlamayı önerir. Bağlam farkları
 önce kök içinde ortalanacak; kökler eşit ağırlıkla özetlenecektir. Ana veri
 için önerilen belirsizlik hesabı kök ailesi düzeyinde 5.000 yeniden örnekleme,

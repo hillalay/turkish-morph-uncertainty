@@ -1,4 +1,4 @@
-# Araştırma protokolü — inceleme adayı v0.4
+# Araştırma protokolü — inceleme adayı v0.5
 
 Güncelleme: 19 Aralık 2026. İlgili iş paketi: [İP1 / #3](https://github.com/hillalay/turkish-morph-uncertainty/issues/3).
 Durum: **40 örneklik entropy pilotu tamamlandı; ana deney protokolünün ekip
@@ -119,8 +119,8 @@ gerekçesi artık yalnız öneri değil, mevcut verinin belgelenmiş kapsamıdı
 ## Kontrollü ana veri tasarımı
 
 1. Örnekler kök ailesi, bağlam şablonu ve önceden tanımlanmış karşılaştırma
-   grubuyla ilişkilendirilecek. Bu alanlar mevcut veri şemasına henüz eklenmedi;
-   uygulama İP3'te sürümlendirilecek.
+   grubuyla ilişkilendirilecek. Bu alanlar v1 şemasına eklenmedi;
+   ayrı v2 aday zarfında ve grup manifestinde uygulandı.
 2. İsim ve fiiller ayrı incelenecek. Aynı kökün karşılaştırılabilir çekimleri ve
    mümkün olduğunca dengeli bağlamlar seçilecek; aynı metin ancak bütün biçimler
    için dilbilgisel/anlamsal olarak uygunsa kullanılacak.
@@ -147,20 +147,21 @@ Bu alanlar **İP3 tasarımına girdidir**; mevcut v1 şemasına eklenmiş değil
 | Uzunluk | NFC hedefin baştaki ölçüm boşluğu hariç Unicode kod noktası sayısı; `token_count` aynı ölçüm politikasından alınır. |
 | İnsan incelemesi | Yüzey biçimi, seçili analiz, ek sınırları ve bağlamın iki biçime uygunluğu incelenir; onay yalnız gerçek incelemeyle kaydedilir. |
 
-İncelemeye sunulacak **örnekler**; bunlar üretilmiş/onaylanmış ana veri değildir:
+Açıklayıcı **tasarım örnekleri**; bunlar nihai onaylı ana veri değildir.
+Gerçekleşmiş aday bağlamları [v2 planda](../data/design/controlled_main_plan.v1.json) kayıtlıdır:
 
 | POS | Ortak prefix adayı | Biçimler | Önceden tanımlanan karşıtlık |
 | --- | --- | --- | --- |
 | VERB | `Dün akşam eve ` | `geldi`, `geldim`, `gelmedi`, `gelmedim` | Aynı kişi/zamanda olumlu → olumsuz: `geldi/gelmedi`, `geldim/gelmedim`. Kişi biçimleri ayrı tabakalardır. |
 | NOUN | `Otobüsten inince ` | `eve`, `evlere`, `evime`, `evlerime` | Durum eki sabitken tekil → çoğul ve iyelik yok → 1. tekil iyelik; iki değişim ayrı karşıtlık türleridir. |
 
-Gerçek `affix_count` seçili Zeyrek analizi ve açık segmentlerden çıkarılacak;
-bu örnekler için elle üretilmiş onay veya ölçüm kaydı oluşturulmadı. Olumsuzluk,
+V2 adaylarda gerçek `affix_count` seçili Zeyrek analizi ve açık segmentlerden
+çıkarıldı. İnsan onayı veya model ölçümü kaydı oluşturulmadı. Olumsuzluk,
 çoğulluk ve iyelik anlamsal/dilbilgisel bilgiyi de değiştirir. Dolayısıyla bu
 karşılaştırmalar "yalnız ek sayısının nedensel etkisi" değildir. Belirli eklerin
 kimliğiyle ek sayısının bu veride ne kadar ayrıştırılamadığı raporlanacak.
 
-Uygulanabilir başlangıç bütçesi: **15 isim + 15 fiil kök ailesi × 4 biçim × 2
+Uygulanan aday bütçesi: **15 isim + 15 fiil kök ailesi × 4 biçim × 2
 uygun bağlam = 240 kayıt adayı**. Bu, 240 bağımsız gözlem veya bir güç analizi
 sonucu değildir. İnsan incelemesi ve pilot sonrasında sayı değişebilir; nihai
 kök/POS/ek/karşıtlık dengesi İP3'te dondurulur. Bütün biçimlere uygun ortak bağlam
@@ -169,6 +170,21 @@ bulunamayan grupta prefix zorlanmaz; grup revize edilir veya dışlama kaydedili
 Sıfır ekli kontrol bu sürümde alınmaz. Şu anki 1–3 açık ek kapsamı korunur;
 fiilde sıfır kişi işareti açık ek sayılmaz. Güvenilir sözcük sıklığı kaynağı
 seçilmediği için sıklık kontrol edilmiş sayılmaz; bu açık bir sınırlılıktır.
+
+### İP3 teknik uygulama durumu
+
+[V2 aday veri](controlled_main_dataset.md) 240 kayıt, 30 kök ailesi, 60 grup
+ve 180 karşıtlık içerir. Şema/grup/morfoloji/tokenizer kontrolleri başarılı;
+179 test geçti. 122 hedef tek, 118 hedef iki tokenlıdır. 180 çiftin 38’i
+tek→tek olduğundan ortak prefix altında entropy bu çiftleri hedefe göre
+ayıramaz. Diğer çiftlerde de token yolu/uzunluk ve bağlamla birlikte yorum
+gerekir; veri sayısının artması bu sınırı kaldırmaz.
+
+Mevcut ortalama entropy önceliği önceki taslak önerisidir. Pilotun hedefe
+duyarlılık bulgularıyla NLL/rank karşılaştırmalarının rolü ekip incelemesinde
+kesinleştirilmelidir; bu teknik hazırlık birincil metriği otomatik değiştirmez.
+**0/240 insan onayı vardır**. Ana deney, nihai dışlamalar ve dondurma yapılmadı.
+İnceleme CSV’si ve içe aktarma aracı yalnız açık insan kararlarını kaydeder.
 
 ## Analiz, dışlama ve karar kaydı
 
@@ -243,6 +259,7 @@ hedefte ortalama entropy ilk-token değeridir; ana tasarım bunu hesaba katmalı
 | v0.2 | Yakın çalışma konumu; entropy tanıları; çift/grup kuralları; 240 kayıt adayı; kök düzeyinde analiz ve dışlama önerisi; güncel ders bilgisi | Teknik inceleme adayı; ortak kabul yok |
 | v0.3 | 40 kayıtta iki süreçle sayısal fark tanısı ve mevcut pilotun çift/token kapsamı eklendi; metrik/analiz önerileri korunuyor | Teknik inceleme adayı; insan kabulü kaydedilmedi |
 | v0.4 | Hilal’in v3 entropy/rank hattı, Experiment 002 ve keşifsel analiz kanıtı işlendi; ana veri tasarımı öneri olarak korundu | Ekip incelemesi bekleniyor |
+| v0.5 | Ayrı v2 şema, 240 kontrollü aday, 60 grup/180 karşıtlık ve insan inceleme araçları uygulandı; metrik/tasarım kabulü bekleniyor | Teknik hazırlık; 0/240 insan onayı |
 
 Kısa inceleme formu ve karar başlıkları [protokol inceleme kaydındadır](protocol_review.md).
 
