@@ -251,6 +251,13 @@ bekliyor. E5–E6 tamamlanmadan İP3 kapatılmaz.
 
 ### F — Ana deneyi çalıştır
 
+Kod hazırlığı: [kontrollü deney çalıştırıcısı](controlled_experiment.md),
+çalıştırma config'i, veri/protokol kontrolü, dondurulmuş manifest bağı,
+eski dört referans kontrolü ve kalıcı sonuç doğrulaması uygulandı. **196 test
+geçti**; test çıkarımları sentetiktir. Gerçek hazırlıkta 240 veri incelemesi ve
+protokol/hesaplama kararları bekliyor. Bu yüzden aşağıdaki gerçek deney
+görevleri tamamlandı işaretlenmez.
+
 - [ ] F1. Dondurulmuş veri, model/tokenizer revizyonları ve protokol kimliğiyle
   çalıştırma ayarlarını sabitle; ana deney için yeni dizin kullan.
 - [ ] F2. NLL, entropy, hizalama, süre, hata sayıları ve ortam bilgilerini kaydet.

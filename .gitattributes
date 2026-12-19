@@ -18,3 +18,5 @@
 /data/main/** text eol=lf
 /data/schema/dataset.v2.schema.json text eol=lf
 /scripts/build_controlled_dataset.py text eol=lf
+/configs/controlled_experiment.v1.json text eol=lf
+/scripts/run_controlled_experiment.py text eol=lf

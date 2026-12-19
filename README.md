@@ -182,8 +182,18 @@ eşittir; altı tekrarlanan prefix grubunda ilk entropy tam eşleşmiştir.
 üretildi: 30 kök ailesi, 60 grup ve 180 karşıtlık. Gerçek Zeyrek analizleri ve
 tokenizer hizalaması doğrulandı; v2 şema, grup manifesti ve inceleme CSV'si hazır.
 **0 onaylı / 240 inceleme bekliyor**; ana deney yapılmadı ve veri dondurulmadı.
-Güncel takım **179/179 test** geçti, atlanan yok.
+İP3 hazırlığı aşamasında **179/179 test** geçti, atlanan yok.
 [Tekrar üretim kaydı](docs/validation/controlled_dataset_2026-12-19.json).
+
+**İP4 kod hazırlığı:** [Kontrollü deney çalıştırıcısı](docs/controlled_experiment.md)
+eklendi. Gerçek çıkarım öncesinde incelemeleri, protokolü ve sabit veri
+manifestini denetler; eski dört referans geçmezse ana ölçümü başlatmaz.
+Güncel takım **196/196 test** geçti. Ana deney henüz yapılmadı; varsayılan
+hazırlık komutu kalan kararları model yüklemeden gösterir:
+
+```powershell
+.venv/Scripts/python.exe -B scripts/run_controlled_experiment.py
+```
 
 Kalan çalışma beş iş paketiyle izlenir. Tamamlanmış Hilal çalışmalarını yeniden
 yapılacak iş olarak açmak yerine yeni paketlerde başlangıç kanıtı olarak kullanırız.
