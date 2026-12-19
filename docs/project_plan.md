@@ -1,8 +1,10 @@
 # Proje iş planı — başlangıç kontrolünden final teslimine
 
-Plan tarihi: 13 Aralık 2026. Durum: İP1 başladı; yerel test/veri doğrulaması
-tamamlandı. CUDA ortamı hazır; GPU tekrarında ilk dört referans toleransı aşıldığı
-için A4 ve protokolün ekip incelemesi açık.
+Güncelleme: 19 Aralık 2026. İP1’in yazılı protokol/literatür taslağı hazır;
+ekip incelemesi açık. Hilal’in v3 entropy/rank hattı, 40/40 örneklik Experiment
+002 ve keşifsel analizleri main’e alındı. C1–C5 ve D1–D4 uygulandı; D5 ana veri
+tasarımı kararı bekliyor. RTX 4070 sapması A4 kapsamında açık; RTX 3060’da
+Experiment 002’nin NLL değerleri eski 40 kaydın tamamıyla birebir eşleşiyor.
 
 Ekip: Hilal Ay ve Ceren (`cerentolunay`), iki kişi. Bu ortak planlama aşamasından
 önce repoda bulunan çalışmaların tamamı Hilal Ay'a aittir. Aşağıdaki başlangıç
@@ -64,14 +66,20 @@ ve [GPU tekrar raporundadır](gpu_baseline_repeat.md).
 | Hizalama | Baştaki boşluğu hedefe dahil eden sürümlü politika mevcut | `docs/data_contract.md`, `token_boundary.py` |
 | NLL | Teacher forcing ile hedef token olasılıkları ve NLL hesaplanıyor | `token_nll.py`, `docs/token_nll.md` |
 | İlk deney | Kayıtlı raporda 40/40 başarılı sonuç ve 116 başarılı test var | `experiments/experiment_001_nafie_morphology/experiment_report.md` |
-| Entropy | Henüz uygulanmamış | `docs/data_contract.md`, `token_nll.py` |
-| Genel analiz | `scripts/analyze_results.py` boş; ilk deney betiği betimsel özet üretiyor | İlgili betikler |
+| Entropy/rank | v3 sözleşme, testler ve 40 başarılı ölçüm hazır | `result_contract.py`, Experiment 002 |
+| Pilot analizi | Çevrimdışı doğrulama, betimsel/keşifsel analiz ve 11 grafik hazır | `analyze_results.py`, `explore_results.py`, `results/analysis/` |
 | Yapılandırma | `configs/models.yaml` ve `configs/experiment.yaml` boş | İlgili dosyalar |
 | Proje raporu | Giriş, ilgili çalışmalar ve yöntem taslağı açıldı; final rapor değil | `paper/outline.md` |
 
 `data_contract.md` içindeki bazı yol haritası durumları morfoloji ve 40 örneklik
 deneyden önceye aittir. Güncel uygulama durumu için kod ve son deney raporu
 birlikte değerlendirilmelidir. Belgenin normatif kuralları geçerliliğini korur.
+
+Arayüz bu araştırmanın tamamlanma koşulu değildir. Rapor, CSV/JSONL ve
+üretilen grafikler inceleme/sunum için yeterlidir. İstenirse ana rapordan sonra
+kayıtlı sonuçları okuyan küçük bir görüntüleyici değerlendirilebilir; bunun
+için yeni zorunlu iş paketi açılmaz. Sonraki somut iş, İP3 kapsamında sürümlü
+karşılaştırma alanları ve insan incelemesine sunulacak kontrollü veri taslağıdır.
 
 ## 3. Takvim ve çalışma biçimi
 
@@ -123,7 +131,8 @@ tam tekrar için açıktır; tolerans ve eski dosyalar değiştirilmedi.
 Sonraki ayrı tanıda iki Python sürecinde 40'ar kayıt ölçüldü. Yerel sonuçlar
 40/40 aynı; arşiv toleransına uyan kayıt 0/40, en büyük word NLL farkı
 0,0171191692 nat. Yerel kararlılık doğrulandı; eski referans kabulü verilmedi.
-Güncel test takımı 123/123 başarılıdır. [Pilot tasarım denetimi](validation/pilot_design_audit_2026-12-13.json)
+13 Aralık test takımı 123/123 başarılıydı; güncel birleşik takımın kaydı
+[19 Aralık kontrolündedir](integration_check_2026-12-19.md). [Pilot tasarım denetimi](validation/pilot_design_audit_2026-12-13.json)
 31 tek tokenlı hedefi ve isimlerde aynı kök/prefix çift adayı olmadığını kaydeder.
 
 ### B — Literatürü ve deney protokolünü netleştir
@@ -149,9 +158,10 @@ Güncel test takımı 123/123 başarılıdır. [Pilot tasarım denetimi](validat
 - [x] B8. Veri dışlama kuralları, belirsizlik aralıkları, analiz yöntemi ve keşifsel
   analizlerin nasıl etiketleneceğini ana deneyden önce yazılı hale getir.
 
-13 Aralık güncellemesi: B2 başlangıç taraması 10 birincil kaynağı kapsar; bazı
-ayrıntılı okumalar açıkça bekliyor. B3–B8'in yazılı teknik tasarımı
-[protokol v0.3](research_protocol.md) içindedir. İşaretler bu tanımların yazıldığını
+19 Aralık güncellemesi: B2 başlangıç taraması 10 birincil kaynağı kapsar;
+iddialarda kullanılan eksik Arnett/Bergen §5–6 ve Başar/Bisazza §4–6 yöntem
+bölümleri okundu. B3–B8’in yazılı teknik tasarımı
+[protokol v0.4](research_protocol.md) içindedir. İşaretler bu tanımların yazıldığını
 gösterir; iki ekip üyesinin protokol kabulü veya uygulamanın tamamlandığı anlamına
 gelmez. B1 için tarih baskısı ve zorunlu şablon olmadığı kaydedildi; konu onay
 kaydı paylaşılmadı. **B aşaması ortak inceleme bitmeden kapanmaz.**
@@ -165,22 +175,22 @@ araştırma sorusuna ne kadar bilgi sağladığını sınar.
 
 **Bitti sayılması:** Ana metrik, geçerli karşılaştırmalar, kontrol değişkenleri,
 dışlama kuralları ve analiz taslağı yazılıdır. Makalenin giriş/yöntem iskeleti
-açılmıştır. Entropy özeti ve veri alanları bundan sonra uygulanır.
+açılmıştır. Entropy özeti v3 ile uygulandı; ana veri grupları İP3’te uygulanır.
 
 ### C — Entropy hesabını ve sürümlü çıktıyı geliştir
 
-- [ ] C1. Her hedef konumunda tam sözlük dağılımından
+- [x] C1. Her hedef konumunda tam sözlük dağılımından
   `H = -sum(p * log(p))` hesapla. NLL ile aynı causal konumları kullan; mevcut
   FP32 log-softmax profilini ve hizalama kapısını koru.
-- [ ] C2. Token başına entropy ve ortalaması için alanları, sonlu sayı koşullarını,
+- [x] C2. Token başına entropy ve ortalaması için alanları, sonlu sayı koşullarını,
   hata davranışını ve toleransları belirle. Önceki sonuç sürümleriyle uyumlu,
   açıkça sürümlenmiş yeni çıktı sözleşmesini uygula.
-- [ ] C3. Şema, doğrulayıcı, deney betiği ve belgeleri birlikte güncelle. Eski NLL
+- [x] C3. Şema, doğrulayıcı, deney betiği ve belgeleri birlikte güncelle. Eski NLL
   kayıtlarını entropy ölçülmüş gibi yeniden etiketleme.
-- [ ] C4. Bilinen dağılımlarla anlamlı testler ekle: uniform dağılımda `log(V)`,
+- [x] C4. Bilinen dağılımlarla anlamlı testler ekle: uniform dağılımda `log(V)`,
   yoğunlaşmış dağılımda sıfıra yakın değer, doğru causal kaydırma, token sayısı,
   özet tutarlılığı ve hizalama başarısızlığı. NLL regresyonlarını denetle.
-- [ ] C5. Ortam sürümlerini, veri/model/config kimliklerini kaydet. Genel config
+- [x] C5. Ortam sürümlerini, veri/model/config kimliklerini kaydet. Genel config
   dosyaları kullanılacaksa gerçekten betiklere bağla ve ayar kaynağını tekleştir.
 
 **Bitti sayılması:** Testler başarılıdır; eski NLL davranışı korunur; yeni sonuçlar
@@ -188,12 +198,12 @@ doğrulayıcıdan geçer. Entropy değerleri sayısal toleransla `0..log(V)` ara
 
 ### D — Mevcut 40 örnekte pilotu çalıştır
 
-- [ ] D1. Ayrı bir deney dizininde 40 örneğin entropy ve NLL ölçümlerini al.
-- [ ] D2. Başarılı, hizalanamayan ve çalışma hatası veren kayıtları say; başarısız
+- [x] D1. Ayrı bir deney dizininde 40 örneğin entropy ve NLL ölçümlerini al.
+- [x] D2. Başarılı, hizalanamayan ve çalışma hatası veren kayıtları say; başarısız
   örnekleri sessizce analizden düşürme.
-- [ ] D3. Ek sayısı, POS, lemma, kelime uzunluğu ve token sayısına göre dağılımları
+- [x] D3. Ek sayısı, POS, lemma, kelime uzunluğu ve token sayısına göre dağılımları
   çıkar. Tek tokenlı hedeflerde entropy yorumunu ayrıca kontrol et.
-- [ ] D4. İlk analiz betiğini ve tanı grafiklerini hazırla; mevcut 40 örneği
+- [x] D4. İlk analiz betiğini ve tanı grafiklerini hazırla; mevcut 40 örneği
   betimsel pilot olarak değerlendir.
 - [ ] D5. Protokolde gerekli değişiklikleri ve nedenlerini kaydet. Ana veri setinin
   büyüklüğünü, grup yapısını ve uygulanabilir analiz yöntemini kesinleştir.
@@ -201,6 +211,13 @@ doğrulayıcıdan geçer. Entropy değerleri sayısal toleransla `0..log(V)` ara
 **Bitti sayılması:** Pilot raporu, hata dökümü ve ana deney tasarımına geçiş kararı
 vardır. Metrik bilgi vermiyorsa veya gruplar karşılaştırılamıyorsa önce tasarım
 düzeltilir; veri sayısı artırılarak bu sorunların çözüldüğü varsayılmaz.
+
+19 Aralık kanıtı: Hilal’in PR #9 ve #10 katkıları;
+[Experiment 002](../experiments/experiment_002_nafie_morphology_uncertainty/experiment_report.md),
+[v3 sözleşme](data_contract.md) ve
+[pilot bilimsel raporu](../results/analysis/experiment_002_nafie_morphology_uncertainty/pilot_scientific_report.md).
+C5 için metadata/config kimlikleri mevcut; boş YAML dosyaları ayar kaynağı
+olarak kullanılmıyor. D5 ve protokol kabulü tamamlanmadan #4 kapatılmaz.
 
 ### E — Ana veri setini hazırla ve dondur
 
@@ -317,35 +334,35 @@ korunur, yeni onaylar yalnız gerçek incelemeyle kaydedilir.
 
 | Alan | Güncel değer |
 | --- | --- |
-| Aktif aşama | A4 sayısal tekrar incelemesi + B protokol incelemesi |
-| İlk görev | A4'te GPU sayısal farkını inceleme; protokol taslağının ekip incelemesi |
+| Aktif aşama | B/D5 ekip incelemesi; E kontrollü ana veri taslağı |
+| İlk görev | Pilot bulgularıyla ana karşılaştırma tasarımını kesinleştir; İP3 veri alanlarını ve aday grupları hazırla |
 | Takvim | Kullanıcıya göre tarih baskısı yok; kesin gün kaydedilmedi |
 | Grup üyeleri / iş dağılımı | Hilal Ay ve Ceren (`cerentolunay`); paket atamaları ekipçe belirlenecek |
 | Konu onayı / makale şablonu | Onay kaydı paylaşılmadı; zorunlu makale biçimi/şablonu yok |
 | Ana veri büyüklüğü | D aşamasından sonra kesinleşecek |
-| Tamamlanan yeni aşama | Henüz yok |
+| Tamamlanan yeni aşama | C1–C5, D1–D4: v3 ölçüm hattı, 40/40 entropy pilotu, keşifsel analiz ve 11 grafik |
 
 Yerel ilerleme: [başlangıç doğrulaması](baseline_check.md),
 [10 kaynaklık literatür değerlendirmesi](literature_review.md),
-[protokol v0.3](research_protocol.md) ve [proje raporu taslağı](../paper/outline.md).
-Kaynakların ayrıntılı yöntem incelemesi ve protokol kabulü henüz tamamlanmadı;
-taslak hazırlanması B aşamasının kapandığı anlamına gelmez.
+[protokol v0.4](research_protocol.md) ve [proje raporu taslağı](../paper/outline.md).
+Kullanılan iddialar için hedefli yöntem okumaları tamamlandı. Protokolün ekip
+kabulü bekleniyor; yazılı taslak B aşamasının kapandığı anlamına gelmez.
 
 ### İP1 / #3 alt görevlerinin yerel kanıtı
 
 | Alt görev | Durum | Kanıt / kalan iş |
 | --- | --- | --- |
-| Ortam, GPU ve mevcut testler | Tamamlandı | [Başlangıç kontrolü](baseline_check.md); CUDA çalışıyor, 116 mevcut + 7 yeni test = 123 test geçti |
+| Ortam, GPU ve mevcut testler | Kontrol edildi | [19 Aralık bütünleştirme kaydı](integration_check_2026-12-19.md); tarihsel 123 test kaydı ayrıca korunuyor |
 | Veri, insan onayları ve baseline | Kısmi | 40 arşiv kaydı geçerli; ayrı tanıda yerel 40/40 eşleşti, arşiv toleransında 0/40 |
-| Başlangıç literatürü | İlk kapsam tamamlandı | 10 kaynak, seçili PDF bölümleri ve yakın Türkçe çalışma; eksik okumalar matriste listeli |
-| Soru ve metrik tanımları | Yazıldı, incelemede | v0.3; entropy henüz kodlanmadı |
+| Başlangıç literatürü | İlk kapsam ve hedefli ek okumalar tamamlandı | 10 kaynak, yöntem bölümleri ve yakın Türkçe çalışma; ekip değerlendirmesi bekliyor |
+| Soru ve metrik tanımları | Yazıldı, incelemede | v0.4; entropy/rank v3 ile kodlandı ve pilotta çalıştırıldı |
 | İlk-token ve tek/çok token yorumu | Yazıldı, incelemede | Matematiksel eşitlik ve sayısal kontrol ayrıldı |
 | Kök/bağlam grupları ve kontrol değişkenleri | Yazıldı, incelemede | Çift kuralları ve örnekler; 240 kayıt yalnız tasarım adayı |
 | Sıfır ek, dışlama ve bağımlı gözlem analizi | Yazıldı, incelemede | Sıfır ek kapsam dışı; kök düzeyinde özet ve bootstrap önerisi |
 | Ders bilgisi ve yazı iskeleti | Kısmi | Güncel esneklik bilgisi kaydedildi; giriş/ilgili çalışmalar/yöntem taslağı var; konu onay belgesi paylaşılmadı |
 
 Yerel kayıt GitHub issue kutularının güncellendiği anlamına gelmez. İP1 kapanışı
-için GPU tekrar farkı, gerekli kaynak okumaları ve Hilal/Ceren inceleme kaydı açık.
+için donanımlar arası referans/profil kararı ve Hilal/Ceren inceleme kaydı açık.
 İncelemeye sunulan kararlar [kısa inceleme formunda](protocol_review.md) bir aradadır.
 
 Her aşama sonunda bu belgedeki kutular gerçek kontrol çıktısına göre güncellenir.

@@ -17,24 +17,30 @@ morfoloji, veri hazırlama, model entegrasyonu, testler ve deney çalışmaları
 çalışmalara dayanır. Bundan sonraki geliştirme ve araştırma işleri ekipçe yürütülür;
 katkılar ilgili issue, commit ve raporlarda izlenir.
 
-Bu rapor 13 Aralık 2026 tarihinde mevcut kod ve kayıtlı deney çıktılarından
-hazırlanmıştır. Aşağıdaki model deney sonuçları Hilal'in arşivlenmiş baseline'ına
-aittir. Ortak çalışmanın ilk doğrulamasında **116/116 test geçti; atlanan yok**,
+Bu rapor 19 Aralık 2026 tarihinde güncellendi. Hilal'in 14 Aralık tarihli entropy
+uygulaması ve Experiment 002'si, 18 Aralık'ta birleşen PR #10 ile `main` üzerindedir.
+Ölçüm, betimsel/keşifsel analiz ve pilot raporu hazırdır. Ana veri ve ana deney
+henüz tamamlanmadı. İlk ortak doğrulamada **116/116 test geçti; atlanan yok**,
 40 örneklik veri ve arşiv sonuçları kontrol edildi. CUDA ortamı kuruldu; RTX 4070
 tekrarında ilk dört NLL değeri eski referans toleransını aştığından kalan 36 örnek
 çalıştırılmadı. Tam tekrar üretimi henüz doğrulanmadı. Ortam ve sınırlar
 [başlangıç doğrulamasında](docs/baseline_check.md), farklar
 [GPU tekrar raporunda](docs/gpu_baseline_repeat.md) kayıtlıdır.
 [10 kaynaklık literatür değerlendirmesi](docs/literature_review.md),
-[protokol v0.3](docs/research_protocol.md) ve giriş/ilgili çalışmalar/yöntem içeren
+[protokol v0.4](docs/research_protocol.md) ve giriş/ilgili çalışmalar/yöntem içeren
 [proje raporu taslağı](paper/outline.md) ekip incelemesine hazırdır. Bunlar ana
 deneyin veya ortak protokol kabulünün tamamlandığı anlamına gelmez.
 
-Kernel ve sayısal fark tanısı testleri eklendikten sonraki güncel yerel test
-çalıştırması **123/123 başarılı, 0 atlanan** sonuç verdi. Bu sayı eski 116 test
+Kernel ve sayısal fark tanısı testleri eklendikten sonraki
+13 Aralık çalıştırması **123/123 başarılı, 0 atlanan** sonuç verdi. Bu sayı eski 116 test
 ile yedi yeni tanı güvenliği/karşılaştırma testini kapsar;
-[güncel test kaydı](docs/validation/issue3_drift_tests_2026-12-13.json)
+[tarihli test kaydı](docs/validation/issue3_drift_tests_2026-12-13.json)
 gerçek model tekrarının yerine geçmez.
+
+19 Aralık bütünleştirmesinde **162/162 test geçti; hata ve atlanan yok**.
+Arşivden çevrimdışı analiz 40/40 NLL eşleşmesini doğruladı; 11 grafik yeniden
+üretildi. Satır sonu kaynaklı SHA-256 sorunu `.gitattributes` ile giderildi.
+[Güncel doğrulama kaydı](docs/integration_check_2026-12-19.md).
 
 Ek sayısal tanıda 40 kaydın tamamı iki ayrı Python sürecinde yeniden ölçüldü:
 yerel sonuçlar **40/40 aynı**, eski arşiv toleransına uyan kayıt **0/40**.
@@ -75,8 +81,9 @@ kontrol grubuna geçiş ayrıca deney ve şema tasarımı gerektirir.
 | `token_count` | Ölçülen hedef dizisinin model tarafından kaç tokena ayrıldığı | Uygulandı |
 | `word_nll` | Ölçülen hedef token dizisinin toplam negatif log olabilirliği | Uygulandı |
 | `token_normalized_nll` | Aynı NLL'nin hedef token sayısına bölümü | Uygulandı |
-| Token başına predictive entropy | Her hedef konumunda tüm sonraki-token dağılımının belirsizliği | Planlandı |
-| Ortalama predictive entropy | Hedef token konumları boyunca entropy ortalaması; planlanan ana özet | Planlandı; pilotta bilgi değeri sınanacak |
+| Token başına predictive entropy | Her hedef konumunda tüm sonraki-token dağılımının belirsizliği | Uygulandı; Experiment 002, v3 sonuçlar |
+| Ortalama predictive entropy | Hedef token konumları boyunca entropy ortalaması | Uygulandı; tek/çok token tanıları mevcut |
+| Target rank | Gerçekleşen tokenın ham logit sırası; en yüksek 1, eşitlikte ortak sıra | Uygulandı; yardımcı tanı |
 
 NLL, gerçekleşen hedefin ne kadar şaşırtıcı olduğunu; predictive entropy ise
 modelin olası devamlar arasında ne kadar kararsız olduğunu ölçer. Birbirlerinin
@@ -102,8 +109,9 @@ yerine kullanılmazlar. Doğal logaritma kullanılır; birim nattır.
 6. **NLL hesaplanır ve sonuç doğrulanır.** Hedef token log olasılıkları toplanır;
    şema, kimlik, aralık ve sayısal tutarlılık kontrolleri çalıştırılır. Hizalama
    hataları ve hesaplama hataları ayrı kaydedilir.
-7. **Entropy eklenecek ve pilot tekrarlanacak.** Her hedef konumunun tam sözlük
-   dağılımından entropy hesaplanacak, 40 örneklik mevcut veride sınanacaktır.
+7. **Entropy ve rank hesaplanır.** Tam sözlük dağılımından entropy ve hedefin
+   sırası hesaplanır. Experiment 002'de 40/40 kayıt v3 doğrulamasından geçti;
+   eski dört NLL alanı Experiment 001 ile 40/40 birebir eşleşti.
 8. **Kontrollü ana deney yapılacak.** Kök/bağlam grupları tasarlanıp veri
    büyütülecek; isim ve fiiller ayrı incelenecek. Sonuçlar token sayısı ve sözcük
    uzunluğu ile birlikte analiz edilerek akademik makaleye aktarılacaktır.
@@ -131,6 +139,8 @@ protokolde ayrıştırılacaktır; ortalama entropy sözcük düzeyindeki tüm o
 | 6 | Sabit Nafie revizyonuyla NLL ölçümü, kalıcı sonuç kaydı ve deney metadata'sı | [NLL kodu](src/turkish_llm_morphology/token_nll.py), [deney betiği](scripts/run_morphology_baseline.py) |
 | 7 | 40 örneklik ilk baseline, kayıpsız CSV/JSONL çıktıları ve betimsel istatistikler | [Experiment 001](experiments/experiment_001_nafie_morphology/), [deney raporu](experiments/experiment_001_nafie_morphology/experiment_report.md) |
 | 8 | Veri, morfoloji, hizalama, NLL ve deney akışını kapsayan regresyon testleri | [Testler](tests/); deney raporunda 116 başarılı test kayıtlı |
+| 9 | Predictive entropy, target rank ve geriye uyumlu v3 sözleşmesi | [Ölçüm kodu](src/turkish_llm_morphology/token_nll.py), [v3 sözleşmesi](src/turkish_llm_morphology/result_contract.py) |
+| 10 | 40/40 başarılı entropy pilotu, betimsel/keşifsel analiz ve 11 grafik | [Experiment 002](experiments/experiment_002_nafie_morphology_uncertainty/experiment_report.md), [bilimsel pilot raporu](results/analysis/experiment_002_nafie_morphology_uncertainty/pilot_scientific_report.md) |
 
 Morfoloji pilotunun ek sayısı dağılımı 1 ek için 17, 2 ek için 15, 3 ek için 8
 örnektir. 23 kayıtta birden fazla çözümleme bulunur; hiçbir alternatif analiz
@@ -158,9 +168,13 @@ bilgisi [deney raporunda](experiments/experiment_001_nafie_morphology/experiment
 ve [metadata dosyasında](experiments/experiment_001_nafie_morphology/metadata.json)
 saklanmaktadır.
 
-Bu tablo **betimsel bir pilot bulgusudur**. Ek gruplarının kökleri, sözcük türleri,
-bağlamları ve token sayıları dengelenmiş bir ana deneyin yerini tutmaz. Entropy
-henüz ölçülmemiştir. Verilerden "ek arttıkça belirsizlik artar" sonucu çıkarılmamıştır.
+Bu tablo **betimsel bir pilot bulgusudur**; kontrollü ana deneyin yerini tutmaz.
+Experiment 002'de entropy ve rank da ölçüldü. Ortalama predictive entropy
+4,4535 nat; ek sayısı ile genel Spearman katsayısı 0,3897'dir. Alt gruplar ve
+bağlam/token bağımlılıkları nedeniyle bu katsayı bağımsız ek etkisi veya nedensellik
+kanıtı değildir. 31 tek tokenlı hedefte ortalama entropy ilk-token entropy'ye
+eşittir; altı tekrarlanan prefix grubunda ilk entropy tam eşleşmiştir.
+Ölçümler ve sınırlar [bilimsel pilot raporundadır](results/analysis/experiment_002_nafie_morphology_uncertainty/pilot_scientific_report.md).
 
 ## Kalan işler ve iki kişilik çalışma düzeni
 
@@ -240,19 +254,56 @@ $env:TRANSFORMERS_OFFLINE = '1'
 .venv/Scripts/python.exe -B scripts/run_morphology_baseline.py --output-dir experiments/experiment_001_repeat
 ```
 
-Bu komut mevcut NLL baseline'ını çalıştırır; henüz entropy üretmez. Pilot veri
+Bu komut yalnız NLL baseline'ını çalıştırır. Pilot veri
 `morphology_pilot_dataset.jsonl`, bunun kayıpsız CSV karşılığı `pilot_dataset.csv`
 dosyasıdır. Tarihsel `pilot_dataset.jsonl` ayrı, beş örneklik ilk pilottur.
+
+Entropy + rank pilotunu tekrar çalıştırmak için aynı komuta
+`--include-uncertainty` ekleyin ve yeni bir çıktı dizini seçin. Mevcut arşivi
+model yüklemeden analiz etmek ve grafikleri üretmek için:
+
+```powershell
+.venv/Scripts/python.exe -m pip install -e ".[analysis]"
+$env:MPLCONFIGDIR = Join-Path (Get-Location) '.cache/matplotlib'
+.venv/Scripts/python.exe -B scripts/analyze_results.py --output-dir .cache/pilot_analysis
+.venv/Scripts/python.exe -B scripts/explore_results.py --analysis-dir .cache/pilot_analysis
+```
+
+Arşivler SHA-256 ile denetlenir. `.gitattributes`, tarihsel manifestlerdeki
+LF/CRLF baytlarını platformdan bağımsız korur. Eski checkout'larda ayrıntılı
+[satır sonu düzeltme adımlarını](docs/integration_check_2026-12-19.md) izleyin;
+arşiv hash'lerini değiştirerek geçirmeyin. Analiz komutlarının seçenekleri ve
+yeniden üretim ayrıntıları [analiz belgesindedir](docs/pilot_descriptive_analysis.md).
+
+## Arayüze ihtiyacımız var mı?
+
+**Ana teslim için hayır.** Bu çalışma bir araştırma projesidir: veri ve insan
+incelemesi, ölçüm kodu, doğrulanmış deneyler, tablo/grafikler ve açıklayıcı rapor
+ana çıktılardır. Ders için zorunlu bir web/masaüstü arayüzü belirtilmedi.
+Mevcut 11 PNG/SVG grafik ve pilot raporu sunumda kullanılabilir.
+
+| Kullanım | Şimdiki çözüm | Ek arayüz kararı |
+| --- | --- | --- |
+| Araştırma sonucunu anlatmak | Rapor + hazır grafikler | Gerekli değil |
+| Deneyi yeniden üretmek | Sürümlü komutlar, JSONL/CSV ve doğrulayıcılar | Gerekli değil |
+| Yeni veriyi insanın incelemesi | Mevcut CSV ve inceleme manifesti | İş yükü gerektirirse küçük yardımcı araç düşünülebilir |
+| Sunumda örnek seçip metrik göstermek | Hazır tablolar; gerekirse sonradan salt okunur görüntüleyici | Ana deney/rapor sonrasında isteğe bağlı |
+
+Canlı model servisi, kullanıcı hesabı, veritabanı ve web uygulaması ana kapsama
+eklenmez. Arayüz, araştırma sorusunu veya ölçüm doğruluğunu tek başına güçlendirmez;
+öncelik kontrollü veri ve raporun tamamlanmasıdır.
 
 ## Dosya rehberi ve final çıktısı
 
 | Konum | İçerik |
 | --- | --- |
 | `src/turkish_llm_morphology/` | Morfoloji, token hizalama, model yükleme ve NLL |
-| `scripts/` | Veri üretimi, doğrulama ve deney komutları; `analyze_results.py` henüz boş |
+| `scripts/` | Veri/deney komutları, çalışan betimsel analiz, korelasyon ve grafik üretimi |
 | `data/pilot/` | Pilot veri, ham analizler ve insan onayları |
 | `data/schema/` | Veri ve model sonuç şemaları |
 | `experiments/experiment_001_nafie_morphology/` | İlk 40 örneklik baseline'ın sonuçları, metadata'sı ve raporu |
+| `experiments/experiment_002_nafie_morphology_uncertainty/` | Aynı 40 kayıtta v3 NLL, entropy ve rank pilotu |
+| `results/analysis/experiment_002_nafie_morphology_uncertainty/` | Doğrulama, istatistikler, 11 grafik ve bilimsel pilot raporu |
 | `tests/` | Mevcut otomatik kontroller |
 | `docs/` | Veri sözleşmesi, yöntem ayrıntıları ve [iş planı](docs/project_plan.md) |
 | `configs/` | Model/deney yapılandırmaları için ayrılmış, mevcut iki YAML dosyası boş |

@@ -90,9 +90,41 @@ bulunsa bile bu çalışma eksiksiz başarılı kabul edilmemelidir.
 `evaluation_config_id`, mevcut v2 sözleşmesi gereği yalnız politika ve
 `tokenization_config` özetidir; her sonuçta kayıtlıdır. Sayısal yürütme profili
 `single_cuda_fp16_logsoftmax_fp32_v1` çalışma raporunda saklanır. Gelecekte farklı
-model/normalizasyon hassasiyetleri karşılaştırılmadan önce bunları deney kimliğine
-bağlayan sözleşme sürümlendirilmelidir. Şimdiki kimlik tek başına farklı sayısal
-profilleri ayıramaz; sonuçlar bağlı çalışma raporuyla birlikte kullanılmalıdır.
+model/normalizasyon hassasiyetleri v2 kimliğiyle ayırt edilemez. Eski sonuçlar
+bağlı çalışma raporuyla birlikte kullanılır. V3, ölçüm profilini sonuç kimliğine
+bağlar.
+
+## Sprint 2 — Predictive Entropy ve Target Rank
+
+Onaylı 40 morfoloji örneğinde ek metrikleri etkinleştirmek için:
+
+```powershell
+.venv/Scripts/python.exe -B scripts/run_morphology_baseline.py --include-uncertainty
+```
+
+Bu seçenek v3 sonuçları üretir ve çıktıları
+`experiments/experiment_002_nafie_morphology_uncertainty` dizinine yazar.
+Tekrar çalıştırmak için yeni bir `--output-dir` belirtin. Çalıştırıcı var olan
+dizini reddeder. Seçenek verilmediğinde NLL baseline v2 biçimini kullanır.
+
+Predictive Entropy her hedef konumunda, mevcut FP32 `log_softmax` çıktısından
+tüm model sözlüğü için `-sum(p * log(p))` olarak hesaplanır. Birim nattır.
+Sıfıra yuvarlanan olasılığın katkısı sıfırdır. Target Rank sayımı aynı hedef
+satırının ham logitleri üzerinde yapılır. Sıra, hedef logitinden kesinlikle
+büyük logitlerin sayısının bir fazlasıdır. Eşit skorlar aynı sırayı alır.
+Her üç metrik bir model forward'ını paylaşır.
+
+JSONL'deki `model_result.uncertainty`, hedef token sırasıyla entropi ve rank
+dizilerini ve bu dizilerin aritmetik ortalamalarını içerir. CSV iki kelime
+ortalamasını doğrudan sütunlarda gösterir ve tüm nesneyi `model_result`
+hücresinde saklar. Ortalamalar, baştaki boşluk dahil ölçülen token yolunu
+özetler. FP16 forward yuvarlaması rank eşitliklerini etkileyebilir.
+
+V3, `measurement_config` ve `evaluation_config_id` alanlarını başarılı
+ölçümlerde ve hizalama hatalarında taşır. Çalıştırıcı aynı profili metadata'daki
+`result_config` nesnesine yazar ve satır kimliklerini onunla karşılaştırır.
+Hesaplama hatası deney zarfında saklanır ve `model_result` null olur.
+Geçiş politikası, şema ve sözlük kontrolleri [veri sözleşmesinde](data_contract.md#model-sonucu-v3) tanımlıdır.
 
 ## Gerçek pilot — 1 Kasım 2026
 

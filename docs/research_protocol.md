@@ -1,10 +1,11 @@
-# Araştırma protokolü — inceleme adayı v0.3
+# Araştırma protokolü — inceleme adayı v0.4
 
-Tarih: 13 Aralık 2026. İlgili iş paketi: [İP1 / #3](https://github.com/hillalay/turkish-morph-uncertainty/issues/3).
-Durum: **ekip incelemesi ve pilot öncesi kararlar bekleniyor; ana deney protokolü
-henüz dondurulmadı**. Aşağıdaki teknik seçimler pilot öncesi çalışma önerisidir;
-iki ekip üyesinin kabul kaydı yoktur. Bu belge yeni şema uygulamaz, veri üretmez
-ve entropy hesaplanmış olduğunu göstermez.
+Güncelleme: 19 Aralık 2026. İlgili iş paketi: [İP1 / #3](https://github.com/hillalay/turkish-morph-uncertainty/issues/3).
+Durum: **40 örneklik entropy pilotu tamamlandı; ana deney protokolünün ekip
+incelemesi ve veri tasarımı kararı bekleniyor**. Hilal Ay’ın PR #9–#10 ile
+eklediği v3 ölçüm hattı ve Experiment 002 artık mevcuttur. Aşağıdaki ana veri
+ve çıkarımsal analiz seçimleri inceleme önerisidir; iki ekip üyesinin kabul
+kaydı yoktur. Pilot bulguları ana deneyden ayrı değerlendirilir.
 
 13 Aralık kullanıcı açıklaması: tarih baskısı ve zorunlu makale biçimi/şablonu
 yoktur. Öncelik proje raporudur. Konu onayının alındığına ilişkin kayıt paylaşılmadı.
@@ -50,7 +51,7 @@ gerçek hedef tokenları da bağlamın parçasıdır. Doğal logaritma kullanıl
 | --- | --- | --- |
 | Word NLL | `-sum(log p(t_j | context, t_<j))` | Seçilen hedef token yolunun toplam şaşırtıcılığı |
 | Token başına NLL | `word_nll / token_count` | Modelin kendi token birimi başına ortalama; toplam NLL ile birlikte raporlanır |
-| Token entropy | `H_j = -sum_v p(v | context, t_<j) log p(v | context, t_<j)` | Hedef konumundaki tam sonraki-token dağılımının belirsizliği; henüz uygulanmadı |
+| Token entropy | `H_j = -sum_v p(v | context, t_<j) log p(v | context, t_<j)` | Hedef konumundaki tam sonraki-token dağılımının belirsizliği; v3 ile uygulandı |
 | Ortalama entropy | `mean_j H_j` | Pilot için seçilen ana entropy özeti; hedef token yolu boyunca ortalama |
 
 Mevcut `leading_space_in_target_v1` politikası hedefin başındaki tek ASCII
@@ -73,7 +74,7 @@ varsaymaz; hesaplama profili ve önceden belgelenmiş toleransla kontrol edilir.
 ### Entropy pilotunun uygulama ve kabul kararı
 
 - Hedefin her token konumu için tam sözlük dağılımından entropy dizisi ve bu
-  dizinin aritmetik ortalaması saklanacak. Word NLL ve token başına NLL yardımcı
+  dizinin aritmetik ortalaması v3 sonuçlarında saklanıyor. Word NLL ve token başına NLL yardımcı
   ölçütler olarak korunacak. Entropy toplamı varsa yalnız uzunluğa duyarlı tanı
   olarak verilecek; ana ölçüt yapılmayacak.
 - İlk-token entropy dizinin ilk öğesinden türetilecek. Birden çok token varsa
@@ -84,7 +85,8 @@ varsaymaz; hesaplama profili ve önceden belgelenmiş toleransla kontrol edilir.
   `H_j` sonlu ve sayısal tolerans içinde `[0, log(vocab_size)]` olmalı.
 - İP2 testleri bilinen uniform ve yoğunlaşmış dağılımları, causal kaydırmayı,
   NaN/sonsuz değerleri, hizalama hatalarını ve eski NLL sonuçlarının değişmemesini
-  sınayacak. Bu testler henüz uygulanmadı.
+  sınıyor. İlgili testler artık uygulanmıştır; güncel çalıştırma kaydı
+  [bütünleştirme kontrolündedir](integration_check_2026-12-19.md).
 - Aynı prefix tokenlarını paylaşan örneklerde ilk-token kontrolü yapılacak.
   Bütün hedeflerdeki entropy dizileri aynıysa veya ayrım yalnız ilk-token
   etkisiyse bu bir sonuç olarak raporlanacak; metrik sessizce değiştirilmeyecek.
@@ -106,8 +108,8 @@ grup bulunuyor; bunların 26'sı tek kayıt içeriyor. Metin prefix'i aynı olan
 yalnız olumlu/olumsuz karşıtlığı kurabilen fiil adayları dört çift: `geldim /
 gelmedim`, `geldik / gelmedik`, `gördüm / görmedim`, `gördük / görmedik`.
 Son iki çiftin iki üyesi de tek tokenlı. Aynı önceki tokenlar doğrulanırsa bu
-çiftlerin entropy'si matematiksel olarak hedef biçimini ayırt etmez; bu,
-entropy ölçülmüş olduğu anlamına gelmez.
+çiftlerin entropy'si matematiksel olarak hedef biçimini ayırt etmez; Experiment 002’de
+tekrarlanan altı prefix grubunda ilk-token entropy eşitliği ayrıca gözlendi.
 
 Bu bulgu Hilal'in mevcut pilotunun veri, hizalama ve NLL hattı için değerini
 değiştirmez. 40 kayıt İP2'de ölçüm tanısıdır; kontrollü ana veri yerine sunulmaz.
@@ -205,13 +207,13 @@ seçilmediği için sıklık kontrol edilmiş sayılmaz; bu açık bir sınırl�
 ## Tekrar üretim ve sürüm kapısı
 
 Model snapshot'ı, tokenizer revizyonu ve baştaki boşluk politikası sabit kalır.
-Yeni sonuç şemasında entropy alanları İP2'de sürümlenecek; eski v2 kayıtlarına
-entropy eklenmiş izlenimi verilmeyecek. Tokenizer yapılandırma kimliği tek başına
+Entropy ve target rank alanları `model_result.v3` ile sürümlendi; Experiment
+002 yeni sürümü kullanıyor. Eski v2 kayıtlarına entropy eklenmedi. Tokenizer yapılandırma kimliği tek başına
 hesaplama ortamını tanımlamaz: deney kaydında ayrıca GPU, PyTorch derlemesi,
 CUDA/cuDNN, SDPA koşulu ve hassasiyet ayarları tutulacak. Profil değişirse gerekçe
 ve yeni kimlik kaydedilecek; farklı profiller sessizce aynı deneyde karıştırılmaz.
 
-[GPU tekrarında](gpu_baseline_repeat.md) ilk dört eski referans halen tolerans
+13 Aralık RTX 4070 [GPU tekrarında](gpu_baseline_repeat.md) ilk dört eski referans tolerans
 dışındadır. Tolerans veya arşiv değerleri değiştirilmedi. Tam tekrar üretimi
 tamamlanmış sayılmaz; tanı çıktısının RTX 3060 ortamıyla karşılaştırılması ve
 gerekiyorsa önceden sürümlü bir hesaplama profili kararı açık iştir.
@@ -222,6 +224,17 @@ Bu tanı, başarısız eski referans kapısını geçilmiş saymaz. Gelecek dene
 hangi donanım/profilin referans alınacağı ekip incelemesinde açıkça kararlaştırılacak;
 burada yeni kabul eşiği veya yeni referans tablosu uygulanmadı.
 
+### Tamamlanan entropy pilotunun kanıtı
+
+Hilal’in [Experiment 002 raporu](../experiments/experiment_002_nafie_morphology_uncertainty/experiment_report.md)
+40/40 başarılı v3 kayıt içeriyor. RTX 3060 çalıştırmasında dört eski referans
+geçti; 40 kaydın NLL alanları Experiment 001 ile birebir eşleşti. Bu, RTX 4070
+donanımlar arası sapmasını çözmez. [Bilimsel pilot raporu](../results/analysis/experiment_002_nafie_morphology_uncertainty/pilot_scientific_report.md)
+ve 11 grafik hazır. Genel ortalama entropy yaklaşık 4,4535 nat; ek sayısıyla
+Spearman ilişkisi yaklaşık 0,3897’dir. Bu keşifsel ilişki kontrollü etki veya
+bağımsız gözlemlerden çıkarımsal anlamlılık olarak yorumlanmaz. 31 tek tokenlı
+hedefte ortalama entropy ilk-token değeridir; ana tasarım bunu hesaba katmalıdır.
+
 ## Karar ve inceleme kaydı
 
 | Sürüm | Değişiklik | Durum |
@@ -229,6 +242,7 @@ burada yeni kabul eşiği veya yeni referans tablosu uygulanmadı.
 | v0.1 | Soru, metrik tanımları ve genel kontroller | İlk taslak |
 | v0.2 | Yakın çalışma konumu; entropy tanıları; çift/grup kuralları; 240 kayıt adayı; kök düzeyinde analiz ve dışlama önerisi; güncel ders bilgisi | Teknik inceleme adayı; ortak kabul yok |
 | v0.3 | 40 kayıtta iki süreçle sayısal fark tanısı ve mevcut pilotun çift/token kapsamı eklendi; metrik/analiz önerileri korunuyor | Teknik inceleme adayı; insan kabulü kaydedilmedi |
+| v0.4 | Hilal’in v3 entropy/rank hattı, Experiment 002 ve keşifsel analiz kanıtı işlendi; ana veri tasarımı öneri olarak korundu | Ekip incelemesi bekleniyor |
 
 Kısa inceleme formu ve karar başlıkları [protokol inceleme kaydındadır](protocol_review.md).
 
@@ -242,7 +256,7 @@ insan incelemesine isim veya onay tarihi yazılmayacak.
 - [x] Yerel test ve baseline tekrar üretim durumunu kontrol et; GPU farkını açık kaydet.
 - [ ] GPU sayısal farkını çöz ve 40 örneklik tekrar üretimini doğrula.
 - [x] 10 kaynaklık ilk matrisi, seçili yöntem okumalarını ve yakın Türkçe karşılaştırmasını kaydet.
-- [ ] Nihai iddialar için kaynak matrisinde belirtilen eksik yöntem okumalarını tamamla.
+- [x] Kullanılan iddialar için Arnett/Bergen §5–6 ve Başar/Bisazza §4–6 yöntem okumalarını tamamla; kapsamını kaynak matrisine kaydet.
 - [ ] Ana entropy özetinin pilot hedefleriyle uyumunu ve tek/çok token analiz
   ayrımını ekipçe kararlaştır.
 - [ ] Karşılaştırma grubu üyelik kuralları ve birkaç örnek şablonu incele.

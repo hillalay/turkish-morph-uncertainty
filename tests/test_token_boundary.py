@@ -254,6 +254,47 @@ class ResultV2Tests(unittest.TestCase):
     def test_v1_and_v2_validate_in_same_file(self):
         validate_result_records([self.legacy_result(), self.result()], self.dataset)
 
+    def uncertainty_result(self):
+        return {**self.result(), "uncertainty": {
+            "vocab_size": 3,
+            "token_predictive_entropies": [0.5, 1.0], "token_target_ranks": [1, 3],
+            "mean_token_predictive_entropy": 0.75, "mean_token_target_rank": 2.0,
+        }}
+
+    def test_old_and_extended_v2_and_v1_validate_together(self):
+        extended = self.uncertainty_result()
+        extended["model_id"] = "example/other-model"
+        validate_result_records([self.legacy_result(), self.result(), extended], self.dataset)
+        with self.assertRaisesRegex(ContractValidationError, "duplicate result key"):
+            validate_result_records([self.result(), self.uncertainty_result()], self.dataset)
+
+    def test_invalid_uncertainty_values(self):
+        for field, value in (
+            ("vocab_size", 0), ("vocab_size", 2.5),
+            ("token_predictive_entropies", [0.5]), ("token_predictive_entropies", [0.5, -1.0]),
+            ("token_predictive_entropies", [0.5, 1.1]),
+            ("token_predictive_entropies", [0.5, float("nan")]),
+            ("token_predictive_entropies", [0.5, float("inf")]),
+            ("token_target_ranks", [1]), ("token_target_ranks", [0, 3]),
+            ("token_target_ranks", [1, 4]), ("token_target_ranks", [1, 1.5]),
+            ("token_target_ranks", [True, 3]),
+            ("mean_token_predictive_entropy", 0.8), ("mean_token_predictive_entropy", float("inf")),
+            ("mean_token_target_rank", 1.5), ("mean_token_target_rank", float("nan")),
+        ):
+            with self.subTest(field=field, value=value), self.assertRaises(ContractValidationError):
+                record = self.uncertainty_result()
+                record["uncertainty"][field] = value
+                self.validate(record)
+
+    def test_uncertainty_schema_requires_complete_object_on_success(self):
+        uncertainty = self.uncertainty_result()["uncertainty"]
+        for invalid in (None, {**uncertainty, "extra": True},
+                        {k: v for k, v in uncertainty.items() if k != "token_target_ranks"}):
+            with self.subTest(value=invalid), self.assertRaises(ContractValidationError):
+                self.validate({**self.result(), "uncertainty": invalid})
+        with self.assertRaises(ContractValidationError):
+            self.validate({**self.legacy_result(), "uncertainty": uncertainty})
+
     def test_v1_cannot_pass_v2_schema_with_only_schema_id_added(self):
         result = self.legacy_result()
         result["schema_id"] = RESULT_SCHEMA_ID
@@ -381,6 +422,9 @@ class ResultV2Tests(unittest.TestCase):
         for field in ("token_count", "token_logprobs", "word_nll", "token_normalized_nll"):
             result[field] = None
         self.validate(result)
+        self.validate({**result, "uncertainty": None})
+        with self.assertRaises(ContractValidationError):
+            self.validate({**result, "uncertainty": self.uncertainty_result()["uncertainty"]})
         for field, value in (("token_count", 1), ("alignment", {}), ("error", None)):
             with self.subTest(field=field):
                 invalid = {**result, field: value}

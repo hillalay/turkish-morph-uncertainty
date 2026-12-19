@@ -7,6 +7,13 @@ ve [gerçek GPU tekrar denemesi](validation/gpu_baseline_2026-12-13.json).
 
 ## Sonuç ve sınır
 
+Bu sayfa **13 Aralık kontrolünün tarihsel kaydıdır**. 19 Aralık'ta Python
+kurulumunun taşınması nedeniyle `.venv` Python 3.13.3 ile onarıldı; kurulu
+CUDA paketleri korundu ve analiz extra'sı kuruldu. Hilal'in v3 entropy/rank
+hattı ile Experiment 002 artık main'de mevcut. Güncel test/analiz ve arşiv
+bayt doğrulaması [19 Aralık kaydındadır](integration_check_2026-12-19.md).
+Aşağıdaki 123 test ve 57 dosya karşılaştırması yalnız 13 Aralık'a aittir.
+
 **Güncel test çalıştırması 123/123 başarılı; hata 0, atlanan 0.** İlk ortam
 kontrolündeki 116 teste yedi tanı/karşılaştırma güvenliği testi eklendi.
 [Güncel test kaydı](validation/issue3_drift_tests_2026-12-13.json) önceki kontrolü
@@ -26,7 +33,7 @@ Bu tanı ilk deneyi başarılı saymaz; ayrıntıları ve ayrı komutları GPU r
 
 [Ayrıntılı GPU raporu](gpu_baseline_repeat.md) farkları ve tanı kontrolünü açıklar.
 Hilal'in kaynak kodu, verileri ve eski deneyini kapsayan 57 dosyanın bayt özetleri
-deneme öncesi/sonrası aynıdır. Entropy henüz uygulanmadı. A4 sayısal farkın
+deneme öncesi/sonrası aynıdır. Bu kontrol tarihinde entropy uygulanmamıştı. A4 sayısal farkın
 çözümü için açık kalır; İP1 ayrıca literatür ve protokol incelemesi gerektirir.
 
 ## Ortam envanteri

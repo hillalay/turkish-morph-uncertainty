@@ -7,9 +7,19 @@ Yazarlar: Hilal Ay ve Ceren (`cerentolunay`; tam yazar künyesi tamamlanacak).
 
 ## Özet
 
-Araştırma sorusu, veri kapsamı, NLL/entropy ayrımı, ana deneyin gerçek bulguları
-ve sınırlılıklar tek paragrafta yazılacak. Ana deney henüz yapılmadığından bulgu
-ve istatistiksel anlamlılık iddiası burada üretilmeyecek.
+Bu çalışma, Türkçede açık çekim eki sayısı ile sabit bir dil modelinin hedef
+şaşırtıcılığı ve sonraki-token belirsizliği arasındaki ilişkiyi inceler.
+Nafie-473M'nin sabit revizyonu, insan tarafından onaylanmış 10 lemma ailesinden
+40 isim/fiil örneğinde değerlendirilmiştir. Hedef tokenlarının NLL, predictive
+entropy ve rank değerleri sürümlü bir ölçüm hattıyla kaydedilmiştir. Pilotun
+tamamı başarıyla ölçülmüş; NLL alanları önceki deneyle 40/40 birebir eşleşmiştir.
+Ortalama predictive entropy 4,4535 nat, ek sayısıyla keşifsel Spearman ilişkisi
+0,3897'dir. Ancak 31 tek tokenlı hedefte ortalama entropy yalnız ilk dağılımı
+ölçer; aynı tokenlaşmış prefix bu dağılımı sabitler. POS, tokenizasyon ve bağlam
+dağılımları kontrollü bir ek etkisi çıkarımına izin vermemektedir. Pilot,
+ölçüm hattının çalıştığını ve ana veride gerekli karşılaştırma kontrollerini
+göstermektedir. Kontrollü ana deney henüz yapılmamıştır; bu özet pilot raporuna
+aittir ve finalde ana deney sonuçlarıyla güncellenecektir.
 
 ## 1. Giriş
 
@@ -35,9 +45,9 @@ belirsizliğin nedeni olarak tanımlamaz. Amaç, yönü önceden belirlenmemiş 
 incelenmiş veri, açık ölçüm kuralları ve tekrar üretilebilir çıktılarla göstermektir.
 
 Planlanan katkı, tek bir sabit model üzerinde NLL ve entropy'yi birlikte
-raporlayan ölçüm hattı ile kök/bağlam içi karşılaştırmalardır. Ana veri ve entropy
-deneyi henüz tamamlanmadığından bu bölüm bir katkı hedefini anlatır; elde
-edilmiş yeni bir bulgu veya yayın özgünlüğü iddiası içermez.
+raporlayan ölçüm hattı ile kök/bağlam içi karşılaştırmalardır. Entropy hattı ve
+40 örneklik pilot tamamlandı; kontrollü ana veri ve ana deney henüz tamamlanmadı.
+Pilot kanıtı aşağıda ayrı sunulur; yayın özgünlüğü iddiası kurulmaz.
 
 ## 2. İlgili çalışmalar
 
@@ -80,8 +90,14 @@ inceleme yöntemi ve dışlamaları ana deneyden önce bu bölüme eklenecek.
 
 ### 3.2. Morfoloji ve ek sayımı
 
-Zeyrek adapter'ı, seçili bağlamsal analiz ve açık çekim segmentleriyle sayım;
-sıfır morfem, kök ses olayı ve kapsam dışı yapılar açıklanacak.
+Zeyrek 0.1.3 adapter'ı her hedefin alternatif çözümlemelerini korur. Sayım,
+bağlama göre insan tarafından seçilen analizde kökten sonraki yüzeyi boş
+olmayan çekim segmentlerine uygulanır. Sıfır yüzeyli morfemler sayılmaz;
+türetim segmentleri ayrı tutulur. Lemma ile ses değişimine uğramış gövde aynı
+alan değildir: örneğin `gidiyorum` için lemma `git`, gövde `gid` olarak izlenir.
+V1 kapsamı türetim, ek-fiil, klitik ve çok sözcüklü hedefleri dışlar; en az bir
+açık çekim eki gerektirir. Ayrıntılar ve gerçek Zeyrek örnekleri
+[morfoloji belgesindedir](../docs/morphology_pilot.md).
 
 ### 3.3. Model, hizalama ve ölçümler
 
@@ -92,15 +108,15 @@ diziye dahil eder. Tek, padsiz dizide CUDA FP16 forward ve FP32 log-softmax
 kullanılır. Hedef tokenı `j`, teacher forcing altında `logits[j-1]` ile ölçülür.
 
 Toplam NLL hedef tokenlarının negatif log olasılıklarının toplamı, token
-başına NLL bunun token sayısına bölümüdür. Planlanan entropy, her hedef konumunda
+başına NLL bunun token sayısına bölümüdür. Uygulanan entropy, her hedef konumunda
 tam sözlük dağılımından `-sum(p * log(p))` ve bu değerlerin ortalamasıdır;
-uygulaması İP2 kapsamındadır. Aynı önceki tokenlar için ilk hedef dağılımı hedefin
+v3 sonuç sözleşmesi token dizilerini, ortalamayı ve target rank’i saklar. Aynı önceki tokenlar için ilk hedef dağılımı hedefin
 yazılışından bağımsızdır; tek tokenlı hedeflerde entropy bu kontrolü aşan bir
 morfoloji etkisi gibi sunulmayacaktır.
 
 ### 3.4. Kontrollü karşılaştırma ve analiz
 
-[Protokol v0.3](../docs/research_protocol.md) kök/bağlam içi önceden tanımlı
+[Protokol v0.4](../docs/research_protocol.md) kök/bağlam içi önceden tanımlı
 çiftleri, POS ve karşıtlık türlerini ayrı raporlamayı önerir. Bağlam farkları
 önce kök içinde ortalanacak; kökler eşit ağırlıkla özetlenecektir. Ana veri
 için önerilen belirsizlik hesabı kök ailesi düzeyinde 5.000 yeniden örnekleme,
@@ -138,7 +154,24 @@ için kullanılıp kontrollü ana deney yerine sunulmamasını gerekçelendirir.
 
 ### 4.2. Entropy pilotu
 
-İP2 tamamlandığında gerçek sonuçlar ve metrik tanıları eklenecek.
+Hilal Ay’ın [Experiment 002](../experiments/experiment_002_nafie_morphology_uncertainty/experiment_report.md)
+çalışmasında 40 girdinin tamamı başarıyla ölçüldü. RTX 3060’da dört eski referans
+geçti; 40 kaydın NLL alanları Experiment 001 ile birebir eşleşti. Ortalama
+predictive entropy yaklaşık **4,4535 nat**, medyan 4,4696 nat’tır. Ek sayısı ve
+ortalama entropy arasındaki keşifsel Spearman korelasyonu genel örnekte 0,3897,
+isimlerde 0,5510, fiillerde 0,0516’dır.
+
+Bu ayrım ek sayısının bağımsız etkisi olarak yorumlanamaz: isim/fiil ve ek
+sayısı hücreleri dengesizdir; kök ve bağlam tekrarları vardır. 31 tek tokenlı
+hedefte ortalama entropy ilk-token entropy’sine eşittir. Tekrarlanan altı prefix
+grubunda ilk-token değerleri eşleşir. Dokuz iki tokenlı hedefte sonraki-token
+entropy ortalaması yaklaşık 4,3902, ilk-token ortalaması 4,7053 nat’tır. Bunlar
+bağımsız gözlem varsayımıyla anlamlılık testi veya nedensellik kanıtı değildir.
+
+[Bilimsel pilot raporu ve 11 grafik](../results/analysis/experiment_002_nafie_morphology_uncertainty/pilot_scientific_report.md)
+ölçüm tanılarını ayrıntılandırır. Bu kayıt RTX 4070 sayısal sapmasını çözmez.
+Ana veri tasarımı, aynı-prefix entropy sınırı nedeniyle kontrollü NLL
+karşılaştırmalarını ve tek/çok token ayrımını korumalıdır.
 
 ### 4.3. Ana deney
 
@@ -147,14 +180,29 @@ etki büyüklükleri ve uygun belirsizlik aralıkları eklenecek.
 
 ## 5. Tartışma ve sınırlılıklar
 
-NLL/entropy ayrımı; tek/çok token farkı; bağlam, kök ve sıklık etkileri;
-tek-model kapsamı, seçici hizalama başarısı ve ek sayısının temsil sınırı.
-Gözlemsel ilişkiden nedensellik çıkarılmayacak.
+Pilot, NLL ile entropy'nin farklı araştırma sorularına yanıt verdiğini somut
+olarak gösterir: aynı prefix altında tek tokenlı iki hedefin olasılığı ve rank'i
+değişebilirken dağılım entropy'si değişmez. Bu nedenle entropy'yi her koşulda
+hedef biçimin morfolojik karmaşıklığına duyarlı bir puan olarak kullanmak uygun
+değildir. Çok tokenlı hedeflerde sonraki dağılımlar önceki gerçek hedef
+tokenlarına koşullandığından, ortalama entropy karşılaştırması token yolunu
+da içerir. Ana protokolde bu tanılarla metrik önceliği birlikte incelenmelidir.
+
+Kırk örnek ve on lemma ailesi bağımsız kırk karşılaştırma oluşturmaz. İsim/fiil
+toplamları dengeli olsa da POS × ek sayısı hücreleri dengesizdir. Sözcük sıklığı
+kontrol edilmemiştir; tek model ve tokenizer kullanılmıştır. Ek sayısı bütün
+morfolojik karmaşıklığı temsil etmez. RTX 3060'daki arşiv eşleşmesi RTX 4070'deki
+sayısal sapmayı ortadan kaldırmaz; farklı hesaplama profilleri aynı deneyin
+eşdeğer tekrarı olarak birleştirilmez. Bulgular gözlemsel ve keşifseldir.
 
 ## 6. Sonuç
 
-Gerçek ana bulgu, araştırma sorusuna yanıt ve uygulanabilir gelecek işler.
-Bu bölüm ana deneyden sonra tamamlanacak.
+Pilot aşamasında veri incelemesi, hedef hizalaması, NLL/entropy/rank ölçümü ve
+çevrimdışı analiz birlikte çalışır durumdadır. İlk-token entropy'nin ortak
+bağlamda hedefi ayıramaması ana araştırma tasarımının belirleyici sınırıdır.
+Sıradaki çalışma kök/bağlam grupları tanımlanmış, gerçek insan incelemesinden
+geçmiş ana veriyle karşılaştırmaları yürütmektir. Ana deney tamamlandığında
+araştırma sorusuna nihai yanıt ve belirsizlik aralıkları bu bölüme eklenecektir.
 
 ## Kaynakça ve tekrar üretim eki
 

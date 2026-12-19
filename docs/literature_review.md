@@ -33,8 +33,8 @@ Bu kayıtlar okunan bölümleri gösterir, tam makale incelemesi iddiası değil
 
 | Kaynak | Okunan bölüm / sayfa | Protokole aktarım ve sınır |
 | --- | --- | --- |
-| Başar ve Bisazza (2026) | Giriş ve §3, s.95–96 (PDF 1–2); morfem dengesi tartışması ve Tablo 2, s.100 (PDF 6) | Beş model ve Türkçe minimal çiftler bizim tek-model hedef-token tasarımından farklıdır. Ek, token ve karakter sayısı birlikte kaydedilir; morfem tercihleri denetlenir. Regresyonun bütün ayarlarının incelemesi henüz tamamlanmadı. |
-| Arnett ve Bergen (2025) | §3.3–3.4, s.6610–6611 (PDF 4–5); §4.1 ve §4.3'ün ilgili kısımları, s.6611–6612 (PDF 5–6) | Eğitim verisinin tokenla eşitlenmesi ile başka birimlerle eşitlenmesi aynı değildir. Bu projede dil/model karşılaştırması yapılmayacak. §5–6 yöntemlerinin ayrıntılı okuması bekliyor; o deneyler burada yeniden üretilmedi. |
+| Başar ve Bisazza (2026) | Giriş ve §3, s.95–96 (PDF 1–2); 19 Aralık ek okuması: §4–6 ve sınırlılıklar, s.97–101 (PDF 3–7) | Beş model ve Türkçe minimal çiftler bizim tek-model hedef-token tasarımından farklıdır. Ek, token ve karakter sayısı birlikte kaydedilir; morfem tercihleri denetlenir. §4’te beş model için ayrı doğrusal regresyonun çıktısı kabul edilebilir/edilemez cümlelerin log olasılık farkı; açıklayıcılar karakter, sözcük, subword ve morfem sayısı farklarıdır. §5’te dört ek ailesinden 400 kurulu biçim ve dört hizalama ölçütü kullanılır. §6’da altı olgu için morfem alternatifleri 1:1 dengelenir; Tablo 2 bağımsız örneklem t-testleri verir. Entropy ölçümü değildir; Türkçe ve beş model kapsamı korunur. |
+| Arnett ve Bergen (2025) | §3.3–3.4, s.6610–6611 (PDF 4–5); §4.1/4.3, s.6611–6612 (PDF 5–6); 19 Aralık ek okuması: §5–6 ve sınırlılıklar, s.6612–6616 (PDF 6–10) | Eğitim verisinin tokenla eşitlenmesi ile başka birimlerle eşitlenmesi aynı değildir. Bu projede dil/model karşılaştırması yapılmayacak. §5’te 63 dilde eşlenik FLORES-200 metinleriyle CTC ve token frekansının Rényi entropisi (α=2,5) incelenir. Karma modelde morfolojik tip, Rényi ve CTC sabit; model büyüklüğü rastgele kesişimdir. Bu Rényi ölçüsü bizim next-token entropy’miz değildir. §6’da eğitim baytlarını eşitleme sonrası farkın istatistiksel olarak saptanmaması evrensel eşdeğerlik veya nedensellik kanıtı sayılmaz. Bu deneyler burada yeniden üretilmedi. |
 | Mielke ve diğerleri (2019) | §2.3 ve §3 başlangıcı, s.4977–4978 (PDF 3–4) | Karakter/BPE modelleri ve cümle şaşırtıcılığını eşlenik gözlemlerle toplama yaklaşımı incelendi. Bizde de kök/bağlam tekrarları bağımsız örnek sayılmayacak. Karma modelin bütün türetimleri incelenmiş sayılmaz. |
 | Cotterell ve diğerleri (2019) | §2.2.1–2.2.2, s.328–329 (PDF 2–3) | Paradigmanın ayrı yüzey biçimleriyle büyüklüğü ve düzenliliği ayrılır. Biz yalnız açık çekim segmentlerini sayıyoruz; paradigma entropisini ölçmüyoruz. Tahmin modelinin tüm uygulama ayrıntıları henüz incelenmedi. |
 | Rust ve diğerleri (2021) | §3.1, s.3120–3121 (PDF 3–4); tokenizer tanıları, s.3122 (PDF 5) | Dokuz dil/beş görev çerçevesi ile kelime başına subword sayısı ve parçalanan kelime oranı ayrımı okundu. Bizim veri özetinde tek/çok tokenlı hedef ayrımı bulunacak; görev başarısıyla entropy eşitlenmeyecek. |
@@ -73,7 +73,6 @@ dondurulmuş analiz protokolü değildir.
 - [x] İlk yakın Türkçe çalışma taramasını yap ve konumlandırmayı güncelle.
 - [x] Beş ilgili kaynağın seçili yöntem/ölçüm bölümlerini sayfa iziyle karşılaştır.
 - [x] Yukarıdaki yöntem iddialarını okunan bölümlerle eşleştir; kapsam sınırını kaydet.
-- [ ] Kullanılacak nihai iddialar için eksik yöntem okumalarını tamamla; özellikle
-  Arnett/Bergen §5–6 ve Başar/Bisazza'nın bütün analiz ayarlarını doğrula.
+- [x] Kullanılan yöntem iddiaları için Arnett/Bergen §5–6 ve Başar/Bisazza §4–6 okumalarını 19 Aralık’ta tamamla; tüm makalelerin eksiksiz okunduğu iddiası kurma.
 - [ ] Kaynak matrisini diğer ekip üyesiyle değerlendir ve protokol kararlarını
   ayrı belgeye geçir.

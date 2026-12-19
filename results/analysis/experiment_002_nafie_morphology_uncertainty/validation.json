@@ -1,0 +1,1362 @@
+{
+  "experiment_001": {
+    "experiment_id": "experiment_001_nafie_morphology",
+    "recorded_run_status": "ok",
+    "inference_git_head": "cfffdb83a6c56865a23d120a297306f2acf8f7ae",
+    "metadata_sha256": "7101b39a6d136848f139d30508a5f980872272181351463c49ef2dd528b79ef2",
+    "output_sha256": {
+      "results.jsonl": "b6a275eb2461a7cc290c83cc6a979e87236c8a4807bfa240fc20864593ebf92f",
+      "results.csv": "fba723367e0ddbb93180a024e9be622ee8fbafa1493ed3e76cac4c5652c8b140"
+    },
+    "input_sha256": {
+      "data/pilot/morphology_pilot_dataset.jsonl": "84a3a48d0aa39816e5158441d59426f48a508f2a4b167ec51bacb0c90b56a31e",
+      "data/pilot/morphology_pilot_review.json": "63f0c9e77fd354ca88c2d7ce8bf4ca1882577b07f0c18e0bfd7f0919349ec147",
+      "data/pilot/morphology_pilot_analyses.jsonl": "6dc8542704a40ebe8187135773e6ad0d8808f67c439ec33f2701e9aff8f1eb4b"
+    },
+    "result_schema_id": "urn:turkish-llm-morphology:schema:model-result:v2",
+    "evaluation_config_id": "leading_space_in_target_v1:sha256:21cfab8126872fe8943219a33ce78423c929ccaf77bfd4fc14588d816636d194",
+    "checks": {
+      "exact_40_ids": true,
+      "alignment_ok_count": 40,
+      "v2_schema_valid_count": 40,
+      "sample_hash_match_count": 40,
+      "inputs_unchanged": true,
+      "csv_jsonl_equal": true,
+      "finite_valid_nll_count": 40
+    },
+    "coverage": {
+      "successful_count": 40,
+      "failed_count": 0,
+      "not_attempted_count": 0,
+      "expected_count": 40,
+      "failed_samples": [],
+      "not_attempted_sample_ids": []
+    }
+  },
+  "experiment_002": {
+    "experiment_id": "experiment_002_nafie_morphology_uncertainty",
+    "recorded_run_status": "ok",
+    "inference_git_head": "274c5d02bc22c6e98e2c12256566ce2fee57daab",
+    "metadata_sha256": "292efe89edf1b233de23464a9c4ceb8c09aff830ff514673367545be00564c06",
+    "output_sha256": {
+      "results.jsonl": "a2371ba9f40ea6ab389a61184f5638749085c530c85080d60f7c6b75a035acc3",
+      "results.csv": "b06f41e1850bddd5caab3460cd2f3411fb8e2ada0871955d055f5796516034ca"
+    },
+    "input_sha256": {
+      "data/pilot/morphology_pilot_dataset.jsonl": "84a3a48d0aa39816e5158441d59426f48a508f2a4b167ec51bacb0c90b56a31e",
+      "data/pilot/morphology_pilot_review.json": "63f0c9e77fd354ca88c2d7ce8bf4ca1882577b07f0c18e0bfd7f0919349ec147",
+      "data/pilot/morphology_pilot_analyses.jsonl": "6dc8542704a40ebe8187135773e6ad0d8808f67c439ec33f2701e9aff8f1eb4b"
+    },
+    "result_schema_id": "urn:turkish-llm-morphology:schema:model-result:v3",
+    "evaluation_config_id": "measurement-v1:sha256:62770c98ff651b72a79e771e7c03f0df5b6378baf253232ac21aa3dbc3c179e9",
+    "checks": {
+      "exact_40_ids": true,
+      "alignment_ok_count": 40,
+      "v3_schema_valid_count": 40,
+      "sample_hash_match_count": 40,
+      "inputs_unchanged": true,
+      "csv_jsonl_equal": true,
+      "finite_valid_nll_count": 40
+    },
+    "coverage": {
+      "successful_count": 40,
+      "failed_count": 0,
+      "not_attempted_count": 0,
+      "alignment_error_count": 0,
+      "computation_error_count": 0,
+      "expected_count": 40,
+      "failed_samples": [],
+      "not_attempted_sample_ids": []
+    }
+  },
+  "nll_comparison": {
+    "method": "exact equality of decoded values; token_logprobs compared in order",
+    "all_samples_match": true,
+    "by_metric": {
+      "token_count": {
+        "matched": 40,
+        "mismatched": 0,
+        "unavailable": 0
+      },
+      "token_logprobs": {
+        "matched": 40,
+        "mismatched": 0,
+        "unavailable": 0
+      },
+      "word_nll": {
+        "matched": 40,
+        "mismatched": 0,
+        "unavailable": 0
+      },
+      "token_normalized_nll": {
+        "matched": 40,
+        "mismatched": 0,
+        "unavailable": 0
+      }
+    },
+    "samples": [
+      {
+        "sample_id": "morph-v1-001",
+        "experiment_001_status": "ok",
+        "experiment_002_status": "ok",
+        "metrics": {
+          "token_count": {
+            "experiment_001": 1,
+            "experiment_002": 1,
+            "exact_match": true
+          },
+          "token_logprobs": {
+            "experiment_001": [
+              -5.288098335266113
+            ],
+            "experiment_002": [
+              -5.288098335266113
+            ],
+            "exact_match": true
+          },
+          "word_nll": {
+            "experiment_001": 5.288098335266113,
+            "experiment_002": 5.288098335266113,
+            "exact_match": true
+          },
+          "token_normalized_nll": {
+            "experiment_001": 5.288098335266113,
+            "experiment_002": 5.288098335266113,
+            "exact_match": true
+          }
+        }
+      },
+      {
+        "sample_id": "morph-v1-002",
+        "experiment_001_status": "ok",
+        "experiment_002_status": "ok",
+        "metrics": {
+          "token_count": {
+            "experiment_001": 1,
+            "experiment_002": 1,
+            "exact_match": true
+          },
+          "token_logprobs": {
+            "experiment_001": [
+              -9.115246772766113
+            ],
+            "experiment_002": [
+              -9.115246772766113
+            ],
+            "exact_match": true
+          },
+          "word_nll": {
+            "experiment_001": 9.115246772766113,
+            "experiment_002": 9.115246772766113,
+            "exact_match": true
+          },
+          "token_normalized_nll": {
+            "experiment_001": 9.115246772766113,
+            "experiment_002": 9.115246772766113,
+            "exact_match": true
+          }
+        }
+      },
+      {
+        "sample_id": "morph-v1-003",
+        "experiment_001_status": "ok",
+        "experiment_002_status": "ok",
+        "metrics": {
+          "token_count": {
+            "experiment_001": 2,
+            "experiment_002": 2,
+            "exact_match": true
+          },
+          "token_logprobs": {
+            "experiment_001": [
+              -5.569348335266113,
+              -2.366957426071167
+            ],
+            "experiment_002": [
+              -5.569348335266113,
+              -2.366957426071167
+            ],
+            "exact_match": true
+          },
+          "word_nll": {
+            "experiment_001": 7.93630576133728,
+            "experiment_002": 7.93630576133728,
+            "exact_match": true
+          },
+          "token_normalized_nll": {
+            "experiment_001": 3.96815288066864,
+            "experiment_002": 3.96815288066864,
+            "exact_match": true
+          }
+        }
+      },
+      {
+        "sample_id": "morph-v1-004",
+        "experiment_001_status": "ok",
+        "experiment_002_status": "ok",
+        "metrics": {
+          "token_count": {
+            "experiment_001": 2,
+            "experiment_002": 2,
+            "exact_match": true
+          },
+          "token_logprobs": {
+            "experiment_001": [
+              -5.569348335266113,
+              -6.085707664489746
+            ],
+            "experiment_002": [
+              -5.569348335266113,
+              -6.085707664489746
+            ],
+            "exact_match": true
+          },
+          "word_nll": {
+            "experiment_001": 11.65505599975586,
+            "experiment_002": 11.65505599975586,
+            "exact_match": true
+          },
+          "token_normalized_nll": {
+            "experiment_001": 5.82752799987793,
+            "experiment_002": 5.82752799987793,
+            "exact_match": true
+          }
+        }
+      },
+      {
+        "sample_id": "morph-v1-005",
+        "experiment_001_status": "ok",
+        "experiment_002_status": "ok",
+        "metrics": {
+          "token_count": {
+            "experiment_001": 1,
+            "experiment_002": 1,
+            "exact_match": true
+          },
+          "token_logprobs": {
+            "experiment_001": [
+              -3.736283302307129
+            ],
+            "experiment_002": [
+              -3.736283302307129
+            ],
+            "exact_match": true
+          },
+          "word_nll": {
+            "experiment_001": 3.736283302307129,
+            "experiment_002": 3.736283302307129,
+            "exact_match": true
+          },
+          "token_normalized_nll": {
+            "experiment_001": 3.736283302307129,
+            "experiment_002": 3.736283302307129,
+            "exact_match": true
+          }
+        }
+      },
+      {
+        "sample_id": "morph-v1-006",
+        "experiment_001_status": "ok",
+        "experiment_002_status": "ok",
+        "metrics": {
+          "token_count": {
+            "experiment_001": 2,
+            "experiment_002": 2,
+            "exact_match": true
+          },
+          "token_logprobs": {
+            "experiment_001": [
+              -3.572220802307129,
+              -7.442684650421143
+            ],
+            "experiment_002": [
+              -3.572220802307129,
+              -7.442684650421143
+            ],
+            "exact_match": true
+          },
+          "word_nll": {
+            "experiment_001": 11.014905452728271,
+            "experiment_002": 11.014905452728271,
+            "exact_match": true
+          },
+          "token_normalized_nll": {
+            "experiment_001": 5.507452726364136,
+            "experiment_002": 5.507452726364136,
+            "exact_match": true
+          }
+        }
+      },
+      {
+        "sample_id": "morph-v1-007",
+        "experiment_001_status": "ok",
+        "experiment_002_status": "ok",
+        "metrics": {
+          "token_count": {
+            "experiment_001": 1,
+            "experiment_002": 1,
+            "exact_match": true
+          },
+          "token_logprobs": {
+            "experiment_001": [
+              -3.083859920501709
+            ],
+            "experiment_002": [
+              -3.083859920501709
+            ],
+            "exact_match": true
+          },
+          "word_nll": {
+            "experiment_001": 3.083859920501709,
+            "experiment_002": 3.083859920501709,
+            "exact_match": true
+          },
+          "token_normalized_nll": {
+            "experiment_001": 3.083859920501709,
+            "experiment_002": 3.083859920501709,
+            "exact_match": true
+          }
+        }
+      },
+      {
+        "sample_id": "morph-v1-008",
+        "experiment_001_status": "ok",
+        "experiment_002_status": "ok",
+        "metrics": {
+          "token_count": {
+            "experiment_001": 1,
+            "experiment_002": 1,
+            "exact_match": true
+          },
+          "token_logprobs": {
+            "experiment_001": [
+              -2.39512300491333
+            ],
+            "experiment_002": [
+              -2.39512300491333
+            ],
+            "exact_match": true
+          },
+          "word_nll": {
+            "experiment_001": 2.39512300491333,
+            "experiment_002": 2.39512300491333,
+            "exact_match": true
+          },
+          "token_normalized_nll": {
+            "experiment_001": 2.39512300491333,
+            "experiment_002": 2.39512300491333,
+            "exact_match": true
+          }
+        }
+      },
+      {
+        "sample_id": "morph-v1-009",
+        "experiment_001_status": "ok",
+        "experiment_002_status": "ok",
+        "metrics": {
+          "token_count": {
+            "experiment_001": 1,
+            "experiment_002": 1,
+            "exact_match": true
+          },
+          "token_logprobs": {
+            "experiment_001": [
+              -2.3400416374206543
+            ],
+            "experiment_002": [
+              -2.3400416374206543
+            ],
+            "exact_match": true
+          },
+          "word_nll": {
+            "experiment_001": 2.3400416374206543,
+            "experiment_002": 2.3400416374206543,
+            "exact_match": true
+          },
+          "token_normalized_nll": {
+            "experiment_001": 2.3400416374206543,
+            "experiment_002": 2.3400416374206543,
+            "exact_match": true
+          }
+        }
+      },
+      {
+        "sample_id": "morph-v1-010",
+        "experiment_001_status": "ok",
+        "experiment_002_status": "ok",
+        "metrics": {
+          "token_count": {
+            "experiment_001": 2,
+            "experiment_002": 2,
+            "exact_match": true
+          },
+          "token_logprobs": {
+            "experiment_001": [
+              -4.453322887420654,
+              -7.870903968811035
+            ],
+            "experiment_002": [
+              -4.453322887420654,
+              -7.870903968811035
+            ],
+            "exact_match": true
+          },
+          "word_nll": {
+            "experiment_001": 12.32422685623169,
+            "experiment_002": 12.32422685623169,
+            "exact_match": true
+          },
+          "token_normalized_nll": {
+            "experiment_001": 6.162113428115845,
+            "experiment_002": 6.162113428115845,
+            "exact_match": true
+          }
+        }
+      },
+      {
+        "sample_id": "morph-v1-011",
+        "experiment_001_status": "ok",
+        "experiment_002_status": "ok",
+        "metrics": {
+          "token_count": {
+            "experiment_001": 1,
+            "experiment_002": 1,
+            "exact_match": true
+          },
+          "token_logprobs": {
+            "experiment_001": [
+              -7.941566467285156
+            ],
+            "experiment_002": [
+              -7.941566467285156
+            ],
+            "exact_match": true
+          },
+          "word_nll": {
+            "experiment_001": 7.941566467285156,
+            "experiment_002": 7.941566467285156,
+            "exact_match": true
+          },
+          "token_normalized_nll": {
+            "experiment_001": 7.941566467285156,
+            "experiment_002": 7.941566467285156,
+            "exact_match": true
+          }
+        }
+      },
+      {
+        "sample_id": "morph-v1-012",
+        "experiment_001_status": "ok",
+        "experiment_002_status": "ok",
+        "metrics": {
+          "token_count": {
+            "experiment_001": 1,
+            "experiment_002": 1,
+            "exact_match": true
+          },
+          "token_logprobs": {
+            "experiment_001": [
+              -3.244802951812744
+            ],
+            "experiment_002": [
+              -3.244802951812744
+            ],
+            "exact_match": true
+          },
+          "word_nll": {
+            "experiment_001": 3.244802951812744,
+            "experiment_002": 3.244802951812744,
+            "exact_match": true
+          },
+          "token_normalized_nll": {
+            "experiment_001": 3.244802951812744,
+            "experiment_002": 3.244802951812744,
+            "exact_match": true
+          }
+        }
+      },
+      {
+        "sample_id": "morph-v1-013",
+        "experiment_001_status": "ok",
+        "experiment_002_status": "ok",
+        "metrics": {
+          "token_count": {
+            "experiment_001": 1,
+            "experiment_002": 1,
+            "exact_match": true
+          },
+          "token_logprobs": {
+            "experiment_001": [
+              -2.974445343017578
+            ],
+            "experiment_002": [
+              -2.974445343017578
+            ],
+            "exact_match": true
+          },
+          "word_nll": {
+            "experiment_001": 2.974445343017578,
+            "experiment_002": 2.974445343017578,
+            "exact_match": true
+          },
+          "token_normalized_nll": {
+            "experiment_001": 2.974445343017578,
+            "experiment_002": 2.974445343017578,
+            "exact_match": true
+          }
+        }
+      },
+      {
+        "sample_id": "morph-v1-014",
+        "experiment_001_status": "ok",
+        "experiment_002_status": "ok",
+        "metrics": {
+          "token_count": {
+            "experiment_001": 2,
+            "experiment_002": 2,
+            "exact_match": true
+          },
+          "token_logprobs": {
+            "experiment_001": [
+              -3.617023468017578,
+              -9.523407936096191
+            ],
+            "experiment_002": [
+              -3.617023468017578,
+              -9.523407936096191
+            ],
+            "exact_match": true
+          },
+          "word_nll": {
+            "experiment_001": 13.14043140411377,
+            "experiment_002": 13.14043140411377,
+            "exact_match": true
+          },
+          "token_normalized_nll": {
+            "experiment_001": 6.570215702056885,
+            "experiment_002": 6.570215702056885,
+            "exact_match": true
+          }
+        }
+      },
+      {
+        "sample_id": "morph-v1-015",
+        "experiment_001_status": "ok",
+        "experiment_002_status": "ok",
+        "metrics": {
+          "token_count": {
+            "experiment_001": 1,
+            "experiment_002": 1,
+            "exact_match": true
+          },
+          "token_logprobs": {
+            "experiment_001": [
+              -11.347310066223145
+            ],
+            "experiment_002": [
+              -11.347310066223145
+            ],
+            "exact_match": true
+          },
+          "word_nll": {
+            "experiment_001": 11.347310066223145,
+            "experiment_002": 11.347310066223145,
+            "exact_match": true
+          },
+          "token_normalized_nll": {
+            "experiment_001": 11.347310066223145,
+            "experiment_002": 11.347310066223145,
+            "exact_match": true
+          }
+        }
+      },
+      {
+        "sample_id": "morph-v1-016",
+        "experiment_001_status": "ok",
+        "experiment_002_status": "ok",
+        "metrics": {
+          "token_count": {
+            "experiment_001": 2,
+            "experiment_002": 2,
+            "exact_match": true
+          },
+          "token_logprobs": {
+            "experiment_001": [
+              -3.489872932434082,
+              -0.8500105738639832
+            ],
+            "experiment_002": [
+              -3.489872932434082,
+              -0.8500105738639832
+            ],
+            "exact_match": true
+          },
+          "word_nll": {
+            "experiment_001": 4.339883506298065,
+            "experiment_002": 4.339883506298065,
+            "exact_match": true
+          },
+          "token_normalized_nll": {
+            "experiment_001": 2.1699417531490326,
+            "experiment_002": 2.1699417531490326,
+            "exact_match": true
+          }
+        }
+      },
+      {
+        "sample_id": "morph-v1-017",
+        "experiment_001_status": "ok",
+        "experiment_002_status": "ok",
+        "metrics": {
+          "token_count": {
+            "experiment_001": 1,
+            "experiment_002": 1,
+            "exact_match": true
+          },
+          "token_logprobs": {
+            "experiment_001": [
+              -1.8312289714813232
+            ],
+            "experiment_002": [
+              -1.8312289714813232
+            ],
+            "exact_match": true
+          },
+          "word_nll": {
+            "experiment_001": 1.8312289714813232,
+            "experiment_002": 1.8312289714813232,
+            "exact_match": true
+          },
+          "token_normalized_nll": {
+            "experiment_001": 1.8312289714813232,
+            "experiment_002": 1.8312289714813232,
+            "exact_match": true
+          }
+        }
+      },
+      {
+        "sample_id": "morph-v1-018",
+        "experiment_001_status": "ok",
+        "experiment_002_status": "ok",
+        "metrics": {
+          "token_count": {
+            "experiment_001": 1,
+            "experiment_002": 1,
+            "exact_match": true
+          },
+          "token_logprobs": {
+            "experiment_001": [
+              -5.225343704223633
+            ],
+            "experiment_002": [
+              -5.225343704223633
+            ],
+            "exact_match": true
+          },
+          "word_nll": {
+            "experiment_001": 5.225343704223633,
+            "experiment_002": 5.225343704223633,
+            "exact_match": true
+          },
+          "token_normalized_nll": {
+            "experiment_001": 5.225343704223633,
+            "experiment_002": 5.225343704223633,
+            "exact_match": true
+          }
+        }
+      },
+      {
+        "sample_id": "morph-v1-019",
+        "experiment_001_status": "ok",
+        "experiment_002_status": "ok",
+        "metrics": {
+          "token_count": {
+            "experiment_001": 1,
+            "experiment_002": 1,
+            "exact_match": true
+          },
+          "token_logprobs": {
+            "experiment_001": [
+              -5.893728733062744
+            ],
+            "experiment_002": [
+              -5.893728733062744
+            ],
+            "exact_match": true
+          },
+          "word_nll": {
+            "experiment_001": 5.893728733062744,
+            "experiment_002": 5.893728733062744,
+            "exact_match": true
+          },
+          "token_normalized_nll": {
+            "experiment_001": 5.893728733062744,
+            "experiment_002": 5.893728733062744,
+            "exact_match": true
+          }
+        }
+      },
+      {
+        "sample_id": "morph-v1-020",
+        "experiment_001_status": "ok",
+        "experiment_002_status": "ok",
+        "metrics": {
+          "token_count": {
+            "experiment_001": 1,
+            "experiment_002": 1,
+            "exact_match": true
+          },
+          "token_logprobs": {
+            "experiment_001": [
+              -10.666749954223633
+            ],
+            "experiment_002": [
+              -10.666749954223633
+            ],
+            "exact_match": true
+          },
+          "word_nll": {
+            "experiment_001": 10.666749954223633,
+            "experiment_002": 10.666749954223633,
+            "exact_match": true
+          },
+          "token_normalized_nll": {
+            "experiment_001": 10.666749954223633,
+            "experiment_002": 10.666749954223633,
+            "exact_match": true
+          }
+        }
+      },
+      {
+        "sample_id": "morph-v1-021",
+        "experiment_001_status": "ok",
+        "experiment_002_status": "ok",
+        "metrics": {
+          "token_count": {
+            "experiment_001": 1,
+            "experiment_002": 1,
+            "exact_match": true
+          },
+          "token_logprobs": {
+            "experiment_001": [
+              -4.065804958343506
+            ],
+            "experiment_002": [
+              -4.065804958343506
+            ],
+            "exact_match": true
+          },
+          "word_nll": {
+            "experiment_001": 4.065804958343506,
+            "experiment_002": 4.065804958343506,
+            "exact_match": true
+          },
+          "token_normalized_nll": {
+            "experiment_001": 4.065804958343506,
+            "experiment_002": 4.065804958343506,
+            "exact_match": true
+          }
+        }
+      },
+      {
+        "sample_id": "morph-v1-022",
+        "experiment_001_status": "ok",
+        "experiment_002_status": "ok",
+        "metrics": {
+          "token_count": {
+            "experiment_001": 1,
+            "experiment_002": 1,
+            "exact_match": true
+          },
+          "token_logprobs": {
+            "experiment_001": [
+              -12.634305953979492
+            ],
+            "experiment_002": [
+              -12.634305953979492
+            ],
+            "exact_match": true
+          },
+          "word_nll": {
+            "experiment_001": 12.634305953979492,
+            "experiment_002": 12.634305953979492,
+            "exact_match": true
+          },
+          "token_normalized_nll": {
+            "experiment_001": 12.634305953979492,
+            "experiment_002": 12.634305953979492,
+            "exact_match": true
+          }
+        }
+      },
+      {
+        "sample_id": "morph-v1-023",
+        "experiment_001_status": "ok",
+        "experiment_002_status": "ok",
+        "metrics": {
+          "token_count": {
+            "experiment_001": 1,
+            "experiment_002": 1,
+            "exact_match": true
+          },
+          "token_logprobs": {
+            "experiment_001": [
+              -3.238821029663086
+            ],
+            "experiment_002": [
+              -3.238821029663086
+            ],
+            "exact_match": true
+          },
+          "word_nll": {
+            "experiment_001": 3.238821029663086,
+            "experiment_002": 3.238821029663086,
+            "exact_match": true
+          },
+          "token_normalized_nll": {
+            "experiment_001": 3.238821029663086,
+            "experiment_002": 3.238821029663086,
+            "exact_match": true
+          }
+        }
+      },
+      {
+        "sample_id": "morph-v1-024",
+        "experiment_001_status": "ok",
+        "experiment_002_status": "ok",
+        "metrics": {
+          "token_count": {
+            "experiment_001": 2,
+            "experiment_002": 2,
+            "exact_match": true
+          },
+          "token_logprobs": {
+            "experiment_001": [
+              -9.71463394165039,
+              -6.754775524139404
+            ],
+            "experiment_002": [
+              -9.71463394165039,
+              -6.754775524139404
+            ],
+            "exact_match": true
+          },
+          "word_nll": {
+            "experiment_001": 16.469409465789795,
+            "experiment_002": 16.469409465789795,
+            "exact_match": true
+          },
+          "token_normalized_nll": {
+            "experiment_001": 8.234704732894897,
+            "experiment_002": 8.234704732894897,
+            "exact_match": true
+          }
+        }
+      },
+      {
+        "sample_id": "morph-v1-025",
+        "experiment_001_status": "ok",
+        "experiment_002_status": "ok",
+        "metrics": {
+          "token_count": {
+            "experiment_001": 1,
+            "experiment_002": 1,
+            "exact_match": true
+          },
+          "token_logprobs": {
+            "experiment_001": [
+              -4.42703914642334
+            ],
+            "experiment_002": [
+              -4.42703914642334
+            ],
+            "exact_match": true
+          },
+          "word_nll": {
+            "experiment_001": 4.42703914642334,
+            "experiment_002": 4.42703914642334,
+            "exact_match": true
+          },
+          "token_normalized_nll": {
+            "experiment_001": 4.42703914642334,
+            "experiment_002": 4.42703914642334,
+            "exact_match": true
+          }
+        }
+      },
+      {
+        "sample_id": "morph-v1-026",
+        "experiment_001_status": "ok",
+        "experiment_002_status": "ok",
+        "metrics": {
+          "token_count": {
+            "experiment_001": 1,
+            "experiment_002": 1,
+            "exact_match": true
+          },
+          "token_logprobs": {
+            "experiment_001": [
+              -9.673970222473145
+            ],
+            "experiment_002": [
+              -9.673970222473145
+            ],
+            "exact_match": true
+          },
+          "word_nll": {
+            "experiment_001": 9.673970222473145,
+            "experiment_002": 9.673970222473145,
+            "exact_match": true
+          },
+          "token_normalized_nll": {
+            "experiment_001": 9.673970222473145,
+            "experiment_002": 9.673970222473145,
+            "exact_match": true
+          }
+        }
+      },
+      {
+        "sample_id": "morph-v1-027",
+        "experiment_001_status": "ok",
+        "experiment_002_status": "ok",
+        "metrics": {
+          "token_count": {
+            "experiment_001": 1,
+            "experiment_002": 1,
+            "exact_match": true
+          },
+          "token_logprobs": {
+            "experiment_001": [
+              -10.675874710083008
+            ],
+            "experiment_002": [
+              -10.675874710083008
+            ],
+            "exact_match": true
+          },
+          "word_nll": {
+            "experiment_001": 10.675874710083008,
+            "experiment_002": 10.675874710083008,
+            "exact_match": true
+          },
+          "token_normalized_nll": {
+            "experiment_001": 10.675874710083008,
+            "experiment_002": 10.675874710083008,
+            "exact_match": true
+          }
+        }
+      },
+      {
+        "sample_id": "morph-v1-028",
+        "experiment_001_status": "ok",
+        "experiment_002_status": "ok",
+        "metrics": {
+          "token_count": {
+            "experiment_001": 1,
+            "experiment_002": 1,
+            "exact_match": true
+          },
+          "token_logprobs": {
+            "experiment_001": [
+              -11.75251579284668
+            ],
+            "experiment_002": [
+              -11.75251579284668
+            ],
+            "exact_match": true
+          },
+          "word_nll": {
+            "experiment_001": 11.75251579284668,
+            "experiment_002": 11.75251579284668,
+            "exact_match": true
+          },
+          "token_normalized_nll": {
+            "experiment_001": 11.75251579284668,
+            "experiment_002": 11.75251579284668,
+            "exact_match": true
+          }
+        }
+      },
+      {
+        "sample_id": "morph-v1-029",
+        "experiment_001_status": "ok",
+        "experiment_002_status": "ok",
+        "metrics": {
+          "token_count": {
+            "experiment_001": 1,
+            "experiment_002": 1,
+            "exact_match": true
+          },
+          "token_logprobs": {
+            "experiment_001": [
+              -8.678084373474121
+            ],
+            "experiment_002": [
+              -8.678084373474121
+            ],
+            "exact_match": true
+          },
+          "word_nll": {
+            "experiment_001": 8.678084373474121,
+            "experiment_002": 8.678084373474121,
+            "exact_match": true
+          },
+          "token_normalized_nll": {
+            "experiment_001": 8.678084373474121,
+            "experiment_002": 8.678084373474121,
+            "exact_match": true
+          }
+        }
+      },
+      {
+        "sample_id": "morph-v1-030",
+        "experiment_001_status": "ok",
+        "experiment_002_status": "ok",
+        "metrics": {
+          "token_count": {
+            "experiment_001": 1,
+            "experiment_002": 1,
+            "exact_match": true
+          },
+          "token_logprobs": {
+            "experiment_001": [
+              -14.222039222717285
+            ],
+            "experiment_002": [
+              -14.222039222717285
+            ],
+            "exact_match": true
+          },
+          "word_nll": {
+            "experiment_001": 14.222039222717285,
+            "experiment_002": 14.222039222717285,
+            "exact_match": true
+          },
+          "token_normalized_nll": {
+            "experiment_001": 14.222039222717285,
+            "experiment_002": 14.222039222717285,
+            "exact_match": true
+          }
+        }
+      },
+      {
+        "sample_id": "morph-v1-031",
+        "experiment_001_status": "ok",
+        "experiment_002_status": "ok",
+        "metrics": {
+          "token_count": {
+            "experiment_001": 1,
+            "experiment_002": 1,
+            "exact_match": true
+          },
+          "token_logprobs": {
+            "experiment_001": [
+              -10.091296195983887
+            ],
+            "experiment_002": [
+              -10.091296195983887
+            ],
+            "exact_match": true
+          },
+          "word_nll": {
+            "experiment_001": 10.091296195983887,
+            "experiment_002": 10.091296195983887,
+            "exact_match": true
+          },
+          "token_normalized_nll": {
+            "experiment_001": 10.091296195983887,
+            "experiment_002": 10.091296195983887,
+            "exact_match": true
+          }
+        }
+      },
+      {
+        "sample_id": "morph-v1-032",
+        "experiment_001_status": "ok",
+        "experiment_002_status": "ok",
+        "metrics": {
+          "token_count": {
+            "experiment_001": 1,
+            "experiment_002": 1,
+            "exact_match": true
+          },
+          "token_logprobs": {
+            "experiment_001": [
+              -8.94548225402832
+            ],
+            "experiment_002": [
+              -8.94548225402832
+            ],
+            "exact_match": true
+          },
+          "word_nll": {
+            "experiment_001": 8.94548225402832,
+            "experiment_002": 8.94548225402832,
+            "exact_match": true
+          },
+          "token_normalized_nll": {
+            "experiment_001": 8.94548225402832,
+            "experiment_002": 8.94548225402832,
+            "exact_match": true
+          }
+        }
+      },
+      {
+        "sample_id": "morph-v1-033",
+        "experiment_001_status": "ok",
+        "experiment_002_status": "ok",
+        "metrics": {
+          "token_count": {
+            "experiment_001": 1,
+            "experiment_002": 1,
+            "exact_match": true
+          },
+          "token_logprobs": {
+            "experiment_001": [
+              -4.545698642730713
+            ],
+            "experiment_002": [
+              -4.545698642730713
+            ],
+            "exact_match": true
+          },
+          "word_nll": {
+            "experiment_001": 4.545698642730713,
+            "experiment_002": 4.545698642730713,
+            "exact_match": true
+          },
+          "token_normalized_nll": {
+            "experiment_001": 4.545698642730713,
+            "experiment_002": 4.545698642730713,
+            "exact_match": true
+          }
+        }
+      },
+      {
+        "sample_id": "morph-v1-034",
+        "experiment_001_status": "ok",
+        "experiment_002_status": "ok",
+        "metrics": {
+          "token_count": {
+            "experiment_001": 1,
+            "experiment_002": 1,
+            "exact_match": true
+          },
+          "token_logprobs": {
+            "experiment_001": [
+              -12.828445434570312
+            ],
+            "experiment_002": [
+              -12.828445434570312
+            ],
+            "exact_match": true
+          },
+          "word_nll": {
+            "experiment_001": 12.828445434570312,
+            "experiment_002": 12.828445434570312,
+            "exact_match": true
+          },
+          "token_normalized_nll": {
+            "experiment_001": 12.828445434570312,
+            "experiment_002": 12.828445434570312,
+            "exact_match": true
+          }
+        }
+      },
+      {
+        "sample_id": "morph-v1-035",
+        "experiment_001_status": "ok",
+        "experiment_002_status": "ok",
+        "metrics": {
+          "token_count": {
+            "experiment_001": 1,
+            "experiment_002": 1,
+            "exact_match": true
+          },
+          "token_logprobs": {
+            "experiment_001": [
+              -11.178133010864258
+            ],
+            "experiment_002": [
+              -11.178133010864258
+            ],
+            "exact_match": true
+          },
+          "word_nll": {
+            "experiment_001": 11.178133010864258,
+            "experiment_002": 11.178133010864258,
+            "exact_match": true
+          },
+          "token_normalized_nll": {
+            "experiment_001": 11.178133010864258,
+            "experiment_002": 11.178133010864258,
+            "exact_match": true
+          }
+        }
+      },
+      {
+        "sample_id": "morph-v1-036",
+        "experiment_001_status": "ok",
+        "experiment_002_status": "ok",
+        "metrics": {
+          "token_count": {
+            "experiment_001": 1,
+            "experiment_002": 1,
+            "exact_match": true
+          },
+          "token_logprobs": {
+            "experiment_001": [
+              -4.097024440765381
+            ],
+            "experiment_002": [
+              -4.097024440765381
+            ],
+            "exact_match": true
+          },
+          "word_nll": {
+            "experiment_001": 4.097024440765381,
+            "experiment_002": 4.097024440765381,
+            "exact_match": true
+          },
+          "token_normalized_nll": {
+            "experiment_001": 4.097024440765381,
+            "experiment_002": 4.097024440765381,
+            "exact_match": true
+          }
+        }
+      },
+      {
+        "sample_id": "morph-v1-037",
+        "experiment_001_status": "ok",
+        "experiment_002_status": "ok",
+        "metrics": {
+          "token_count": {
+            "experiment_001": 1,
+            "experiment_002": 1,
+            "exact_match": true
+          },
+          "token_logprobs": {
+            "experiment_001": [
+              -9.722687721252441
+            ],
+            "experiment_002": [
+              -9.722687721252441
+            ],
+            "exact_match": true
+          },
+          "word_nll": {
+            "experiment_001": 9.722687721252441,
+            "experiment_002": 9.722687721252441,
+            "exact_match": true
+          },
+          "token_normalized_nll": {
+            "experiment_001": 9.722687721252441,
+            "experiment_002": 9.722687721252441,
+            "exact_match": true
+          }
+        }
+      },
+      {
+        "sample_id": "morph-v1-038",
+        "experiment_001_status": "ok",
+        "experiment_002_status": "ok",
+        "metrics": {
+          "token_count": {
+            "experiment_001": 1,
+            "experiment_002": 1,
+            "exact_match": true
+          },
+          "token_logprobs": {
+            "experiment_001": [
+              -13.173186302185059
+            ],
+            "experiment_002": [
+              -13.173186302185059
+            ],
+            "exact_match": true
+          },
+          "word_nll": {
+            "experiment_001": 13.173186302185059,
+            "experiment_002": 13.173186302185059,
+            "exact_match": true
+          },
+          "token_normalized_nll": {
+            "experiment_001": 13.173186302185059,
+            "experiment_002": 13.173186302185059,
+            "exact_match": true
+          }
+        }
+      },
+      {
+        "sample_id": "morph-v1-039",
+        "experiment_001_status": "ok",
+        "experiment_002_status": "ok",
+        "metrics": {
+          "token_count": {
+            "experiment_001": 2,
+            "experiment_002": 2,
+            "exact_match": true
+          },
+          "token_logprobs": {
+            "experiment_001": [
+              -13.182490348815918,
+              -0.10199753940105438
+            ],
+            "experiment_002": [
+              -13.182490348815918,
+              -0.10199753940105438
+            ],
+            "exact_match": true
+          },
+          "word_nll": {
+            "experiment_001": 13.284487888216972,
+            "experiment_002": 13.284487888216972,
+            "exact_match": true
+          },
+          "token_normalized_nll": {
+            "experiment_001": 6.642243944108486,
+            "experiment_002": 6.642243944108486,
+            "exact_match": true
+          }
+        }
+      },
+      {
+        "sample_id": "morph-v1-040",
+        "experiment_001_status": "ok",
+        "experiment_002_status": "ok",
+        "metrics": {
+          "token_count": {
+            "experiment_001": 2,
+            "experiment_002": 2,
+            "exact_match": true
+          },
+          "token_logprobs": {
+            "experiment_001": [
+              -6.519907474517822,
+              -2.8681490421295166
+            ],
+            "experiment_002": [
+              -6.519907474517822,
+              -2.8681490421295166
+            ],
+            "exact_match": true
+          },
+          "word_nll": {
+            "experiment_001": 9.388056516647339,
+            "experiment_002": 9.388056516647339,
+            "exact_match": true
+          },
+          "token_normalized_nll": {
+            "experiment_001": 4.694028258323669,
+            "experiment_002": 4.694028258323669,
+            "exact_match": true
+          }
+        }
+      }
+    ]
+  },
+  "analysis_output_sha256": {
+    "analysis_dataset.csv": "cb3285b0f7840b58c80a02d2618c19027f081f03dea8804ea4fae60928cbd2fd",
+    "descriptive_statistics.json": "c2618bc80b5cecee4bc66cc57f5ddd4c573a3edf7dc338005ba7df4429c8fb84"
+  }
+}
