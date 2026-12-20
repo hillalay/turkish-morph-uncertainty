@@ -2,7 +2,7 @@
 
 20 Aralık 2026 · [Protokol v0.7](research_protocol_v0.7.md) nihai ekip
 incelemesine hazır. [Karar kaydı](protocol_decisions_v0.7.md) ve
-[inceleme formu](protocol_review.md) açık. İki kabul de bekleniyor.
+[inceleme formu](protocol_review.md) açık. Hilal Ay soru çerçevesini ve ölçüt sırasını onayladı. Ceren’in nihai incelemesi bekleniyor.
 Hilal’in v3 entropy/rank hattı, 40/40 örneklik Experiment
 002 ve keşifsel analizleri main’e alındı. C1–C5 ve D1–D4 uygulandı; D5 iki tasarımın
 bilimsel kullanımı ve analiz önerilerinin ortak kabulünü bekliyor.
@@ -35,10 +35,7 @@ geliştirme aşamasında ayrıca uygulanıp doğrulanacaktır.
 Çalışma başlığı önerisi: **Türkçede Çekim Eki Sayısı ile Dil Modeli Tahmin
 Belirsizliği Arasındaki İlişkinin İncelenmesi**.
 
-Araştırma sorusu: Türkçe isim ve fiil çekimlerinde açık çekim eki sayısı ile
-modelin tahmin belirsizliği ve hedef biçimin şaşırtıcılığı nasıl ilişkilidir?
-Token sayısı, sözcük uzunluğu, kök ve bağlam dikkate alındığında gözlenen ilişki
-nasıl değişmektedir?
+**Türkçede çekimsel morfolojik yapı karmaşıklaştıkça sabit bir dil modelinin tahmin davranışı ve belirsizliği nasıl değişmektedir?**
 
 Ek sayısı bu çalışmada morfolojik yapının sınırlı bir göstergesidir; bütün
 morfolojik karmaşıklığı temsil ettiği varsayılmaz. Olumlu, olumsuz veya belirgin

@@ -1,12 +1,12 @@
 # Protokol v0.7 inceleme kaydı
 
-**20 Aralık 2026 · Nihai ekip incelemesine hazır taslak · 0/2 kabul**
+**20 Aralık 2026 · Taslak · Ceren’in nihai incelemesi bekleniyor**
 
 [İncelenecek metin](research_protocol_v0.7.md) · [Karar kaydı](protocol_decisions_v0.7.md) ·
 [Tarihsel v0.6](research_protocol.md) · [İP1 / #3](https://github.com/hillalay/turkish-morph-uncertainty/issues/3)
 
 İnceleme kopyasının SHA-256 değeri (UTF-8, LF)
-`416a325499197e7da9009f448f2f271eb4f1717dd85657a17f85fee98ae34ca9`
+`30e65eb47580a45ee65ad9d10716a9422db5aca84b3f4485f4a330f6e758a0f1`
 
 Bu değer incelenecek kopyayı tanımlar. Çalıştırma ayarlarına kabul kaydı
 girilmedi. Metinde değişiklik yapılırsa özeti yenileyin ve iki kararın
@@ -29,7 +29,14 @@ aynı nihai metni kapsadığını doğrulayın.
   [Experiment 002](../experiments/experiment_002_nafie_morphology_uncertainty/experiment_report.md)
   arşivi 40/40 NLL eşleşmesini gösterir. Güncel ortam denetimi çıkarımsızdır.
 
-## İki araştırmacının yanıtlayacağı sorular
+## Ceren’in nihai incelemesi
+
+**Türkçede çekimsel morfolojik yapı karmaşıklaştıkça sabit bir dil modelinin tahmin davranışı ve belirsizliği nasıl değişmektedir?**
+
+Hilal Ay, RQ1–RQ4 çerçevesini ve ölçüt sırasını onayladı. Altı çekirdek
+alt grubunun sözcük NLL farkları ayrı verilir. Ek kümenin isim ve fiil
+çiftleri de ayrı özetlenir. Ceren’in kararı yukarıdaki SHA-256 ile tanımlanan
+tam metne ilişkin olmalıdır. İstatistiksel ayrıntılar hâlâ öneridir.
 
 | Başlık | İnceleme sorusu |
 | --- | --- |
@@ -43,7 +50,7 @@ aynı nihai metni kapsadığını doğrulayın.
 
 | Ekip üyesi | v0.7 kararı | İncelenen sürüm ve hash | Saat dilimli karar zamanı |
 | --- | --- | --- | --- |
-| Hilal Ay | Bekleniyor | — | — |
+| Hilal Ay | Araştırma çerçevesi ve ölçüt sırası onaylandı (H6–H7). Tam metin kabulü ayrıca kaydedilecek. | v0.7 §§1, 3, 5 | — |
 | Ceren | Bekleniyor | — | — |
 
 Her kişi kabul veya değişiklik isteğini kapsamıyla açıkça bildirir. Yalnız

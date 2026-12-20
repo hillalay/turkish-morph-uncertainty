@@ -1,20 +1,29 @@
 # Araştırma protokolü v0.7 — Türkçe çekim biçimlerinde şaşırtıcılık ve belirsizlik
 
-**20 Aralık 2026 · Ortak incelemeye sunulan taslak · Kabul kaydı yok**
+**20 Aralık 2026 · Taslak · Ceren’in nihai incelemesi bekleniyor**
 
 [İnceleme formu](protocol_review.md) · [Karar kaydı](protocol_decisions_v0.7.md) ·
 [İş planı](project_plan.md) · [Tarihsel v0.6](research_protocol.md)
 
 İki veri kümesinde de insan incelemesi tamamlandı. İkisi de dondurulmayı bekleyen
-adaylardır. Bu belgedeki ana ölçüt, istatistiksel yöntem ve yürütme kuralları
-ekibin açık kabulüne sunuluyor. Kontrollü kümelerde henüz model ölçümü yoktur.
+adaylardır. Hilal Ay araştırma çerçevesini ve ölçüt sırasını onayladı.
+İstatistiksel yöntem ve yürütme kuralları için nihai protokol kabulü bekleniyor. Kontrollü kümelerde henüz model ölçümü yoktur.
 
 ## 1. Araştırma sorusu ve hedeflenen karşılaştırmalar
 
-Sabit bir Türkçe dil modeli, aynı bağlamda bir açık çekim eki daha taşıyan
-bir biçime ne kadar farklı olasılık verir? Bu karşılaştırmada modelin sonraki
-tokenlara dağıttığı olasılıkların belirsizliği nasıl değişir? İsimler ve
-fiiller ayrı değerlendirilir. Farkın yönü önceden varsayılmaz.
+**Türkçede çekimsel morfolojik yapı karmaşıklaştıkça sabit bir dil modelinin tahmin davranışı ve belirsizliği nasıl değişmektedir?**
+
+Bu çalışmada çekimsel karmaşıklığın sınırlı göstergesi açık çekim eki sayısıdır.
+Modelin gerçekleşen hedef token dizisine verdiği olasılığı ve olası sonraki
+tokenlara dağıttığı olasılıkları birlikte inceliyoruz. Tahmini doğru veya
+yanlış diye ikili sınıflara ayırmıyoruz.
+
+| Alt soru | Araştırma sorusu | Değerlendirme |
+| --- | --- | --- |
+| RQ1 · Hedefin şaşırtıcılığı | Model, daha fazla açık çekim eki taşıyan Türkçe sözcük biçimlerine daha düşük olasılık veriyor mu? | Sözcük NLL farkının yönü ve büyüklüğü. Yön önceden varsayılmaz. |
+| RQ2 · Tahmin dağılımı | Hedefin morfolojik yapısı değiştiğinde modelin sonraki tokenlara verdiği olasılıkların dağılımı nasıl değişiyor? | İlk ve sonraki konumların entropileri dağılımın belirsizliğini özetler. Eşit entropi farklı dağılımlarda da görülebilir. |
+| RQ3 · Uzunluk ve tokenizasyon | Karakter uzunluğu, token sayısı ve tokenlara bölünme biçimi dikkate alındığında gözlenen ilişkiler sürüyor mu? | Yüzey ve gövde uzunlukları, token geçişleri, iç sınırlar ve ayrı eşleştirilmiş tasarım incelenir. |
+| RQ4 · Morfolojik çeşitlilik | Gözlenen ilişkiler isimlerle fiiller arasında ve farklı çekim karşıtlıklarında nasıl değişiyor? | Sözcük türü ve önceden tanımlanmış karşıtlık bazında ayrı tahminler karşılaştırılır. |
 
 | Tasarım | Sabit tutulanlar | Tahmin edilmek istenen nicelik |
 | --- | --- | --- |
@@ -95,6 +104,13 @@ her karşıtlığın üyelerini ve yönünü belirler.
 | Fiil | 3. tekil olumlu → olumsuz | f1 → f3 | 1 → 2 | 30 |
 | Fiil | 1. tekil olumlu → olumsuz | f2 → f4 | 2 → 3 | 30 |
 
+Bu altı karşıtlık ortak araştırma sorusunun önceden tanımlanmış morfolojik
+alt gruplarıdır. Her biri için ayrı bir sözcük NLL farkı tahmin edilir.
+İsim ve fiil sonuçları ayrı sunulur. Farklı karşıtlıklar tek bir birincil
+tahminde birleştirilmez. Küme içinde ek bir betimsel özet verilirse hangi
+alt grupların hangi ağırlıklarla katkıda bulunduğu açıklanır. Bu özetten
+ortak bir nedensel etki çıkarılamaz.
+
 İsimlerde yönelme, fiillerde geçmiş zaman sabittir. Kişi değişimi ayrı bir
 ana karşıtlık oluşturmaz. Aynı biçim birden fazla karşıtlığa girebilir.
 İsimlerde iki ön bağlam aileler arasında da tekrarlanır. Çıkarımlar seçilen
@@ -114,6 +130,7 @@ her `matched_pair_id` iki bağlamı birleştirir. Her iki tarafın gerçek
 | İsim | 18 | 36 | Noun+A3pl+Dat → Noun+A3pl+P1sg+Dat |
 | Fiil | 17 | 34 | Verb+Past+A1sg → Verb+Neg+Past+A1sg |
 
+Ek kümede isim ve fiil çiftlerinin sözcük NLL tahminleri ayrı raporlanır.
 1→2 ek çifti yoktur. Her iki hedef her iki bağlamda eksiksiz bulunmalıdır.
 Aynı kökün iki çiftte kullanılması veya yanlış bağlam üyeliği tasarım
 hatasıdır ve analizi durdurur.
@@ -159,6 +176,14 @@ Hepsinde token sayısı artar. 88 eşit tokenlı karşıtlık 24 aileden gelir.
 Token geçişleri 1→1 için 36, 1→2 için 92, 2→2 için 52'dir. Uzunluğu ve
 token sayısını aynı anda sabitleyen bir çekirdek tahmini üretilemez.
 
+Her hedef için yüzey karakter ve token sayıları, göreli iç sınırlar,
+gövde uzunluğu, açık ek sayısı ve seçili morfolojik yol birlikte raporlanır.
+Örnek kimliğiyle eşleştirilen `analyses.jsonl` içinde `selected_analysis_index`
+ile seçilen çözümlemenin `stem` alanı ve sıralı morfemleri kullanılır.
+Gövde uzunlukları çekirdekte isimlerde 2–6, fiillerde 2–5, ek kümede
+isimlerde 3–10, fiillerde 2–7 karakterdir. Gövde farkı dışlama nedeni
+olarak kullanılmaz. Onaylı çiftlerin tamamı korunur.
+
 **Gövde uzunluğu sistematik olarak değişir.** [Ek küme kayıtlarında](../data/supplementary/controlled_length_matched_supplement_v1/dataset.jsonl)
 seçilen Zeyrek çözümlemesinin yüzey gövdesi (`design.stem_char_length`)
 esas alınır. Sözlükteki mastar yazımının uzunluğu kullanılmaz. İki bağlamda
@@ -176,7 +201,7 @@ ve çoğulluk dilbilgisel bilgiyi ve anlamı değiştirebilir.
 
 ## 5. Ölçüt hiyerarşisi ve konum tanıları
 
-**Ortak kabul bekleyen öneri.** Ön bağlamı ve önceki gerçek hedef tokenlarını
+**Hilal Ay’ın onayladığı ölçüt sırası.** Ön bağlamı ve önceki gerçek hedef tokenlarını
 koşul alan dağılımı `p_j`, gerçekleşen tokenı `t_j`, hedef token sayısını
 `K` ile gösterelim. Teacher forcing altında tam girdinin j konumu için
 `logits[0, j-1, :]` kullanılır. Logaritma doğaldır. Puan seçilen token

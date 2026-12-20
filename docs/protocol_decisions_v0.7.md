@@ -4,7 +4,7 @@
 [Ortak inceleme formu](protocol_review.md) · [Bağımlılıklar](project_plan.md)
 
 Aşağıdaki kayıt, hangi konuda kimin karar verdiğini ve sonraki adım için
-hangi kanıtın eksik olduğunu gösterir. **Protokol için kaydedilmiş kabul sayısı 0/2.**
+hangi kanıtın eksik olduğunu gösterir. **Ceren’in tam metin üzerindeki nihai kararı bekleniyor.**
 
 ## Hilal Ay'ın bildirdiği kararlar
 
@@ -15,12 +15,14 @@ hangi kanıtın eksik olduğunu gösterir. **Protokol için kaydedilmiş kabul s
 | H3 | Uzunluk ve token sayısı eşleşen ayrı 2→3 tasarımı seçildi. Hilal N01–N18 ve V01–V17 çiftlerini iki bağlamıyla onayladı. 1→2 eklenmez. İç sınır eşitliği zorunlu tutulmaz. | [Toplu inceleme kararı](../data/review_batches/controlled_length_matched_supplement_v1/decision.json) ve [doğrulama](validation/length_matched_supplement_2026-12-20.json). 140/140 Hilal Ay onayı. |
 | H4 | Hilal, Experiment 002 ile ortam uyumu ve özgün toleranslar koşuluyla RTX 3060 Laptop'ı tek referans olarak tercih etti. | [Önceki profil](../experiments/experiment_002_nafie_morphology_uncertainty/metadata.json) ve [taslak §7](research_protocol_v0.7.md). Bu tercih yeni bir koşuda 4/4 geçiş sağlamaz. |
 | H5 | Öncelik anlaşılır proje raporu. Tarih baskısı ve zorunlu makale şablonu bildirilmedi. | [İş planı](project_plan.md). Konu onay kaydı paylaşılmadı. |
+| H6 | Hilal Ay ana soruyu ve RQ1–RQ4 çerçevesini onayladı. “Türkçede çekimsel morfolojik yapı karmaşıklaştıkça sabit bir dil modelinin tahmin davranışı ve belirsizliği nasıl değişmektedir?” | Hedef şaşırtıcılığı ve dağılım belirsizliği ayrı incelenir. Altı çekirdek karşıtlığı ortak sorunun alt gruplarıdır. |
+| H7 | Hilal Ay birincil ölçüt olarak word NLL'yi, tamamlayıcı olarak token başına NLL, öngörü entropisi ve hedef sırasını onayladı. | Her çekirdek karşıtlığı ve ek kümedeki iki sözcük türü ayrı tahmin edilir. Bu karar bootstrap ayarlarını veya tam belgeyi onaylamaz. |
 
 İki kümede de bekleyen örnek ve ret sıfırdır. Kararların kaynağı güncel
 `review.json` dosyalarıdır. İlk dağıtım tablosu, boş inceleme şablonu ve
 önceki `pending.csv` dosyaları güncel durum sayılmaz.
 
-## Teknik öneriler
+## H6–H7 kararlarının uygulanması (T1–T2) ve teknik öneriler (T3–T4)
 
 | No | Öneri | Bilimsel gerekçe |
 | --- | --- | --- |
@@ -33,8 +35,8 @@ hangi kanıtın eksik olduğunu gösterir. **Protokol için kaydedilmiş kabul s
 
 | No | Hilal Ay ve Ceren'in değerlendireceği konu | Durum ve beklenen kayıt |
 | --- | --- | --- |
-| K1 | Soru, sınırlı morfoloji kapsamı, sıfır ekin dışarıda kalması, pilotun konumu, ana ve ek tahmin hedefleri (T2) | Açık. İki tasarımın bilimsel kullanımı ve pilot sonrası D5 kararı. |
-| K2 | Ölçüt önceliği, entropi tanıları, eksik birimler, tabakalar, örnekleme ve yorum sınırları (T1, T3, T4) | Açık. Ana sonuçlar görülmeden kabul veya gerekçeli değişiklik. |
+| K1 | Soru, sınırlı morfoloji kapsamı, sıfır ekin dışarıda kalması, pilotun konumu, ana ve ek tahmin hedefleri (T2) | Hilal’in çerçeve kararı H6’da. Ceren’in incelemesi bekleniyor. İki tasarımın bilimsel kullanımı ve pilot sonrası D5 kararı. |
+| K2 | Ölçüt önceliği, entropi tanıları, eksik birimler, tabakalar, örnekleme ve yorum sınırları (T1, T3, T4) | Ölçüt sırası için H7 geçerli. Teknik ayrıntılar açık. Ana sonuçlar görülmeden kabul veya gerekçeli değişiklik. |
 | K3 | Tek RTX 3060 Laptop profili ve çözülemeyen RTX 4070 sapmasının ayrı tanı olarak izlenmesi (H4) | Açık. Özgün dört kontrol ve toleranslar korunur. |
 | K4 | Aynı protokol metni üzerinde nihai iki karar | Açık. [İnceleme kaydında](protocol_review.md) sürüm, belge özeti, gerçek karar ve saat dilimli zaman. |
 | K5 | Çekirdek ve ek küme için ayrı dondurma kararları | İkisi de bekliyor. K4 sonrasında her biri kendi girdi manifestiyle kaydedilir. |
