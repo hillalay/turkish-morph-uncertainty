@@ -178,12 +178,13 @@ eşittir; altı tekrarlanan prefix grubunda ilk entropy tam eşleşmiştir.
 
 ## Kalan işler ve iki kişilik çalışma düzeni
 
-**İP3 teknik hazırlığı:** [240 adaylık kontrollü ana veri](docs/controlled_main_dataset.md)
-üretildi: 30 kök ailesi, 60 grup ve 180 karşıtlık. Gerçek Zeyrek analizleri ve
-tokenizer hizalaması doğrulandı; v2 şema, grup manifesti ve inceleme CSV'si hazır.
-**0 onaylı / 240 inceleme bekliyor**; ana deney yapılmadı ve veri dondurulmadı.
-İP3 hazırlığı aşamasında **179/179 test** geçti, atlanan yok.
-[Tekrar üretim kaydı](docs/validation/controlled_dataset_2026-12-19.json).
+[Güncel kontrollü veri](docs/controlled_main_dataset.md) 30 kök ailesi,
+60 grup ve 180 karşıtlık içerir. **240 adayın 228'i onaylı, 12'si bekliyor,
+0 ret.** Ceren'in sev düzeltmesi sonrası değişmeyen kararları korundu.
+Dükkân ailesinin sekiz ve köyün ikinci bağlamının dört kaydı yeniden
+incelenecek. Veri dondurulmadı, ana deney yapılmadı.
+[Denetim ve kalan işler](docs/controlled_revision_audit.md) ·
+[Doğrulama kaydı](docs/validation/controlled_revision_2026-12-20.json)
 
 **İP4 kod hazırlığı:** [Kontrollü deney çalıştırıcısı](docs/controlled_experiment.md)
 eklendi. Gerçek çıkarım öncesinde incelemeleri, protokolü ve sabit veri
@@ -195,20 +196,16 @@ hazırlık komutu kalan kararları model yüklemeden gösterir:
 .venv/Scripts/python.exe -B scripts/run_controlled_experiment.py
 ```
 
-**Paylaşılan inceleme ve analiz:** İsteğiniz üzerine adaylar Ceren ve Hilal'e
-120'şer kayıt olarak ayrıldı; aynı kökün sekiz örneği bölünmedi.
-[Ceren'in tablosu](data/review_batches/controlled_v2_shared/ceren.csv),
-[Hilal'in tablosu](data/review_batches/controlled_v2_shared/hilal.csv) ve
-[cümleleri birlikte gösteren inceleme paketi](data/review_batches/controlled_v2_shared/review_packet.md)
-hazır. AI ön incelemesinde 24 kayda doğallık notu eklendi; insan onayı üretilmedi.
-Çift farkları, kök düzeyinde bootstrap ve ana grafiklerin kodu da hazırdır.
-[Kullanım ve yöntem](docs/paired_analysis_and_shared_review.md).
-Güncel takım **215/215 test** geçti, hata ve atlanan yok.
-[Yeni doğrulama kaydı](docs/validation/paired_analysis_shared_review_2026-12-19.json).
+Her örnekte bir gerçek insan incelemesi yeterlidir. Eski 120+120 ataması
+yürürlükten kalktı. Hilal için ikinci bir toplu inceleme gerekmiyor.
+Değişen veya tartışmalı cümleler birlikte değerlendirilecek.
+[12 cümleyi inceleyin](data/review_batches/controlled_v2_dukkan_koy_revision/review_packet.md)
+ve [kısmi karar aktarımı ile çift analizi](docs/paired_analysis_and_shared_review.md)
+adımlarını izleyin. Veri onayı, iki araştırmacının protokol kabulünden ayrıdır.
 
 V0.6 taslağı word NLL'yi ana ölçüt; entropy, token başına NLL ve rank'i
-tamamlayıcı olarak önerir. Kapsam ve entropy araştırması korunur. Varsayılan
-ana ölçüm GPU'su eski pilotla eşleşen RTX 3060 Laptop'tır. RTX 4070'nin gerçek
+tamamlayıcı olarak önerir. Kapsam ve entropy araştırması korunur. Ana ölçüm için
+eski pilotla eşleşen RTX 3060 Laptop öneriliyor. RTX 4070'nin gerçek
 19 Aralık tekrarında eski referanslar 0/4 geçti; eski tolerans genişletilmedi.
 
 Kalan çalışma beş iş paketiyle izlenir. Tamamlanmış Hilal çalışmalarını yeniden
@@ -223,16 +220,10 @@ Her pakette birden fazla alt görev, çıktı ve kabul koşulu bulunur. GitHub i
 | [İP4 — Ana deney ve istatistiksel analiz](https://github.com/hillalay/turkish-morph-uncertainty/issues/6) | Doğrulanmış ana deney, tekrar üretilebilir tablo/grafikler ve sınırlılık incelemesi | İP2 ve İP3 |
 | [İP5 — Akademik makale ve final teslim paketi](https://github.com/hillalay/turkish-morph-uncertainty/issues/7) | Güncel hedef: bulgularla tamamlanmış proje raporu, kaynakça ve tekrar üretim kılavuzu; makale biçimi isteğe bağlı | Sonuç bölümleri ve kapanış için İP4 |
 
-İki kişi için paralel çalışma: İP1 sonrasında bir çalışma hattı İP2'nin model
-ölçümünü geliştirirken diğeri İP3'ün veri taslaklarını ve kaynak/yöntem yazımını
-ilerletebilir. İP3'ün nihai veri sürümü İP2 pilotu değerlendirilmeden dondurulmaz.
-İP5'in giriş, ilgili çalışmalar ve yöntem bölümleri erken başlar; final bulguları
-İP4 sonrasında yazılır. Paket sorumlusu ve karşı inceleyen kişi ekipçe belirlenir.
-
-Başlangıç veri bütçesi **200–300 onaylı örnek** olarak değerlendirilecek; sayı
-pilottan sonra kök çeşitliliği, grup dengesi ve inceleme kapasitesine göre
-kesinleşecektir. Bu sayı ders şartı veya istatistiksel yeterlilik garantisi değildir.
-İkinci model ana teslim tamamlandıktan sonra ele alınabilecek bir genişletmedir.
+İP2 pilotunun değerlendirilmesi ve İP3 incelemesi tamamlandığında nihai
+sürüm kararı verilebilir. Başlangıç bütçesi 200–300 örnekti. 240 aday
+istatistiksel yeterlilik garantisi sağlamaz. İP5'in giriş, ilgili çalışmalar
+ve yöntem taslağı hazır. Sonuçlar İP4 sonrasında yazılacak.
 
 Ayrıntılı alt görevler ve kabul koşulları [proje iş planındadır](docs/project_plan.md).
 Kullanıcı tarih baskısı olmadığını belirtti; çalışma kabul koşullarına göre ilerler.
@@ -334,15 +325,16 @@ eklenmez. Arayüz, araştırma sorusunu veya ölçüm doğruluğunu tek başına
 | `scripts/` | Veri/deney komutları, çalışan betimsel analiz, korelasyon ve grafik üretimi |
 | `data/pilot/` | Pilot veri, ham analizler ve insan onayları |
 | `data/design/` | Kontrollü ana veri adaylarının kök, biçim ve bağlam planı |
-| `data/main/controlled_v2_draft/` | 240 aday, gruplar, gerçek analizler ve bekleyen insan incelemesi |
-| `data/review_batches/controlled_v2_shared/` | 120+120 insan incelemesi, atamalar, cümle paketi ve AI dikkat notları |
+| `data/main/controlled_v2_dukkan_koy_revision/` | Güncel aday, gruplar, gerçek analizler ve inceleme manifesti |
+| `data/review_batches/controlled_v2_dukkan_koy_revision/` | 12 kayıtlık karar tablosu ve inceleme paketi |
+| `data/review_batches/controlled_v2_shared/` | Tarihsel 120+120 ataması ve Ceren'in birleşik kararları |
 | `data/schema/` | Veri ve model sonuç şemaları |
 | `experiments/experiment_001_nafie_morphology/` | İlk 40 örneklik baseline'ın sonuçları, metadata'sı ve raporu |
 | `experiments/experiment_002_nafie_morphology_uncertainty/` | Aynı 40 kayıtta v3 NLL, entropy ve rank pilotu |
 | `results/analysis/experiment_002_nafie_morphology_uncertainty/` | Doğrulama, istatistikler, 11 grafik ve bilimsel pilot raporu |
 | `tests/` | Mevcut otomatik kontroller |
 | `docs/` | Veri sözleşmesi, yöntem ayrıntıları ve [iş planı](docs/project_plan.md) |
-| `configs/` | Model/deney yapılandırmaları için ayrılmış, mevcut iki YAML dosyası boş |
+| `configs/` | Kontrollü deney için taslak JSON ayarları, iki boş YAML dosyası |
 
 Final proje raporu; giriş, ilgili çalışmalar, veri ve yöntem, deneyler, bulgular,
 tartışma, sınırlılıklar, sonuç ve kaynakça bölümlerini içerecektir. Şu anki README

@@ -1,9 +1,10 @@
 # Kontrollü ana deney çalıştırıcısı — İP4 hazırlığı
 
-19 Aralık 2026; [#6](https://github.com/hillalay/turkish-morph-uncertainty/issues/6).
-#11 ve #12 main'e birleştirildi. Bu aşama, incelenecek 240 v2 adayı ana ölçüm
-hattına bağlayan kodu hazırlar. **Gerçek ana deney çalıştırılmadı.** Mevcut veri
-hâlâ 0 onaylı / 240 inceleme bekliyor durumundadır.
+20 Aralık 2026 · [#6](https://github.com/hillalay/turkish-morph-uncertainty/issues/6)
+
+Taslak config [güncel 240 adaya](controlled_main_dataset.md) bağlı.
+**228 onay, 12 bekleyen kayıt, 0 ret.** Gerçek ana deney çalıştırılmadı.
+Örnek başına bir gerçek insan kararı yeterli. İki protokol kararı ayrıca gerekiyor.
 
 ## Hazır olan kod
 
@@ -95,7 +96,7 @@ değiştirmez; tasarımla bağlantıyı tam v2 kayıt hash'i sağlar.
 
 ## Doğrulama ve kalan kapsam
 
-**196 test başarılı; hata/atlama yok.** Yeni 17 test, taslak girdide modelin
+**19 Aralık çalıştırıcı sürümünde 196 test geçti.** Yeni 17 test, taslak girdide modelin
 yüklenmemesi ve dizin oluşmaması, inceleme/manifest bağları, runtime tokenizer
 eşitliği, v3 sonuç ve CSV bütünlüğü, eski referans başarısızlığında ana
 çıkarımın başlamaması, örnek hatası, kesinti, CPU reddi ve girdi değişimini kapsar.
@@ -103,8 +104,8 @@ eşitliği, v3 sonuç ve CSV bütünlüğü, eski referans başarısızlığınd
 Çıkarım akışının testleri **sentetik CPU modeli** ve açıkça sahte test kararları
 kullanır; proje verisine insan onayı yazmaz. Test fixture'ındaki başarılı
 referans karşılaştırması gerçek RTX 4070 referans kabulü değildir. Gerçek
-hazırlık kontrolü 240 bekleyen incelemeyi ve eksik protokol/hesaplama kararlarını
-göstermiştir. [Makine kaydı](validation/controlled_experiment_2026-12-19.json).
+hazırlık kontrolü için [ilk taslağın](validation/controlled_experiment_2026-12-19.json)
+ve [güncel adayın](validation/controlled_revision_2026-12-20.json) kayıtları ayrıdır.
 
 Ana sonuç ölçümü, kontrol alt kümesinin gerçek tekrarı, kök düzeyinde bağımlılığı
 gözeten analiz/belirsizlik aralıkları ve ana deney grafikleri henüz yapılmadı.

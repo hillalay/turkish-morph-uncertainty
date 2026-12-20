@@ -1,57 +1,37 @@
-# Paylaşılan inceleme ve çift analizi
+# İnsan incelemesi ve çift analizi
 
-19 Aralık 2026. PR #13 main'e birleştirildi. Kullanıcı, kalan 240 adayın insan
-incelemesini Ceren ve Hilal'in paylaşacağını belirtti. **Bu iş bölümü onay
-verildiği anlamına gelmez: 0 onaylı, 240 bekleyen kayıt vardır.**
+20 Aralık 2026 · **228 onay, 12 bekleyen kayıt, 0 ret**.
+Her örnek için bir gerçek insan incelemesi yeterli. Ceren'in 240 kararı ve
+sev düzeltmesi esas alındı. Hilal'in ikinci bir 120 kayıtlık grubu taraması
+gerekmiyor. Değişen veya tartışmalı örnekleri birlikte çözün. Bu kararlar
+iki ayrı araştırmacının protokol v0.6 kabulü yerine geçmez.
 
-## Her kişiye 120 kayıt
+[Eski 120+120 dağılımı](../data/review_batches/controlled_v2_shared/assignment.json)
+ve iki kişiye ayrılan tablolar tarihsel kayıttır. Güncel iş akışında
+[12 cümlelik paket](../data/review_batches/controlled_v2_dukkan_koy_revision/review_packet.md)
+ve [kısmi tablo](../data/review_batches/controlled_v2_dukkan_koy_revision/pending.csv) kullanılır.
+İki dükkân grubu ve ikinci köy grubunda dört biçimi birlikte değerlendirin.
+Yüzey, açık ek sayısı, seçili analiz ve alternatifleri, bağlamın doğallığını
+ve karşılaştırılabilirliği kontrol edin. Devam metni yalnız inceleme içindir.
 
-[İnceleme paketi](../data/review_batches/controlled_v2_shared/review_packet.md)
-30 kökün her birinde sekiz cümleyi, seçili morfem yolunu, alternatif analiz
-sayısını ve hedef token sayısını bir arada gösterir. Cümle devamı yalnız
-incelemeye yardımcıdır; ölçüm girdisine eklenmez.
-
-| Kişi | Kök ailesi | İsim / fiil kaydı | Karar tablosu |
-| --- | ---: | ---: | --- |
-| Ceren | 15 | 64 / 56 | [ceren.csv](../data/review_batches/controlled_v2_shared/ceren.csv) |
-| Hilal Ay | 15 | 56 / 64 | [hilal.csv](../data/review_batches/controlled_v2_shared/hilal.csv) |
-
-Bir kökün iki bağlamdaki dört biçimi aynı kişidedir. Bölümleme birbirini
-tekrarlamaz; iki tablo birlikte 240 kaydın tamamını kapsar. Kişi ataması
-`assignment.json` içindedir; CSV'de inceleyen adı/tarihi otomatik doldurulmaz.
-
-AI ön incelemesinde **24 kayıt** için dikkat notu hazırlandı: kamusal mekân
-köklerindeki iyelikli biçimlerin bağlamda sahiplik/aidiyet doğallığı ve `sev`
-kökünün ikinci bağlamındaki “şehirle ilk karşılaşma” ifadesi. Bunlar kesin hata
-veya otomatik dışlama değildir. Diğer 216 kayıtta özel not olmaması da insan
-incelemesinin tamamlandığı anlamına gelmez. Alternatiflerin teknik korunması
-ile bağlamsal seçimin doğruluğu ayrı kontrol edilir. Henüz veri değiştirilmedi.
-
-Tabloların kopyalarında yalnız `status`, `reviewer`, `reviewed_at`, `notes`
-hücreleri doldurulur. Dosyayı UTF-8, virgül ayraçlı CSV olarak koruyun.
-Onay/ret gerçek inceleyen ve saat dilimli tarih gerektirir;
-ret gerekçesi yazılır. Sütunlar, kimlik, metin ve hash hücreleri korunur.
+Kopyada yalnız `status`, `reviewer`, `reviewed_at`, `notes` alanlarını değiştirin.
+Onay veya ret için gerçek ad ve saat dilimli ISO 8601 tarih gerekir. Ret
+gerekçesini notlara yazın. Bekleyen satırda ad ve tarih boş kalır. Dosyayı
+virgülle ayrılmış UTF-8 CSV olarak saklayın.
 
 ```powershell
-Copy-Item data/review_batches/controlled_v2_shared/ceren.csv .cache/ceren_decisions.csv
-Copy-Item data/review_batches/controlled_v2_shared/hilal.csv .cache/hilal_decisions.csv
-# Her kişi kendi kopyasında gerçek kararlarını doldurduktan sonra:
-.venv/Scripts/python.exe -B scripts/shared_controlled_review.py merge --csv .cache/ceren_decisions.csv
-.venv/Scripts/python.exe -B scripts/shared_controlled_review.py merge --csv .cache/hilal_decisions.csv
+$plan = 'data/design/controlled_main_plan.dukkan_koy_revision.v1.json'
+$data = 'data/main/controlled_v2_dukkan_koy_revision'
+Copy-Item data/review_batches/controlled_v2_dukkan_koy_revision/pending.csv .cache/revision_decisions.csv
+# Yalnız gerçek kararlar kaydedildikten sonra çalıştırın.
+.venv/Scripts/python.exe -B scripts/shared_controlled_review.py --plan $plan --dataset-dir $data merge --csv .cache/revision_decisions.csv
+.venv/Scripts/python.exe -B scripts/build_controlled_dataset.py --plan $plan --output-dir $data --check --require-reviewed
 ```
 
-Eksik diğer kişi satırları mevcut gerçek kararlarıyla korunur. Bir kararın
-sessizce silinmesi/değişmesi, eski içerik hash'i ve yabancı/yinelenen kimlikler
-reddedilir. Kopya hâlâ boşsa içe aktarma hiçbir onay üretmez. İnsan kararları
-`data/main/controlled_v2_draft/review.json` dosyasına atomik yazılır.
-Kaydedilen onay değiştirilmek istenirse önceki açık karar korunarak inceleme
-kaydı ayrıca düzeltilmelidir; eski boş tablo bunun üzerine yazılamaz.
-
-Teknik tekrar üretim:
-
-```powershell
-.venv/Scripts/python.exe -B scripts/shared_controlled_review.py prepare --check
-```
+Kısmi içe aktarma diğer kararları korur ve `review.json` dosyasını atomik
+günceller. Önceki kararı değiştiren, içerik veya hash uyuşmazlığı içeren,
+yabancı veya yinelenen satırlar reddedilir. Bekleyen ya da reddedilen kayıt
+varsa son kontrol durur. Metin düzeltmesi için yeni sürüm ve yeni inceleme gerekir.
 
 ## Metrik ve donanım önerisi
 
@@ -64,8 +44,8 @@ başlığı veya entropy analizini kaldırmaz; ölçütlerin yanıt verdiği sor
 ayırır. Öneri pilot tanılarından sonra, ana sonuçlar görülmeden yazıldı.
 Ekip protokol kabulü hâlâ `draft` durumundadır; iki kişi adına kabul yazılmadı.
 
-Varsayılan ana deney GPU'su, Experiment 002'nin 40/40 eski NLL eşleşmesini
-sağladığı **RTX 3060 Laptop GPU** olarak seçildi. 19 Aralık'ta onaylı pilot
+Teknik taslakta ana deney GPU'su, Experiment 002'nin 40/40 eski NLL eşleşmesini
+sağladığı **RTX 3060 Laptop GPU** olarak önerildi. 19 Aralık'ta onaylı pilot
 RTX 4070'de gerçek modelle yeniden denendi: ilk dört ölçüm başarılı fakat
 referans karşılaştırması 0/4; kalan 36 örnek denenmedi. En büyük mutlak fark
 yaklaşık 0,002621 nat. Eski tolerans ve değerler korunuyor. Bu yeni kayıt
@@ -116,9 +96,9 @@ Analiz, ortak inceleme ve sıkılaştırılan sonuç-tokenizasyon kontrolleri te
 edildi. Test ölçümleri sentetiktir; 240 adayda yeni NLL/entropy sonucu üretilmedi.
 Eski 40 örnek ve iki yayımlanmış pilot deneyi değişmedi.
 
-**215 test başarılı; 0 hata/atlama.** Gerçek CLI ile paket yeniden üretimi,
+**19 Aralık tarihli ilk taslak kontrolünde 215 test geçti.** Gerçek CLI ile paket yeniden üretimi,
 taslak deney hazırlığı ve kopya veri üzerinde boş kısmi CSV içe aktarması
-doğrulandı; 240 bekleyen karar değişmedi. 19 Aralık GPU tekrarının ilk dört
+doğrulandı. O tarihteki boş manifest korundu. 19 Aralık GPU tekrarının ilk dört
 NLL alanı 13 Aralık yerel tekrarındaki dört kayıtla tam eşleşti; ikisi de eski
 RTX 3060 referans toleransını geçemedi. Kök neden hâlâ açık.
 [Makine kaydı](validation/paired_analysis_shared_review_2026-12-19.json).

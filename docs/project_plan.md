@@ -1,14 +1,16 @@
 # Proje iş planı — başlangıç kontrolünden final teslimine
 
-Güncelleme: 19 Aralık 2026. İP1’in yazılı protokol/literatür taslağı hazır;
+20 Aralık 2026 güncellemesi. İP1’in yazılı protokol/literatür taslağı hazır;
 ekip incelemesi açık. Hilal’in v3 entropy/rank hattı, 40/40 örneklik Experiment
 002 ve keşifsel analizleri main’e alındı. C1–C5 ve D1–D4 uygulandı; D5 ana veri
 tasarımı kararı bekliyor. RTX 4070 sapması A4 kapsamında açık; RTX 3060’da
 Experiment 002’nin NLL değerleri eski 40 kaydın tamamıyla birebir eşleşiyor.
 
-İP3'te 240 adayın v2 sözleşmesi, 60 grubu, 180 karşıtlığı, gerçek morfoloji/
-tokenizer doğrulaması ve insan inceleme araçları hazırlandı. 179 test geçti;
-240 kaydın insan incelemesi ve nihai veri dondurma kararı bekliyor.
+İP3'te 30 kök, 60 grup ve 180 karşıtlık içeren yeni aday teknik kontrollerden geçti.
+Ceren'in 228 onayı korundu, 12 değişen kayıt bekliyor, 0 ret var.
+Örnek başına bir gerçek insan incelemesi yeterli. Eski 120+120 bölüşümü
+kaldırıldı. Değişen ve tartışmalı cümleler birlikte çözülecek.
+[Denetim ve kalan kararlar](controlled_revision_audit.md).
 
 Ekip: Hilal Ay ve Ceren (`cerentolunay`), iki kişi. Bu ortak planlama aşamasından
 önce repoda bulunan çalışmaların tamamı Hilal Ay'a aittir. Aşağıdaki başlangıç
@@ -146,13 +148,10 @@ Sonraki ayrı tanıda iki Python sürecinde 40'ar kayıt ölçüldü. Yerel sonu
 - [x] B2. Türkçe morfoloji, subword tokenizasyonu ve dil modeli belirsizliği üzerine
   ilgili birincil kaynakları tara. Başlangıç hedefi 6–10 kaynak; her biri için
   bağlantı, yöntem, temel bulgu ve bu çalışmayla ilişkisini kaydet.
-- [x] B3. Ana ölçütü hedef tokenları boyunca **ortalama predictive entropy** olarak
-  tanımla; token entropy dizisini de sakla. Word NLL ve token başına NLL yardımcı
-  ölçütlerdir. Bu özet, sözcüğün bütün olası biçimlerinin entropisi değildir.
-
-  Bu, ilk pilot taslağındaki önceliktir. V0.6 teknik önerisi ortak-prefix entropy
-  sınırı nedeniyle word NLL'yi ana; entropy, token başına NLL ve rank'i
-  tamamlayıcı yapar. Ekip incelemesi ve kabul kaydı hâlâ bekleniyor.
+- [x] B3. Pilotun ortalama predictive entropy ölçütünü ve token dizisini kaydet.
+  Ortak prefix ilk-token dağılımını sabitler. V0.6 taslağı word NLL'yi ana,
+  entropy, token başına NLL ve rank'i tamamlayıcı ölçüt olarak öneriyor.
+  İki araştırmacının protokol kabulü bekleniyor.
 - [x] B4. Baştaki boşluğun dahil olduğu ölçüm aralığını ve ilk tokenın anlamını
   protokole yaz. Entropy, teacher forcing altında ziyaret edilen konumlardaki
   sonraki-token dağılımlarından hesaplanır.
@@ -169,7 +168,7 @@ Sonraki ayrı tanıda iki Python sürecinde 40'ar kayıt ölçüldü. Yerel sonu
 19 Aralık güncellemesi: B2 başlangıç taraması 10 birincil kaynağı kapsar;
 iddialarda kullanılan eksik Arnett/Bergen §5–6 ve Başar/Bisazza §4–6 yöntem
 bölümleri okundu. B3–B8’in yazılı teknik tasarımı
-[protokol v0.5](research_protocol.md) içindedir. İşaretler bu tanımların yazıldığını
+[protokol v0.6](research_protocol.md) içindedir. İşaretler bu tanımların yazıldığını
 gösterir; iki ekip üyesinin protokol kabulü veya uygulamanın tamamlandığı anlamına
 gelmez. B1 için tarih baskısı ve zorunlu şablon olmadığı kaydedildi; konu onay
 kaydı paylaşılmadı. **B aşaması ortak inceleme bitmeden kapanmaz.**
@@ -250,7 +249,7 @@ kayıtlar ana deneyin onaylı veri setine girmez.
 [V2 aday veri belgesi](controlled_main_dataset.md): 15 isim + 15 fiil kökü,
 her birinde 4 biçim × 2 bağlam; 240 adayın tamamı teknik kontrollerden geçti.
 E2 işareti bütçenin değerlendirilmesini gösterir; 240 onaylı kayıt olduğunu
-göstermez. E3'ün hücre dengesi hazır, dilbilgisel/anlamsal insan değerlendirmesi
+göstermez. E3'ün hücre dengesi hazır. 12 kayıt için insan değerlendirmesi
 bekliyor. E5–E6 tamamlanmadan İP3 kapatılmaz.
 
 ### F — Ana deneyi çalıştır
@@ -258,7 +257,7 @@ bekliyor. E5–E6 tamamlanmadan İP3 kapatılmaz.
 Kod hazırlığı: [kontrollü deney çalıştırıcısı](controlled_experiment.md),
 çalıştırma config'i, veri/protokol kontrolü, dondurulmuş manifest bağı,
 eski dört referans kontrolü ve kalıcı sonuç doğrulaması uygulandı. **196 test
-geçti**; test çıkarımları sentetiktir. Gerçek hazırlıkta 240 veri incelemesi ve
+geçti**; test çıkarımları sentetiktir. Gerçek hazırlıkta 12 veri incelemesi ve
 protokol/hesaplama kararları bekliyor. Bu yüzden aşağıdaki gerçek deney
 görevleri tamamlandı işaretlenmez.
 
@@ -279,7 +278,7 @@ Kod hazırlığı: `analyze_controlled_pairs.py`, sabit girdileri ve ölçüm
 çıktılarını doğrulayıp çift farkları, kök düzeyinde özet/bootstrap, token
 tabakaları ve PNG/SVG figürleri üretir. Eksik aileler açıkça listelenir; tek
 ailede popülasyon aralığı verilmez. Gerçek ana ölçüm olmadığı için aşağıdaki
-sonuç görevleri kapatılmaz. [Yöntem ve paylaşılmış inceleme](paired_analysis_and_shared_review.md).
+sonuç görevleri kapatılmaz. [Yöntem ve insan incelemesi](paired_analysis_and_shared_review.md).
 
 - [ ] G1. POS, ek sayısı, kök ve token sayısı grupları için örnek sayıları,
   dağılımlar ve hizalama başarı oranlarını raporla.
@@ -362,16 +361,16 @@ korunur, yeni onaylar yalnız gerçek incelemeyle kaydedilir.
 | Alan | Güncel değer |
 | --- | --- |
 | Aktif aşama | B/D5 protokol ve E3/E5 aday veri insan incelemesi |
-| İlk görev | Hazır 240 adayı incele; uygunsuz bağlamları düzelt, protokol/metrik ve hesaplama profili kararlarını kaydet |
+| İlk görev | Değişen 12 adayı birlikte incele, protokol/metrik ve hesaplama profili kararlarını kaydet |
 | Takvim | Kullanıcıya göre tarih baskısı yok; kesin gün kaydedilmedi |
 | Grup üyeleri / iş dağılımı | Hilal Ay ve Ceren (`cerentolunay`); paket atamaları ekipçe belirlenecek |
 | Konu onayı / makale şablonu | Onay kaydı paylaşılmadı; zorunlu makale biçimi/şablonu yok |
-| Ana veri büyüklüğü | 240 teknik aday hazır; nihai onaylı sayı insan incelemesinden sonra kesinleşecek |
+| Ana veri büyüklüğü | 240 teknik aday, 228 onay, 12 bekleyen kayıt, 0 ret |
 | Tamamlanan yeni aşama | C1–C5, D1–D4: v3 ölçüm hattı, 40/40 entropy pilotu, keşifsel analiz ve 11 grafik |
 
 Yerel ilerleme: [başlangıç doğrulaması](baseline_check.md),
 [10 kaynaklık literatür değerlendirmesi](literature_review.md),
-[protokol v0.5](research_protocol.md) ve [proje raporu taslağı](../paper/outline.md).
+[protokol v0.6](research_protocol.md) ve [proje raporu taslağı](../paper/outline.md).
 Kullanılan iddialar için hedefli yöntem okumaları tamamlandı. Protokolün ekip
 kabulü bekleniyor; yazılı taslak B aşamasının kapandığı anlamına gelmez.
 
@@ -382,7 +381,7 @@ kabulü bekleniyor; yazılı taslak B aşamasının kapandığı anlamına gelme
 | Ortam, GPU ve mevcut testler | Kontrol edildi | [19 Aralık bütünleştirme kaydı](integration_check_2026-12-19.md); tarihsel 123 test kaydı ayrıca korunuyor |
 | Veri, insan onayları ve baseline | Kısmi | 40 arşiv kaydı geçerli; ayrı tanıda yerel 40/40 eşleşti, arşiv toleransında 0/40 |
 | Başlangıç literatürü | İlk kapsam ve hedefli ek okumalar tamamlandı | 10 kaynak, yöntem bölümleri ve yakın Türkçe çalışma; ekip değerlendirmesi bekliyor |
-| Soru ve metrik tanımları | Yazıldı, incelemede | v0.5; entropy/rank v3 ile kodlandı ve pilotta çalıştırıldı |
+| Soru ve metrik tanımları | Yazıldı, incelemede | v0.6; entropy/rank v3 ile kodlandı ve pilotta çalıştırıldı |
 | İlk-token ve tek/çok token yorumu | Yazıldı, incelemede | Matematiksel eşitlik ve sayısal kontrol ayrıldı |
 | Kök/bağlam grupları ve kontrol değişkenleri | Yazıldı, incelemede | Çift kuralları ve örnekler; 240 kayıt yalnız tasarım adayı |
 | Sıfır ek, dışlama ve bağımlı gözlem analizi | Yazıldı, incelemede | Sıfır ek kapsam dışı; kök düzeyinde özet ve bootstrap önerisi |

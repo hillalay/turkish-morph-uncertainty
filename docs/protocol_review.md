@@ -1,6 +1,6 @@
 # Protokol v0.6 inceleme kaydı
 
-Güncelleme: 19 Aralık 2026. Kapsam: [İP1 / #3](https://github.com/hillalay/turkish-morph-uncertainty/issues/3).
+20 Aralık 2026 güncellemesi. Kapsam: [İP1 / #3](https://github.com/hillalay/turkish-morph-uncertainty/issues/3).
 Bu belge incelemeyi kolaylaştırır; aşağıdaki kararlar henüz ortak kabul değildir.
 Tam öneri [araştırma protokolündedir](research_protocol.md).
 
@@ -8,16 +8,17 @@ Tam öneri [araştırma protokolündedir](research_protocol.md).
 | --- | --- | --- |
 | Araştırma ve metrik | Teknik öneri: word NLL ana; token başına NLL, entropy ve rank tamamlayıcı; ortak prefix/konum tanıları ayrı | Entropy hedef olasılığı veya doğruluk değildir; kapsamdan çıkarılmadı. |
 | İlk pilot | Mevcut 40 onaylı kayıtla tamamlanan Experiment 002 ve metrik tanısı | 31 hedef tek tokenlı; isimlerde aynı kök/prefix çift adayı yok. Bu pilot ana araştırma sonucuna yeterli sayılmayacak. |
-| Ana veri adayı | Pilot sonrası kesinleşecek yaklaşık 240 kayıt: 30 kök × 4 biçim × 2 bağlam | Gerçek insan incelemesi ve karşıtlık dengesi gerekli; sayı zorunluluk veya güç garantisi değil. |
+| Ana veri adayı | 240 teknik aday, 30 kök × 4 biçim × 2 bağlam | Gerçek insan incelemesi ve karşıtlık dengesi gerekli; sayı zorunluluk veya güç garantisi değil. |
 | Analiz | Çift farkları; POS/karşıtlık ayrı; önce kök içinde, sonra eşit kök ağırlığı; eksik çiftli aile ilgili özette eksik sayılır | Kod hazır; bootstrap 5.000 tekrar, seed `20261213`; az kökte iddialar sınırlı. |
 | Sayısal referans | Eski arşiv ve tolerans korunacak; farkın nedeni araştırılacak | Yerelde 40/40 tekrar eşit ama arşivle 0/40 tolerans içinde. Yeni donanım referansı kabulü otomatik yapılmadı. |
 | Ders teslimi | Öncelik anlaşılır, tekrar üretilebilir proje raporu | Kullanıcıya göre tarih baskısı ve zorunlu makale şablonu yok. |
 
 ## İnsan kararları
 
-Kullanıcı 19 Aralık'ta aday incelemesini Ceren ve Hilal'in paylaşacağını belirtti.
-120+120 kayıt atandı; aynı kökün sekiz örneği bölünmedi. Bu iş bölümü protokol
-kabulü veya 240 veriye insan onayı değildir. [İnceleme paketi ve analiz yöntemi](paired_analysis_and_shared_review.md).
+Örnek başına bir gerçek insan kararı yeterli. Eski 120+120 ataması kaldırıldı.
+Ceren'in veri incelemesinden 228 onay korundu. 12 değişen kayıt birlikte
+değerlendirilecek. [Veri incelemesi](paired_analysis_and_shared_review.md)
+aşağıdaki iki **protokol** kararından ayrıdır.
 
 | İnceleyen | Durum | Karar ve tarih |
 | --- | --- | --- |

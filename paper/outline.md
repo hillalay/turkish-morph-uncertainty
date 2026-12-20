@@ -95,8 +95,9 @@ aynı kişide olumlu/olumsuz karşıtlıkları kurulur. POS başına bir/iki/ü�
 hücreler 30/60/30 kayıttır. 60 grup ve 180 yönlü karşıtlık bulunur.
 
 Gerçek Zeyrek analizleri ve sabit tokenizer hizalaması 240/240 adayda doğrulandı;
-122 hedef tek, 118 hedef iki tokenlıdır. **İnsan onayı 0/240** olduğundan bu
-sayılar veri hazırlığına aittir; ana deney bulgusu değildir. Seçili analiz,
+120 hedef tek, 120 hedef iki tokenlıdır. Örnek başına bir insan incelemesi
+yeterli kabul edildi. Ceren'in 228 onayı korundu. Dükkân ve köy gruplarında
+değişen 12 kayıt ortak değerlendirmeyi bekliyor. Bu sayılar veri hazırlığına aittir. Seçili analiz,
 bağlam uygunluğu ve grup karşılaştırılabilirliği incelemesinden sonra adaylar
 düzeltilebilir/dışlanabilir. Üç aday eski pilotla tam prefix/hedef eşleşir;
 bağımsız held-out küme iddiası kurulmaz. [Veri belgesi](../docs/controlled_main_dataset.md)

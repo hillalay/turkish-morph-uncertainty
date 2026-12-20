@@ -1,9 +1,12 @@
 # Kontrollü ana veri — v2 aday sürümü
 
-19 Aralık 2026; [İP3 / #5](https://github.com/hillalay/turkish-morph-uncertainty/issues/5).
-**240 aday, 0 insan onayı, 240 bekleyen inceleme. Veri dondurulmadı; ana deney
-yapılmadı.** Bu aşama otomatik teknik hazırlıktır. Protokolün ortak kabulü ve
-her kaydın gerçek insan incelemesi ana deney öncesinde tamamlanmalıdır.
+20 Aralık 2026 · [İP3 / #5](https://github.com/hillalay/turkish-morph-uncertainty/issues/5)
+
+**240 adayın 228'i onaylı, 12'si bekliyor, 0 ret.** Veri dondurulmadı.
+Ana deney yapılmadı. Protokol v0.6 için iki araştırmacının kabulü ayrıca gerekiyor.
+[İnceleme paketi](../data/review_batches/controlled_v2_dukkan_koy_revision/review_packet.md) ·
+[Denetim raporu](controlled_revision_audit.md) ·
+[Doğrulama kaydı](validation/controlled_revision_2026-12-20.json)
 
 Hilal Ay'ın Zeyrek adapter'ı, ek sayımı, v1 sözleşmesi ve tokenizer hizalaması
 yeniden kullanıldı. İnsan tarafından onaylı 40 örnek ve iki pilot deneyin
@@ -42,28 +45,29 @@ cümle devamıdır; **model girdisine eklenmez**. Ölçüm girdisi hâlâ `prefi
 Özellikle çoğul ve iyelikli mekânların doğallığı insan incelemesi gerektirir.
 Gerekirse uygun olmayan kök/bağlam değiştirilecek ve yeni sürüm yeniden incelenecek.
 
-122 hedef tek, 118 hedef iki tokenlıdır. Karakter uzunluğu 3–11 aralığındadır.
+120 hedef tek, 120 hedef iki tokenlıdır. Karakter uzunluğu 3–12 aralığındadır.
 Bu dağılım sonuç metriklerine göre seçilmedi; NLL/entropy hesaplanmadı. Token
 sayısı, biçim uzunluğu ve ek sayısı birlikte değişebilir. Sıklık kontrolü yoktur.
 Sıfır ek, türetim, klitik ve ek-fiil önceki kapsam uyarınca dahil edilmedi.
 
-180 karşıtlığın 38'i tek→tek, 92'si tek→iki, 50'si iki→iki tokenlıdır.
+180 karşıtlığın 36'sı tek→tek, 92'si tek→iki, 52'si iki→iki tokenlıdır.
 Tek→tek çiftlerde ortak prefix altında entropy farkı hedef morfolojisini
 ayıramaz. Bu ayrımlar analizde ayrı raporlanmalıdır; yalnız veri büyütmek bu
 metrik sınırını çözmez. Eski pilotla tam prefix/hedef eşleşen üç aday vardır:
 `main-v01-c01-f2`, `main-v01-c01-f4`, `main-v04-c01-f2`. Bu veri bağımsız bir
 held-out doğrulama kümesi değildir; pilot ve ana veri birlikte toplanarak
-örnek sayısı büyütülmez. [Makine kaydı](validation/controlled_dataset_2026-12-19.json).
+örnek sayısı büyütülmez. [İlk taslağın kaydı](validation/controlled_dataset_2026-12-19.json).
 
 ## Sürüm ve dosyalar
 
-Plan: [controlled_main_plan.v1.json](../data/design/controlled_main_plan.v1.json).
+Güncel sürüm `controlled-main-v2-dukkan-koy-revision-2026-12-20` için
+[kaynak plan](../data/design/controlled_main_plan.dukkan_koy_revision.v1.json) kullanılır.
 Kökler, dört açık hedef biçimi, bağlamlar ve inceleme devamları bu dosyadadır.
 Kaynak metinler proje için yazılmış adaylardır; dış bir metin derleminden
 aktarılmadı. Yeni bir dış veri lisansı varsayılmıyor. Zeyrek ve Nafie gibi
 bağımlılıkların kendi koşulları geçerlidir; ağırlıklar veri paketinde dağıtılmaz.
 
-[data/main/controlled_v2_draft/](../data/main/controlled_v2_draft/) içeriği:
+[data/main/controlled_v2_dukkan_koy_revision/](../data/main/controlled_v2_dukkan_koy_revision/) içeriği:
 
 | Dosya | İşlev |
 | --- | --- |
@@ -71,7 +75,7 @@ bağımlılıkların kendi koşulları geçerlidir; ağırlıklar veri paketinde
 | `groups.json` | Dört biçimin grup üyeliği; açık düşük/yüksek ekli çift kimlikleri |
 | `analyses.jsonl` | Gerçek Zeyrek analizleri, alternatifler ve seçili v1 örneğinin hash'i |
 | `review_sheet.csv` | İnsan incelemesi için aday metin, morfem yolu, token sayısı, içerik hash'i ve boş karar hücreleri |
-| `review.json` | Her tam v2 kayda ve grup manifestine bağlı insan kararları; şu anda hepsi pending |
+| `review.json` | Her tam v2 kayda ve grup manifestine bağlı insan kararları; 228 onay ve 12 bekleyen kayıt |
 | `summary.json` | Aday dağılımları ve sınırlılıklar; onaylı deney sonucu değildir |
 | `metadata.json` | Kaynak/çıktı hash'leri, bağımlılıklar, tokenizer revizyonu/backend hash'i ve ayarlar |
 
@@ -80,66 +84,56 @@ bağımlılıkların kendi koşulları geçerlidir; ağırlıklar veri paketinde
 pilot kimlikleri ve eski sonuç sürümleri değişmedi. V2 doğrulayıcı ayrıca
 morfem yolunu, kontrol edilen özellikleri, tam grup üyeliğini, çift yönlerini,
 gerçek prefix token ID eşitliğini ve hizalama aralıklarını kontrol eder.
-Eski deney betiğine v2 zarf doğrudan verilmez; #6 kapsamında yalnız `sample`
-alanları ölçüme yansıtılırken v2 tasarım kimliği ve hash'leri deney metadata'sına
-ayrıca bağlanmalıdır.
+Kontrollü çalıştırıcı ölçümde yalnız `sample` kullanır ve çıktıyı tam v2 kayıt
+hash'ine bağlar.
+
+## Kararların sürümler arasında taşınması
+
+1. [İlk taslak](../data/main/controlled_v2_draft/) için Ceren'in
+   [birleşik tablosunda](../data/review_batches/controlled_v2_shared/birlesik.csv)
+   233 onay, 7 ret vardı. İlk boş manifest tarihsel haliyle korundu.
+2. [Sev düzeltmesinde](../data/main/controlled_v2_sev_revision/) 236 değişmeyen
+   karar ve Ceren'in dört yeni onayı ile 237 onay, 3 ret oluştu.
+   `Deneyince bu oyunu ` ve `İlk karşılaşmada bu şehri ` bağlamlarında
+   sevdi, sevdim, sevmedi, sevmedim ve kararları korundu.
+3. Sokak ailesinin (`main-n05`) yerine `main-n16` geldi. Zeyrek'in sözlük
+   lemması **dükkân**, yüzey gövdesi **dükkan**. `dükkana`, `dükkanlara`,
+   `dükkanıma` ve `dükkanlarıma` biçimlerinde iki özgün bağlam da korundu.
+   Köyün ikinci bağlamında yalnız inceleme devamı değişti. Paylaşılan şablonun
+   diğer kullanımları etkilenmesin diye yeni kimlik `noun-koy-direction-02` verildi.
+   Son cümle **Bir süre sonra köylerime gittim.** Dört girdinin prefix, hedef
+   ve token kimlikleri aynı kaldı. Her iki ailede ek sayıları sırasıyla 1, 2, 2, 3.
+
+[Geçiş aracı](../scripts/revise_controlled_dataset.py) kaynak paketi yeniden
+doğrular ve Ceren'in karar CSV'siyle manifestin eşleşmesini zorunlu tutar.
+Sürüm değişikliği bütün tam kayıt hash'lerini değiştirir. Araç yalnız
+`dataset_version` alanını yeni değerle eşitleyerek tam kayıt hash'ini karşılaştırır.
+Örnek kimliği ve ait olduğu grubun üyeleri, bağlam kimliği ve karşıtlıkları da
+eşleşirse durum, ad, tarih ve not aynen taşınır. Yeni manifest güncel kayıt
+hash'lerine ve tüm grupların kanonik hash'ine bağlıdır. Değişen 9 onay ve
+3 ret yerine 12 boş karar oluştu. `review_sheet.csv` her zaman boş şablondur.
+Güncel kararlar için `review.json` kullanılır.
 
 ## Tekrar üretim ve inceleme
 
-Kullanıcı incelemeyi iki kişinin paylaşacağını belirtti. Aynı kökü bölmeyen
-120+120 hazır tablolar ve kısmi kararları birleştirme komutları
-[paylaşılan inceleme kılavuzundadır](paired_analysis_and_shared_review.md).
-Özgün inceleme manifesti ve bu sayfadaki tam tablo yöntemi korunur.
-
-Kurulu morfoloji/Transformers ortamı ve önbellekte sabit Nafie tokenizer'ı
-gereklidir. Model ağırlıkları yüklenmez; CUDA çıkarımı yapılmaz.
+Sabit tokenizer önbelleği ve metadata'daki paket sürümleri gerekir.
+Aşağıdaki ilk kontrol salt okunurdur. İkinci komut ilk geçişi iki yeni
+dizinde tekrarlar. Var olan dizinler kullanılamaz. Model ağırlıkları yüklenmez.
 
 ```powershell
 $env:HF_HUB_OFFLINE = '1'
 $env:TRANSFORMERS_OFFLINE = '1'
-.venv/Scripts/python.exe -B scripts/build_controlled_dataset.py --check
+$plan = 'data/design/controlled_main_plan.dukkan_koy_revision.v1.json'
+$data = 'data/main/controlled_v2_dukkan_koy_revision'
+.venv/Scripts/python.exe -B scripts/build_controlled_dataset.py --plan $plan --output-dir $data --check
+.venv/Scripts/python.exe -B scripts/revise_controlled_dataset.py --plan $plan --output-dir .cache/rebuild/data --packet-dir .cache/rebuild/packet
 ```
 
-Bu komut gerçek analizleri ve tokenizer çıktılarını yeniden üretir; kayıtlı
-dosyalarla bayt düzeyinde karşılaştırır ve mevcut inceleme manifestini denetler.
-Salt okunurdur. Yeni bir taslak üretmek için yeni dizin kullanılır:
-
-```powershell
-.venv/Scripts/python.exe -B scripts/build_controlled_dataset.py --output-dir .cache/controlled_candidate_check
-```
-
-Var olan dizine üretim reddedilir. İnsan kararları yeniden üretim sırasında
-sıfırlanmaz. Yeni veri/bağlam veya karşıtlık değişikliği yeni içerik ve inceleme
-gerektirir. Yayımlanmış içeriği değiştirirken yeni veri sürümü ve ilgili
-kök/bağlam kimlikleri kullanılmalı; eski kimlik farklı içerikle tekrar
-yayımlanmamalıdır. Kaynak hash politikası UTF-8 LF normalizasyonudur; veri çıktı
-hash'leri **gerçek dosya baytlarını** kullanır. `.gitattributes` yeni veri
-dosyalarının LF kalmasını sağlar. Eski deney manifestleri değiştirilmez.
-
-İnceleyen kişi `review_sheet.csv` dosyasının bir **kopyasında** şu dört sütunu
-doldurur: `status`, `reviewer`, `reviewed_at`, `notes`. Diğer hücreler korunur.
-`status` yalnız `pending`, `approved`, `rejected` olabilir. Onay/ret için gerçek
-inceleyen adı ve saat dilimi içeren ISO tarih gerekir; örnek tarih biçimi
-`2026-12-19T16:30:00+03:00`. Bu örnek bir inceleme yapılmış olduğu anlamına gelmez.
-Ret gerekçesi `notes` alanına yazılır. Bekleyen kayıtta ad/tarih boş kalır.
-
-Her kayıtta kontrol edilecekler: yüzey biçimi ve morfem yolu; alternatifler
-arasındaki seçimin uygunluğu; prefix ve inceleme devamının hedefle dilbilgisel
-ve anlamsal uyumu; aynı grup içindeki dört biçimin karşılaştırılabilirliği.
-Otomatik hizalama başarısı dilbilgisel doğruluk veya insan onayı değildir.
-
-```powershell
-Copy-Item data/main/controlled_v2_draft/review_sheet.csv .cache/review_decisions.csv
-# Kopyadaki gerçek inceleme kararlarını doldurduktan sonra:
-.venv/Scripts/python.exe -B scripts/build_controlled_dataset.py --import-review-csv .cache/review_decisions.csv
-.venv/Scripts/python.exe -B scripts/build_controlled_dataset.py --check --require-reviewed
-```
-
-İçe aktarma içerik/hash değişikliklerini, eksik/yinelenen satırları ve önceki
-kararların sessizce silinmesini reddeder. İnceleme manifesti atomik yazılır.
-İlk boş tablo içe aktarılsa bile hiçbir kayıt otomatik onaylanmaz. Mevcut
-durumda son komut **beklenen biçimde başarısızdır: 240 insan incelemesi bekliyor**.
-CSV'ye yalnız gerçekten verilen kararlar yazılmalıdır.
+Kaynak hash'leri UTF-8 LF ile, çıktı hash'leri dosya baytlarıyla hesaplanır.
+Eski betiklerin varsayılan yolları ilk taslağa aittir. Güncel planı ve veri
+yolunu açıkça verin. [12 kayıt için karar alma ve içe aktarma](paired_analysis_and_shared_review.md)
+adımlarını izleyin. Önceki 120+120 ataması yürürlükten kalktı. Her örnekte
+bir gerçek insan kararı yeterlidir. Değişen ve tartışmalı örnekler birlikte ele alınır.
 
 ## Ana deneye geçiş
 
@@ -149,7 +143,6 @@ dondurulması ve RTX 4070 için hesaplama profili kararı hâlâ gereklidir. Bu
 şartlar oluşmadan bu dosyalar onaylı ana veri veya ana deney sonucu sayılmaz.
 Arayüz bu iş akışının gereği değildir; inceleme CSV/JSON ile yürütülebilir.
 
-Doğrulama: **179 test başarılı, 0 hata/atlama**. Ayrı süreçte yedi çıktı dosyası
-birebir yeniden üretildi. Boş karar CSV'sinin içe aktarılması bekleyen insan
-incelemesinin baytlarını değiştirmedi. `--require-reviewed` onaysız adayları
-beklenen biçimde reddetti. Eski pilot, iki deney ve mevcut kaynak kodu korundu.
+Bağımsız üretimde yedi veri dosyası ve iki inceleme dosyası bayt düzeyinde
+eşleşti. `--require-reviewed` bekleyen kayıtları reddetti. Bu teknik denetimler
+dilbilgisel uygunluk veya protokol kabulü sağlamaz.

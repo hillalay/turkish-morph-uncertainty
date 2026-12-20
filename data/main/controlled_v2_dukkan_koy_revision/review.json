@@ -1,0 +1,1926 @@
+{
+  "dataset_version": "controlled-main-v2-dukkan-koy-revision-2026-12-20",
+  "groups_sha256": "138b97f4703a263ab66e17fc528e9533ac12f747f90838d890e0dd3ba9e9a2a2",
+  "samples": [
+    {
+      "sample_id": "main-n01-c01-f1",
+      "sample_sha256": "4360800246b826016505d97738a3bce3e5d020710166f7e6bb4101343442b2a2",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T20:48:12+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n01-c01-f2",
+      "sample_sha256": "c9b5afdca61a83b012ccba7c4120115785498660db80285a6d09d3ac0ed31449",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T20:48:12+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n01-c01-f3",
+      "sample_sha256": "7158a9c1a6037c5213459ed303028636b19964dfa10fc6b02acd62e516be3c69",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T20:48:12+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n01-c01-f4",
+      "sample_sha256": "5e9fc438f207f8a221c1a49229bc2bcea1989a0bf151c6f8b3919bfe2ba25c36",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T20:48:12+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n01-c02-f1",
+      "sample_sha256": "8c49304d3dbaa66e5d7d61bc40a36c2dc0f365edb2bcaf763270a19634579c36",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T20:48:12+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n01-c02-f2",
+      "sample_sha256": "64c8a40bfdd15e07966532b65b1aef321bd78e6b067f47f2772f372b5e0c6556",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T20:47:43+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n01-c02-f3",
+      "sample_sha256": "0c88384bf29aa596e880a56087483cbc66f85cc13531a857485512516dd261c1",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T20:48:12+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n01-c02-f4",
+      "sample_sha256": "17f74c6df304e2ee828118752c9cdb43db6953d05cbaf23da99b348abcdb336e",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T20:48:12+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n02-c01-f1",
+      "sample_sha256": "51df43fecff48502c60283984b8a7657a5fe0bd4fa65c583f40f21dff313cd4d",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:04:38+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n02-c01-f2",
+      "sample_sha256": "59b28161c989c6ff8d3046bfe1f0b210c7e12639cdb0d0588661f85702029bdc",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:04:38+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n02-c01-f3",
+      "sample_sha256": "4b10bb2543ed128f4d3b66f1bea721cbf2e383786bb4be01137cdbdd322d4b7a",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:05:03+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n02-c01-f4",
+      "sample_sha256": "1ee01bbe2960519797ff82887a5b597d469d6eac135f8f52d9d8c6b3b9733a93",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:05:03+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n02-c02-f1",
+      "sample_sha256": "e5fe59e1d8f5bc2e23f4b8aca2dec92b54a1c8a5dd83be2fb18cc44b1fb13d9c",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:05:03+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n02-c02-f2",
+      "sample_sha256": "662c739364c7e505954f9e2cc5ad4abd306a281c539a2b9369ed6cf6e55aa683",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:05:03+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n02-c02-f3",
+      "sample_sha256": "a3c6970665b3e1c1fbaf255375f230bb4ad465817737110097106268bc3c1f9b",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:05:03+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n02-c02-f4",
+      "sample_sha256": "44059cb811f0d117302ca4d56d4bf29122e4965d21bde397b1889b568ee29b5f",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:05:03+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n03-c01-f1",
+      "sample_sha256": "46f803a3ad7570a9eb45182fc2da218d2747ae856df916f0aebe42f6e5056e1a",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T20:48:12+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n03-c01-f2",
+      "sample_sha256": "3a23ed5e4f3f90be6e5c757d01938fc268b43e02419976b379c0ee6e5ba39fd9",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T20:48:12+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n03-c01-f3",
+      "sample_sha256": "3425734af2500b13c5f2c30e583747ec010ac9fa4b8b3a17fb075d6826fa60f3",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T20:49:26+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n03-c01-f4",
+      "sample_sha256": "e2cb3777860b0b32795cf2f5b38c54adb3bf7dee20f48f4933dc5b01d15f2960",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:14:21+03:00",
+      "notes": "Ceren yeniden değerlendirdi ve uygun buldu."
+    },
+    {
+      "sample_id": "main-n03-c02-f1",
+      "sample_sha256": "2f6c929de90322733662af25b8968613b022c9bfab3805f1f535b409bd58984f",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T20:49:26+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n03-c02-f2",
+      "sample_sha256": "1cb471f79f525cefefbfb48013acb91a2a497b462dc29256acefaf2fd7d3c72d",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T20:49:26+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n03-c02-f3",
+      "sample_sha256": "7686bd4c3e2d2ad00c4288ff14dedf7fe6c8491bc2f2ceec60fd778fdf31a1b8",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T20:49:26+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n03-c02-f4",
+      "sample_sha256": "b926902f8ced4717a10942883c74196a6667603bd9bec879514a67fe3db0f0ab",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T20:49:26+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n04-c01-f1",
+      "sample_sha256": "e9908737cc19790ce1fb2ddca87592e0b5510a9beb1ea1369ca454c977b12ede",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:05:03+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n04-c01-f2",
+      "sample_sha256": "4f2b1cff8ac7c3116da539d8df378bc0b9ee66a47016c62895e52c70bde3495b",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:05:03+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n04-c01-f3",
+      "sample_sha256": "a5e8a8150c629b73afa59d134c21064d032efca2b813b20755a667719855bf78",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:05:03+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n04-c01-f4",
+      "sample_sha256": "d86ada4f4485ad7615ff0a51a4be679e6ff17815827f0410698c158043bac958",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:05:03+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n04-c02-f1",
+      "sample_sha256": "6203f47f0ef295a686a5b80aa94c6f4c62c96c2a5ec4f87d11a5b589e8e83bcb",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:05:29+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n04-c02-f2",
+      "sample_sha256": "3eacd0bbb106cdc2fe328304697a67f14e1d941cebfb378fccb56e2683f2c694",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:05:29+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n04-c02-f3",
+      "sample_sha256": "92306a852d970551b154ed62f2a9c2b05ab6774700ab4db61e67b86e0ef7af21",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:05:29+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n04-c02-f4",
+      "sample_sha256": "50fc983f8a9ff0ce67ce2df8762862c77a5d700a72d1be751af7ed5659e404f1",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:05:29+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n16-c01-f1",
+      "sample_sha256": "fc96d2d4055a4970bc1ff7b29e8a969436f40444933f9d8d9a982fc41f5c56df",
+      "status": "pending",
+      "reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n16-c01-f2",
+      "sample_sha256": "0d58c6bbe20a7ecb790635df7cf63b8e60e5493ef8ca4f3cf0ef8f03e6c2a404",
+      "status": "pending",
+      "reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n16-c01-f3",
+      "sample_sha256": "88ac825ac48467a61374f20d9eec1a3057bcddc2e8694a844ae43eddd556a16c",
+      "status": "pending",
+      "reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n16-c01-f4",
+      "sample_sha256": "eea83ea13f45ef21c130b1e0907a3d558bd3566fba6f6cacb2f6a136d85fdff9",
+      "status": "pending",
+      "reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n16-c02-f1",
+      "sample_sha256": "b00b2f62f7b131c8aa5dea3f49858518e2fb275222b0f0c3f27daad6b57e6e8f",
+      "status": "pending",
+      "reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n16-c02-f2",
+      "sample_sha256": "5a407c58b0ec56eda797b67899940ad72b5077c0ea308f8fc5cbff6b5d2f7547",
+      "status": "pending",
+      "reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n16-c02-f3",
+      "sample_sha256": "fe95de03847dbff2d1d9939dacba24cceff8be1c3d8d55283fea382fb0c59a3c",
+      "status": "pending",
+      "reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n16-c02-f4",
+      "sample_sha256": "e64d54ac92c4b4ec4af995c8b73c09a18b3c2f247e28c98da2e3dd07c6f0a572",
+      "status": "pending",
+      "reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n06-c01-f1",
+      "sample_sha256": "6894f5300b98bb9d87684dcee6d4d923d400ea600f31a32658108f595640c69a",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:05:29+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n06-c01-f2",
+      "sample_sha256": "0f1fbc59c1dfecccccaafbb1250dcf25c9c7ef63c35ca9d1b8ca5094bded8688",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:05:29+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n06-c01-f3",
+      "sample_sha256": "00c4495087eb50067f13d5bbad1c832a92d912d755eebc8c8d328d2f07e31f41",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:05:29+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n06-c01-f4",
+      "sample_sha256": "5cc7419c22a666db613319027b34fe7e464dae4562704c26e709da61e33e1517",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:05:29+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n06-c02-f1",
+      "sample_sha256": "1466e29faf88e79ca65c072bf9aa8185793c4079c126850c0f806f3e040e0ad4",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:05:29+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n06-c02-f2",
+      "sample_sha256": "18c0c52c2ffcbd6cdf061dc49639a95294f70b0669b63e575befaea982e54c9d",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:05:29+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n06-c02-f3",
+      "sample_sha256": "bf9730fbe91308483ae1845a0c8d180cee6509124d805812021b89230e599b88",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:06:50+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n06-c02-f4",
+      "sample_sha256": "39ce57b2cb0d53ce467b8f8aa801da7fc5b7ed9f5c7d9b9fad621f9b886b83fc",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:06:50+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n07-c01-f1",
+      "sample_sha256": "6363e45bb5dae259591c54d8f5e6416b762305d11b33478937ba04f344fe9825",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T20:54:49+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n07-c01-f2",
+      "sample_sha256": "e24eda744362c97af6db87ecf154e3bb8cc00caf0fb6c7ebd47b9dfa1c6d1ac9",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T20:54:49+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n07-c01-f3",
+      "sample_sha256": "a7b664ea53debddd4f7e8a6da941752091015aad66666d183aeec48e12d77027",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T20:54:49+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n07-c01-f4",
+      "sample_sha256": "eba5c93e95abf05bf1d809b681dd1b8ecb9722e52eff25ccf6ad8099a0799287",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T20:54:49+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n07-c02-f1",
+      "sample_sha256": "0c835c606632404f6e1a9abcca5f2a3cce1374a7d947864952b12dcc2d96f002",
+      "status": "pending",
+      "reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n07-c02-f2",
+      "sample_sha256": "fde7dfca66d4cecf37addf3c7cf04ccdf160e8744369ca5bbf19da270ce1efca",
+      "status": "pending",
+      "reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n07-c02-f3",
+      "sample_sha256": "f48e8ae1736986f6d2ce78a8260efa3e8cc7351b82763639e719e202b5d0c36c",
+      "status": "pending",
+      "reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n07-c02-f4",
+      "sample_sha256": "36a02301d2734ab29e462a12610e5ffc83db60c4ffc4c48d52d261f2ec621bfc",
+      "status": "pending",
+      "reviewer": null,
+      "reviewed_at": null,
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n08-c01-f1",
+      "sample_sha256": "d9242b02da346ee6309b55249dff4bd546fbe6766e4708a171cc81e40e0a04d5",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:06:50+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n08-c01-f2",
+      "sample_sha256": "8edb8fcca5f8dfc4524dea0062115901880d9841301216a85505a4be850e85fc",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:06:50+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n08-c01-f3",
+      "sample_sha256": "d4a1dbc2f1ff3fa51d10a2da2e00a60cbba4302a081a64febe20e085219cfd90",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:06:50+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n08-c01-f4",
+      "sample_sha256": "daaa2fd1442d9dab340dddba2f616078920c3f8227f22b5c20143f3ba4874bf2",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:06:50+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n08-c02-f1",
+      "sample_sha256": "868427f151d559c461f09bcbcd673a7db378bcc7890bc5a3a42fb128ab9099f2",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:06:50+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n08-c02-f2",
+      "sample_sha256": "ca5a5ac5ff550225b990a85f3e0e35cab954bcc70e9a5bae9aa83585e39916cb",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:06:50+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n08-c02-f3",
+      "sample_sha256": "de789e70d00e5176901ebce5ecf0cb70361ce4a172517c18258c2ba389d8c446",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:06:50+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n08-c02-f4",
+      "sample_sha256": "7b7665cc557c586f0b9a7ff438d280a24ead9ee136c347b971ab3b156f6dbfbc",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:06:50+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n09-c01-f1",
+      "sample_sha256": "872992f6b6892054d5bc805dcb1384339ac29bfc8c618f29adee34d90dbf171c",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T20:58:06+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n09-c01-f2",
+      "sample_sha256": "b4cadf8247e3bd8bb26467a8f9567d275967ec7e22ee16e0312ec0ae8ea8fb84",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T20:58:06+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n09-c01-f3",
+      "sample_sha256": "3b2a2f261fbf402308167d39d2244d3e0d79149cc9bedd77a8b68dbe553bf925",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T20:58:06+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n09-c01-f4",
+      "sample_sha256": "fa04f7537497b55c15612aaee3bd293c22c305c737209f7a252e262133c5c0a5",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T20:58:06+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n09-c02-f1",
+      "sample_sha256": "f30b913ba88e3c633535809a7f4fa7b9eaf49813eb30adacae71e4a00ea8f82f",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T20:58:06+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n09-c02-f2",
+      "sample_sha256": "3ca91d60585ea6a92a11cae5f7d6a45c5d6935f570aa610f193a85f9be0ba0d8",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T20:58:06+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n09-c02-f3",
+      "sample_sha256": "9a5b5a2037999cf9b74d0c99d85c4e0c9b551461359819457e519e2043027ff7",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T20:58:06+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n09-c02-f4",
+      "sample_sha256": "41389bbd934cb165dcb796636f06b0a4755917dd52a2679a584cc4c8db7711b5",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T20:58:06+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n10-c01-f1",
+      "sample_sha256": "7a4f5a8838b21aa11c9dda3826242f3e9e1f7b9c07f8943b817ed65cbfd6c108",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:07:21+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n10-c01-f2",
+      "sample_sha256": "882eed94ae9d7c860b1b4ae54eeda76b53e9d395788c3ed54f330a87dee05eaf",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:07:21+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n10-c01-f3",
+      "sample_sha256": "3fc057b160c43ad8006c1e4c3ce666d4abd69372d07c1bfaf706dedecf332210",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:07:21+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n10-c01-f4",
+      "sample_sha256": "9c089686c3a424dc3815e522d5143ef11480d7d44bb53a42028928566a1f6260",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:07:21+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n10-c02-f1",
+      "sample_sha256": "8ae9dbd938545334844d16cd0d5826c51d1d18dc610ae75786c496148619ddbd",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:07:21+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n10-c02-f2",
+      "sample_sha256": "b43293a896da74bcc5f13dc62ef4e8b00a28d266499c1f28d11dfd216dbf9d75",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:07:21+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n10-c02-f3",
+      "sample_sha256": "0d67e460481292704055165c3001f17a9bce018d5e4a41ba57c838671e42385c",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:07:21+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n10-c02-f4",
+      "sample_sha256": "7b2646da99f9394e01ae4fdf20907172f44c0343125679fb88efdb410ba64674",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:07:21+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n11-c01-f1",
+      "sample_sha256": "249afc19dc6945615e4920e024aafc5b5ab6b8778d496af66ea257f843ed5a96",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T20:58:06+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n11-c01-f2",
+      "sample_sha256": "0e38f10dcd714c84842f5530cad7d7d58eb03f5fdc21301d5c4fab69aaeea32f",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T20:58:06+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n11-c01-f3",
+      "sample_sha256": "ac423ec1acd2bd1097d4b007d76d71b4f59b49b5c534cd6a7ace00628cdebc32",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T20:59:53+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n11-c01-f4",
+      "sample_sha256": "73ac28d282275317078c6e4cb029b8a778d85ba8f2e48810fdcbd46cdbcf4d53",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T20:59:53+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n11-c02-f1",
+      "sample_sha256": "c848718d0e01d0c2dcceef5e0bd67d2ed1a6660a54a4ae05b82644451b09a403",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T20:59:53+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n11-c02-f2",
+      "sample_sha256": "02348ad2149338b5c406d8b59f40021241750995f75815606ca5026b14ba7de4",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T20:59:53+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n11-c02-f3",
+      "sample_sha256": "04e37fee2e2ec6ae3260a4772efc7b848d6d5ea2413bbf69869b947fe3157748",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T20:59:53+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n11-c02-f4",
+      "sample_sha256": "2c2dde546410f861b021de709526136dcdcbde6df7f8630c8d6beb47fb4d12e9",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T20:59:53+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n12-c01-f1",
+      "sample_sha256": "1a3ee003b102e7c2e613eb1c7e429cfe0472bf10c4ceba81f7e352c4ffc8da38",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:07:21+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n12-c01-f2",
+      "sample_sha256": "f95598687c8dbdc0e3cfcbfad72cf145f8bf787baff4aaf64f9ee9e44914467d",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:07:21+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n12-c01-f3",
+      "sample_sha256": "f62b929e75eca130430488d6c1a7ef4034f23f04c5140066653ea55c88c43063",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:07:59+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n12-c01-f4",
+      "sample_sha256": "0dbbd5c3e15675d7db66c8ac6ee263b15b24041552949ff88b3c018b0abd5abd",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:07:59+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n12-c02-f1",
+      "sample_sha256": "fc77195371a6b9d314ea015fa2f273e616261d4fb9f01aca385e512c8f22475b",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:07:59+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n12-c02-f2",
+      "sample_sha256": "7658677f80ce6c326a11374a0521aea7f433d803abc5183fb318fa4c644f98e6",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:07:59+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n12-c02-f3",
+      "sample_sha256": "a7317ae2c2cda4e6cd04855d3d471352c74cc13428335c2f98f0405c4d0fc671",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:07:59+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n12-c02-f4",
+      "sample_sha256": "91ed1ec38dcaf5e56ec8ba995445a56bb902b86410a99a920e27ce0125f18ef1",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:07:59+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n13-c01-f1",
+      "sample_sha256": "4d6be263da1259b17e8f7c26bfad7b15d69363a8fe129d0a579ac1db1305c389",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T20:59:53+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n13-c01-f2",
+      "sample_sha256": "82101f7bea166ec9f42b56f5b69f3058cf6a9c38ec387b0b55fefe8573b6925e",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T20:59:53+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n13-c01-f3",
+      "sample_sha256": "b4e54e9d2ccae96faeb6dc7e327fcf8e9f4ed6697e889b793a188c19b5334a12",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T20:59:53+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n13-c01-f4",
+      "sample_sha256": "0b3927adee4def8564def1623eb38c72adec149398941a5bc8e4fe1e93508e25",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T20:59:53+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n13-c02-f1",
+      "sample_sha256": "8a50387130f8df5ce23a7d2e8e9729bdf1b2f67b9dfb5025f35f017e62d283da",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:00:30+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n13-c02-f2",
+      "sample_sha256": "3529c6441fe37b11c1501a5461adfaab94d88519bd39b37a091ebda950941f86",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:00:30+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n13-c02-f3",
+      "sample_sha256": "f59a78eccc29abe2c146444a0ec70cd32a9fc4c6e72c25225139fc7f4017793b",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:00:30+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n13-c02-f4",
+      "sample_sha256": "96fe99ea5f5910456eecf96ea5692b35a55a0497477c4879aa84fdbbea7ee938",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:00:30+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n14-c01-f1",
+      "sample_sha256": "e037a866c955ac227b6cc3b6d2e6b933fc8774c8936aceb0513c1992929e62e5",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:07:59+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n14-c01-f2",
+      "sample_sha256": "d3e79c897e1a3b61f45ba03028aeb09a7e61aed187ed2991978364a1f42cbe11",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:07:59+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n14-c01-f3",
+      "sample_sha256": "9a96c6c86a7e58d6e3ffd9446d5a85270258a3f991f31b861488c845a61c7b9f",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:07:59+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n14-c01-f4",
+      "sample_sha256": "1ac8a7705876125f6f74f7a3b29a4d86cd5b248d89dc950faabc4e18d19cacff",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:07:59+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n14-c02-f1",
+      "sample_sha256": "e519ed31db35f5e853986d8ff693258e463c27f0bd89599b544b2ecde95b0727",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:08:33+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n14-c02-f2",
+      "sample_sha256": "eb2930a20c04a25c14590979a2e69a94e5d47356018d2f1e1be57aadc3aed7cd",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:08:33+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n14-c02-f3",
+      "sample_sha256": "bd82599f2cc691225452ca318022198a4cc1bbdc189f1bc7536b4b1fbebdd167",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:08:33+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n14-c02-f4",
+      "sample_sha256": "673ab8cf70b615a69a70b7d61d4af747fdf8696be1d736aaf57c3f1d203d92ae",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:08:33+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n15-c01-f1",
+      "sample_sha256": "fdf3c6e6621f7cd5f969052715e841df6cdfe0b95fbbabea48d0d9afeec9a6ba",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:00:30+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n15-c01-f2",
+      "sample_sha256": "4f51f4304f82417b6ca2ceab3b7d98523c24a07e11f24630433879815d9ad1a8",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:00:30+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n15-c01-f3",
+      "sample_sha256": "e08eb09c0e980ace0096076f29d2f4f0f4d10327eaa7172a956c895942a0d2b1",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:00:30+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n15-c01-f4",
+      "sample_sha256": "8d4400ea5e79dbec91692164db435e0c74fc1fb7fde0873b892abc5eddff5b2a",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:00:30+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n15-c02-f1",
+      "sample_sha256": "40e776e730feb6b4247a5e41627f946f11a368aaa8884979dba48755fad63d28",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:00:30+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n15-c02-f2",
+      "sample_sha256": "109c3c4aaf58883b9a29a027e54d41e7f0291c7efdd144cd2dc135d491e7795f",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:00:30+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n15-c02-f3",
+      "sample_sha256": "477f5ce79dd20730d00e9bf1937cc36cb1a0c639dd25b8b3854a95e83164373a",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:01:05+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-n15-c02-f4",
+      "sample_sha256": "ed7ed547ddd473ba30d9dada6b210e71f5739de238a735bdc47c63b58d65203d",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:01:05+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v01-c01-f1",
+      "sample_sha256": "e23f159f1369da30d8a7bc8eb705daa4e6e80b6c9e0ff00541b90d0777f1b058",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:08:33+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v01-c01-f2",
+      "sample_sha256": "6135408ddc2ff5e32b475c6a9508db56e3e85686c75bc353dced75eeb04dbf57",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:08:33+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v01-c01-f3",
+      "sample_sha256": "45e52f04d475092e5d33967c67f6180d67d89d002414d3d5c8f99e455f843f04",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:08:33+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v01-c01-f4",
+      "sample_sha256": "cf814afa1361a97f3ec45fb47e1c43eec666262022bd85d586f2d2f67ddf18f8",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:08:33+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v01-c02-f1",
+      "sample_sha256": "0e01cf85750f985e327e4239f4c0849c5f289da39be9b9a83265b7fa8954bb6b",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:08:33+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v01-c02-f2",
+      "sample_sha256": "70bfefc6629d672b41b987501064921f22c400d30077ee13173ec0b10b28ec83",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:08:33+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v01-c02-f3",
+      "sample_sha256": "f7a7ea12e017cb55354cfaa68e7ac6a926a838c5a01ab71ddb6e143bb780e9b5",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:09:28+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v01-c02-f4",
+      "sample_sha256": "85159bae506e1936bf65c36959ad6898a19c1255f023c56fd4f64b763a02e974",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:09:28+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v02-c01-f1",
+      "sample_sha256": "88c470093e706c2c8d5b62173b2d096805fa9cd5cf1bb1dbfd271b817d4cbc19",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:01:05+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v02-c01-f2",
+      "sample_sha256": "ee1e10d3af248c41cd9cabb665e003f27719764c89094e49927cfcf48e8ceadb",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:01:05+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v02-c01-f3",
+      "sample_sha256": "c9568ad46b0375841701e4b69e8c1deead6c151e4ed51bb1b59e49098415811c",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:01:05+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v02-c01-f4",
+      "sample_sha256": "e7f9766e9bbc132d573f99e257bdd91a7583cef10329bd8008a9724a57f15fc1",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:01:05+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v02-c02-f1",
+      "sample_sha256": "403c6ee7931cd766944867d993708859e0792cdd2e039961470d1b991cf10ca5",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:01:05+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v02-c02-f2",
+      "sample_sha256": "2e9c8ecf8a249c04bfc9d514ec048a0a79ddd42e0b7e2f74f0aea5b1b283785e",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:01:05+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v02-c02-f3",
+      "sample_sha256": "d9f18e8114fab1006ec138f76d9afdfaf5a8aea47d1c2f9d736e4f574837a09f",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:01:05+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v02-c02-f4",
+      "sample_sha256": "154dad992a4dce9f18d04e29f7f475e4e5710f801419f2b373b84f47d3b5553c",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:01:05+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v03-c01-f1",
+      "sample_sha256": "11a79d939cff33578c21d21bde7cd1502f11975e96ad8eaebe7f6d3e92f87a2f",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:09:28+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v03-c01-f2",
+      "sample_sha256": "b0edf46d9f45a236026d242dd34395b4a83e3441c79ce88ce976522048d7d7fb",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:09:28+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v03-c01-f3",
+      "sample_sha256": "74e31b147a8c8d286e42446f1d2567b09ae76df37a385387db634867b03b3205",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:09:28+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v03-c01-f4",
+      "sample_sha256": "89cb6c7227065c39d766324405dd97d57c07378ec41f66c17e23bed893a7c284",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:09:28+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v03-c02-f1",
+      "sample_sha256": "77933f4babb0cc30a162d62f2208ecb7750ecd9f9b8c1048610631bf9ea4bddc",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:09:28+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v03-c02-f2",
+      "sample_sha256": "351393d00c8c9ee26eb1af6272dfa1c2fbbf3b31c5f006ec74b33b0f4da69cc4",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:09:28+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v03-c02-f3",
+      "sample_sha256": "02b10f49ac82e03a4a6603f77c91ca47dde1f62dcaf8babee20f5f4c8ab74e9e",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:09:28+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v03-c02-f4",
+      "sample_sha256": "1234979e348b34ee08afba35c193ccfa5edc65684a4ee28e606b414fe3d570f7",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:09:28+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v04-c01-f1",
+      "sample_sha256": "76421bf0817b2ea92b1dad8e56f72a0decb71c752daee017f7204fb38ad5922a",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:01:47+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v04-c01-f2",
+      "sample_sha256": "513cec68fa0053677844c1a75a75935386a94c7426503dc284781bdf56283535",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:01:47+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v04-c01-f3",
+      "sample_sha256": "f1fdf3fffb8f4547f5f4ac4a0485286edeb363907cdaabfb1d9d67268c9f21c0",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:01:47+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v04-c01-f4",
+      "sample_sha256": "8550a09a48d245b1f05a18bd8ea7661abb7636b0591eaeee44e1a78a9f773061",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:01:47+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v04-c02-f1",
+      "sample_sha256": "ae5817575a3a3b532c300a29c67ce9fdcc0f04ddcb479270c0c275428e1bbe80",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:01:47+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v04-c02-f2",
+      "sample_sha256": "535117cab5dce91f67e6f562446e13e2017feb74436dfa4f8a790a08d4f5a065",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:01:47+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v04-c02-f3",
+      "sample_sha256": "efbbb70bfb5094feba827e3bc7db2fa4ea54142386906ed160e277b2d3102e54",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:01:47+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v04-c02-f4",
+      "sample_sha256": "9554b87dd2a1237118ae86223a3c059eec8af105c15c02ef8cb4323b6b4b0f55",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:01:47+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v05-c01-f1",
+      "sample_sha256": "938cfbf14a07400264432c3ed1ae3c560fbab6120f03b34d7ef5264c77412341",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:10:21+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v05-c01-f2",
+      "sample_sha256": "2eb79c35df8cb72684c23000c76d55629c3929715bc3a10cea4b829db549bc7d",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:10:21+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v05-c01-f3",
+      "sample_sha256": "8a3b7db81b401db5a10fa5501beae20c22932584738fc147d4f7e9bbc4e15f93",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:10:21+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v05-c01-f4",
+      "sample_sha256": "be5d0aba74be2410b99739d7c2339ec946482d2a2af443feadccae030f3899d3",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:10:21+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v05-c02-f1",
+      "sample_sha256": "3f02a4ebd8b340edd859fea3fa52ac4d7fb996c48fc755c9bd5b287a8e6b660a",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:10:21+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v05-c02-f2",
+      "sample_sha256": "a4e921c9f7730470c3bfd2be8d6bff8fb3a7f2fb7f46e9f9d906164e5226ac65",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:10:21+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v05-c02-f3",
+      "sample_sha256": "af36ffcacf3d00a24aaaef39a798fc5a5af9aead1bba4714a61a03469e145fe2",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:10:21+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v05-c02-f4",
+      "sample_sha256": "8fae674fde00aeae409720ea1d829984056bd6c1877f48abdfede8e5a9a128b9",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:10:21+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v06-c01-f1",
+      "sample_sha256": "71c604be00422f6699d74ccb88b5cd7f2a92137d4e43d51ecabc50c4358a4547",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:01:47+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v06-c01-f2",
+      "sample_sha256": "fe43d4cc084ddd93b189a5e31990759ad7cb897deacb60bc045f05b4a1a2442f",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:01:47+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v06-c01-f3",
+      "sample_sha256": "aafce7de8ab38c7cae33830e4d32313aa7626df359c9c1e84513f03b813afa97",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:02:25+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v06-c01-f4",
+      "sample_sha256": "31d38f3533a42b259d41961861516b21ac1a6f4e27e21c2d726e1b463594047b",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:02:25+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v06-c02-f1",
+      "sample_sha256": "8b24c19fe0eb8c85bc21a78f6f438b3fbd2a8b5a1deecf2c3d69e3dbe065096b",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:02:25+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v06-c02-f2",
+      "sample_sha256": "1ff6c2a7dca39cfe30ca448385683a4a5a48fbcbace3603eeaf54b816d27fa5a",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:02:25+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v06-c02-f3",
+      "sample_sha256": "c4b42d570402a4799632811be61205239ca102112acbf77ee38d385c31287d92",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:02:25+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v06-c02-f4",
+      "sample_sha256": "c55d51f43286f30903d2a672e2fd29671f25aa8bde88c71b67046de3b7c8a1d5",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:02:25+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v07-c01-f1",
+      "sample_sha256": "e5789dec7de98107218b172f80d9837b5f9c4c756cd2faf797dccc6ca4ee9bf4",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:10:21+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v07-c01-f2",
+      "sample_sha256": "28703edcf48aa9c742084bc8f0a46e9073152d83583f8f653f7d78d1ca5e3a8e",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:10:21+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v07-c01-f3",
+      "sample_sha256": "2e77154d8dcfe61e7cb67445cfd241bbc051c49ae332446be65d7638f9d28bfa",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:11:07+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v07-c01-f4",
+      "sample_sha256": "3815ba97891884971255cf1af8de31b9726f506a3fddff8abd26b6be13a654ea",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:11:07+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v07-c02-f1",
+      "sample_sha256": "18def0b3f481be172998f063c1ecd1b1e0b1673c70db1b1c53bfb7219a1c2314",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:11:07+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v07-c02-f2",
+      "sample_sha256": "b7c93c1e1fef3f2e145956bfaa4f048e76a84e28af6be67ff47016a514897729",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:11:07+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v07-c02-f3",
+      "sample_sha256": "22175bac2e910b903b914bbc38f430792e17c5d85022fdab9ad2e6fa56231696",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:11:07+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v07-c02-f4",
+      "sample_sha256": "8521ffe6939db5a6d450076ed7f31ff619184b148b4e95429e1b7c1a978a8a70",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:11:07+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v08-c01-f1",
+      "sample_sha256": "656ec0e11f97e4c48dd656de195a32fab745b3cea49c0d8a5b038f8ce862cf7a",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:02:25+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v08-c01-f2",
+      "sample_sha256": "e63382a5ea063022f6062e42303bd3e4dc63c97f0351cc3dab58ac0406465d01",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:02:25+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v08-c01-f3",
+      "sample_sha256": "5032cc206bda87afccc358bb83325f0127e066c391a48b7096dbc43300ffba10",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:02:25+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v08-c01-f4",
+      "sample_sha256": "21f97e77764d89b19448a45f80a2554cfee89d92a01a7c2265030ab04f114089",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:02:25+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v08-c02-f1",
+      "sample_sha256": "1b3e7faf2a1a9fe99803c92a018fd924e02cc643c91abfdf0ac3de7a77db1aec",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:03:06+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v08-c02-f2",
+      "sample_sha256": "efba6bc8f86f7c9caccbd9c252ecbaa2b333fd79d7b03d0c45a67ac6a1f00d2f",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:03:06+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v08-c02-f3",
+      "sample_sha256": "a48e0dbf504a57dac0676466b2b39bb2ced07ba9d45f676ad0fc614ff15cf4db",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:03:06+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v08-c02-f4",
+      "sample_sha256": "8e8836b6c366cb8f7941084a97257acbe7a48f0f67530338b29baf8b2d64793c",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:03:06+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v09-c01-f1",
+      "sample_sha256": "f5f317034efcb62fa92a9e03ea52492a0c9b4a6841151a11417bd0750637bc48",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:11:07+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v09-c01-f2",
+      "sample_sha256": "761731516ef90d7af4e13d463a61b88c3377dfeb335ca8997042b12360bf4e94",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:11:07+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v09-c01-f3",
+      "sample_sha256": "8793c11e7ec60ef8445be1966637de0f39e316d45a8ce0ec4e0ba1375fbd3bb5",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:11:07+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v09-c01-f4",
+      "sample_sha256": "a7550a68dea06bb1bd586b20fc32b51b20b20c843aefad0e13d9d52fc4bd72e8",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:11:07+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v09-c02-f1",
+      "sample_sha256": "0ec04e5e75346aa41aa74a1af401961bc7ee8b777bcc9cfebbcf7063e0ff8964",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:12:26+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v09-c02-f2",
+      "sample_sha256": "78d6c7a5379faf3ae593c05be05eb724851393506d02cd8e318b9e8038271131",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:12:26+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v09-c02-f3",
+      "sample_sha256": "57d67e4e7dd5faefdcba426fe3e9392a8d5a5fc43eb857239eae31f1c85fd3c2",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:12:26+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v09-c02-f4",
+      "sample_sha256": "e3419857d4726bbbf2b7733c13be7ada791154cbbf94cd56499d978bde669608",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:12:26+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v10-c01-f1",
+      "sample_sha256": "926e405404da7bd544b74b209cf622bf2c851a03c965dacf0397bc809d9a062c",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:03:06+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v10-c01-f2",
+      "sample_sha256": "68eac8d56c4392424a711d26de18e5a3d6b02402b88a4437a1828ace087e66d9",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:03:06+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v10-c01-f3",
+      "sample_sha256": "4da8b0594d1f295b81fa712e369d96285b41f1c601435d878370c1543cf1b5ff",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:03:06+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v10-c01-f4",
+      "sample_sha256": "622008419f222d98c9a8f1af26d78e5492f05f76495198e5460be429872ea778",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:03:06+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v10-c02-f1",
+      "sample_sha256": "6a62b03e037041b02eccb282d70a2dc4f125291dcae3ecc9945de20375fea2df",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:03:06+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v10-c02-f2",
+      "sample_sha256": "882afdf1d03f451bd633eba7f7a9d6b88c906e4993551f9b3996a71b7bee1d47",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:03:06+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v10-c02-f3",
+      "sample_sha256": "7260726b35231788c727806d771c0f436593e2dc47b872ca169c0e5fc6edf748",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:03:44+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v10-c02-f4",
+      "sample_sha256": "a155681b9533c33241d5c3468075b6952aa416311541767c62db4384b89aedb5",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:03:44+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v11-c01-f1",
+      "sample_sha256": "b77bcdffb88681aef182ae9d7395b54b921a642e11920ad8f62c21c669a91a20",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:12:26+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v11-c01-f2",
+      "sample_sha256": "adbdf414f08372bc07a242b05b263b7af6ff87055b1e93d7bfa6c7899b3acc77",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:12:26+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v11-c01-f3",
+      "sample_sha256": "b7586722e69d60f44573fca6ea03fb1a20247c4f8c0731e1fecf39a38f526d20",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:12:26+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v11-c01-f4",
+      "sample_sha256": "2cf88e0ed7c7db77717d8acc0594d28c004fb3024cf9f672611c36e0d971de96",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:12:26+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v11-c02-f1",
+      "sample_sha256": "6803bcacae33ec40a52b44418351096f931b1da91fe773b2eb77c37da0e4bc11",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:12:26+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v11-c02-f2",
+      "sample_sha256": "57490d813bc639b252e25ec9849d7a67c0ce70caadbf9200e077d6c5f18f6391",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:12:26+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v11-c02-f3",
+      "sample_sha256": "323f290d7d6d5331657941f423d609e52b2250a3d9a6b3e0068b2d013d0f957f",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:13:53+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v11-c02-f4",
+      "sample_sha256": "d8882b7fbf8924698e0d5a10f5786fa1830d209e71b7ed0f87d2c6aa3cfac208",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:13:53+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v12-c01-f1",
+      "sample_sha256": "e1bf3824d63275d62fab76f05950872367840718315c1a038281ad5e774ec4f6",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:03:44+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v12-c01-f2",
+      "sample_sha256": "6a7a6833a42057e1d4f009b216e452f0daae237e7392ed2bfec2ca9bddbf4318",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:03:44+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v12-c01-f3",
+      "sample_sha256": "d72a354c76e0685870643c7344bc4f38446d5749a574583272694c6bea348bf4",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:03:44+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v12-c01-f4",
+      "sample_sha256": "b8796202ff3a0047818c73fc2e9bc37cb3dd3c48da59589834902575d19edbf0",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:03:44+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v12-c02-f1",
+      "sample_sha256": "e442cba3e80f8446048f94bbaa5fb82236f37b2a49c2034df5ab8f94280f878b",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:03:44+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v12-c02-f2",
+      "sample_sha256": "a028df834c9067757d392dab64f154e3684d1dd79e4509d00d362764a41be79c",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:03:44+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v12-c02-f3",
+      "sample_sha256": "baf5d2602affe65406d687e06673ff1aa3a987257880c627a5cfa3d05ca8c3d7",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:03:44+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v12-c02-f4",
+      "sample_sha256": "a7c1ccf3b01236e3f3786e321a7c1210f7a7c200cc83a41081984adee9a68a9c",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:03:44+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v13-c01-f1",
+      "sample_sha256": "0daef17f0a47d504a100d81763472eda2a55ca94f46760207f84ac4bb78581b9",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:23:21+03:00",
+      "notes": "Ceren accepted the revised Deneyince bu oyunu context in chat; original rejection retained in the previous review CSV."
+    },
+    {
+      "sample_id": "main-v13-c01-f2",
+      "sample_sha256": "a79bcca899fdb2058fee7cb999d13be2f84b19c9b25317cc3a93efa9f75c432e",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:23:21+03:00",
+      "notes": "Ceren accepted the revised Deneyince bu oyunu context in chat; original rejection retained in the previous review CSV."
+    },
+    {
+      "sample_id": "main-v13-c01-f3",
+      "sample_sha256": "f76a346854b875baf05616301079b3d773d0e0840ed9f62bb3fa454dd146f7e4",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:23:21+03:00",
+      "notes": "Ceren accepted the revised Deneyince bu oyunu context in chat; original rejection retained in the previous review CSV."
+    },
+    {
+      "sample_id": "main-v13-c01-f4",
+      "sample_sha256": "bf1f202cfc44f1fb4c5b7013fd54bd51b61ccbdcaf21f336af1383c754371bb4",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:23:21+03:00",
+      "notes": "Ceren accepted the revised Deneyince bu oyunu context in chat; original rejection retained in the previous review CSV."
+    },
+    {
+      "sample_id": "main-v13-c02-f1",
+      "sample_sha256": "f74a27879b7113b031ffa12d9812a53540dbe016bd1a2ea3bfda94649fe398e7",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:13:53+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v13-c02-f2",
+      "sample_sha256": "0b0e12fdd4976a1f3e0436f742ec03e40de1e9f08abc92768bc9a01f8a46f9fd",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:13:53+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v13-c02-f3",
+      "sample_sha256": "c9e9422496449404d2a07fa6ee3b0db219430e0dd31d25bf331a2ed32c7ae1ba",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:13:53+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v13-c02-f4",
+      "sample_sha256": "cc36b059c13b7eb0c09d2f05d1eb1a3f56d98bd077fbe2fc9324adbd24996934",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:13:53+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v14-c01-f1",
+      "sample_sha256": "33e44a7e337c2e87db523b193fc0d98c6b6f63530a17a9e3780df1107f9a0831",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:04:38+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v14-c01-f2",
+      "sample_sha256": "d0c1666a16061fd6ab964d622898a4862e9e3ab945f543f23d480792535a1180",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:04:38+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v14-c01-f3",
+      "sample_sha256": "977672bf10c4f40851136caf89f361453a6499edacd8ae32ebbcf0dffe1dc2b7",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:04:38+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v14-c01-f4",
+      "sample_sha256": "582519d497cc0c8bdc92edfbe68897dc7916c44922f9b18ca60f712e580462ff",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:04:38+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v14-c02-f1",
+      "sample_sha256": "b2afcf2876b72eb5c928cae47fe771edc0755f2c913e82e3c0c2559e9545bd5b",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:04:38+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v14-c02-f2",
+      "sample_sha256": "0fbad51fc8ae18114012c42a360e7cac09715c75c3cdbf3319686b6f55f5b180",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:04:38+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v14-c02-f3",
+      "sample_sha256": "11b97ac3bc667a82fee3b9f583af639570a46890b731951843749d4c95a5c9a2",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:04:38+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v14-c02-f4",
+      "sample_sha256": "48213f6f029f339be95b84ee8f61d9d57e5152e823e2f1c02cfeef6d7053edcb",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:04:38+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v15-c01-f1",
+      "sample_sha256": "d31a296b64db46b7e37683c5898f70eb04d1371c683baade5f542befb8f816aa",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:14:21+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v15-c01-f2",
+      "sample_sha256": "00b7b44e14e98cf141d3b99e66e55a14cf5fc0ea52b29f7ab2fe2224f9b69774",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:14:21+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v15-c01-f3",
+      "sample_sha256": "f2c974ff88284076f6dd24fac60ddcbe415f2c78def2a24db8be1b657076eb4b",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:14:21+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v15-c01-f4",
+      "sample_sha256": "122ef6022650cd57e96c8fbe5b035c7a938c3f8bcf48288e336a22c251f39554",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:14:21+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v15-c02-f1",
+      "sample_sha256": "d0790778260c5c4b019803ad05e3ab2b19eade3738f8a9350ef9b9ee915ec376",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:14:21+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v15-c02-f2",
+      "sample_sha256": "e21907de93aeef4473f03f2f1f1fa58449c96ead3477288c70c48cd5bdfbc817",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:14:21+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v15-c02-f3",
+      "sample_sha256": "18fce570aa1d3b1de16e27af96910f451b06d8e2d42145ad44341e146f59c949",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:14:21+03:00",
+      "notes": ""
+    },
+    {
+      "sample_id": "main-v15-c02-f4",
+      "sample_sha256": "ff46c6225907815b9256e19b105e3528add87b51f532e0a6db36c290be72deb4",
+      "status": "approved",
+      "reviewer": "Ceren",
+      "reviewed_at": "2026-12-19T21:14:21+03:00",
+      "notes": ""
+    }
+  ]
+}
