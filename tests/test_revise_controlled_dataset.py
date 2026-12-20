@@ -89,8 +89,12 @@ class ReviewMigrationTests(unittest.TestCase):
         evidence = controlled.read_jsonl(release / 'analyses.jsonl')
         for name, content in revision.packet(records, evidence, migrated).items():
             self.assertEqual((packet_dir / name).read_bytes(), content.encode('utf-8'))
-        # The live manifest may subsequently contain new human decisions.
+        # Replay the separately preserved joint review against the original migration.
+        decisions = (packet_dir / 'hilal_decisions.csv').read_text(encoding='utf-8-sig')
+        replayed = merge_partial(records, groups, migrated, decisions)
         live = json.loads((release / 'review.json').read_bytes())
-        controlled.validate_review(records, groups, live)
+        controlled.validate_review(records, groups, live, require_approved=True)
+        self.assertEqual(replayed, live)
+        self.assertEqual({e['sample_id'] for e in live['samples'] if e['reviewer'] == 'Hilal Ay'}, expected)
         carried = {e['sample_id']: e for e in migrated['samples'] if e['sample_id'] not in expected}
         self.assertEqual(carried, {e['sample_id']: e for e in live['samples'] if e['sample_id'] in carried})

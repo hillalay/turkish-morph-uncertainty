@@ -179,12 +179,12 @@ eşittir; altı tekrarlanan prefix grubunda ilk entropy tam eşleşmiştir.
 ## Kalan işler ve iki kişilik çalışma düzeni
 
 [Güncel kontrollü veri](docs/controlled_main_dataset.md) 30 kök ailesi,
-60 grup ve 180 karşıtlık içerir. **240 adayın 228'i onaylı, 12'si bekliyor,
-0 ret.** Ceren'in sev düzeltmesi sonrası değişmeyen kararları korundu.
-Dükkân ailesinin sekiz ve köyün ikinci bağlamının dört kaydı yeniden
-incelenecek. Veri dondurulmadı, ana deney yapılmadı.
+60 grup ve 180 karşıtlık içerir. **240 örneğin tamamı onaylandı.**
+Ceren'in 228 kararı korundu. Hilal Ay ortak inceleme sonunda sekiz dükkân ve
+dört köy kaydını onayladı. Ret veya bekleyen kayıt yok. Veri dondurulmadı,
+ana deney yapılmadı.
 [Denetim ve kalan işler](docs/controlled_revision_audit.md) ·
-[Doğrulama kaydı](docs/validation/controlled_revision_2026-12-20.json)
+[Son inceleme kaydı](docs/validation/controlled_human_review_2026-12-20.json)
 
 **İP4 kod hazırlığı:** [Kontrollü deney çalıştırıcısı](docs/controlled_experiment.md)
 eklendi. Gerçek çıkarım öncesinde incelemeleri, protokolü ve sabit veri
@@ -198,10 +198,10 @@ hazırlık komutu kalan kararları model yüklemeden gösterir:
 
 Her örnekte bir gerçek insan incelemesi yeterlidir. Eski 120+120 ataması
 yürürlükten kalktı. Hilal için ikinci bir toplu inceleme gerekmiyor.
-Değişen veya tartışmalı cümleler birlikte değerlendirilecek.
-[12 cümleyi inceleyin](data/review_batches/controlled_v2_dukkan_koy_revision/review_packet.md)
-ve [kısmi karar aktarımı ile çift analizi](docs/paired_analysis_and_shared_review.md)
-adımlarını izleyin. Veri onayı, iki araştırmacının protokol kabulünden ayrıdır.
+Değişen veya tartışmalı cümleler birlikte değerlendirilir.
+[Hilal Ay'ın 12 kararı](data/review_batches/controlled_v2_dukkan_koy_revision/hilal_decisions.csv)
+ve [incelemenin doğrulanması](docs/paired_analysis_and_shared_review.md)
+kayıtlıdır. Veri onayı, iki araştırmacının protokol kabulünden ayrıdır.
 
 V0.6 taslağı word NLL'yi ana ölçüt; entropy, token başına NLL ve rank'i
 tamamlayıcı olarak önerir. Kapsam ve entropy araştırması korunur. Ana ölçüm için
@@ -220,7 +220,7 @@ Her pakette birden fazla alt görev, çıktı ve kabul koşulu bulunur. GitHub i
 | [İP4 — Ana deney ve istatistiksel analiz](https://github.com/hillalay/turkish-morph-uncertainty/issues/6) | Doğrulanmış ana deney, tekrar üretilebilir tablo/grafikler ve sınırlılık incelemesi | İP2 ve İP3 |
 | [İP5 — Akademik makale ve final teslim paketi](https://github.com/hillalay/turkish-morph-uncertainty/issues/7) | Güncel hedef: bulgularla tamamlanmış proje raporu, kaynakça ve tekrar üretim kılavuzu; makale biçimi isteğe bağlı | Sonuç bölümleri ve kapanış için İP4 |
 
-İP2 pilotunun değerlendirilmesi ve İP3 incelemesi tamamlandığında nihai
+İP2 pilotu değerlendirilip protokol ve hesaplama profili kabul edildiğinde nihai
 sürüm kararı verilebilir. Başlangıç bütçesi 200–300 örnekti. 240 aday
 istatistiksel yeterlilik garantisi sağlamaz. İP5'in giriş, ilgili çalışmalar
 ve yöntem taslağı hazır. Sonuçlar İP4 sonrasında yazılacak.

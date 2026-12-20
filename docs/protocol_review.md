@@ -8,7 +8,7 @@ Tam öneri [araştırma protokolündedir](research_protocol.md).
 | --- | --- | --- |
 | Araştırma ve metrik | Teknik öneri: word NLL ana; token başına NLL, entropy ve rank tamamlayıcı; ortak prefix/konum tanıları ayrı | Entropy hedef olasılığı veya doğruluk değildir; kapsamdan çıkarılmadı. |
 | İlk pilot | Mevcut 40 onaylı kayıtla tamamlanan Experiment 002 ve metrik tanısı | 31 hedef tek tokenlı; isimlerde aynı kök/prefix çift adayı yok. Bu pilot ana araştırma sonucuna yeterli sayılmayacak. |
-| Ana veri adayı | 240 teknik aday, 30 kök × 4 biçim × 2 bağlam | Gerçek insan incelemesi ve karşıtlık dengesi gerekli; sayı zorunluluk veya güç garantisi değil. |
+| Ana veri adayı | 240 teknik aday, 30 kök × 4 biçim × 2 bağlam | İnsan incelemesi tamamlandı. Örnek sayısı istatistiksel güç garantisi sağlamaz. |
 | Analiz | Çift farkları; POS/karşıtlık ayrı; önce kök içinde, sonra eşit kök ağırlığı; eksik çiftli aile ilgili özette eksik sayılır | Kod hazır; bootstrap 5.000 tekrar, seed `20261213`; az kökte iddialar sınırlı. |
 | Sayısal referans | Eski arşiv ve tolerans korunacak; farkın nedeni araştırılacak | Yerelde 40/40 tekrar eşit ama arşivle 0/40 tolerans içinde. Yeni donanım referansı kabulü otomatik yapılmadı. |
 | Ders teslimi | Öncelik anlaşılır, tekrar üretilebilir proje raporu | Kullanıcıya göre tarih baskısı ve zorunlu makale şablonu yok. |
@@ -16,8 +16,8 @@ Tam öneri [araştırma protokolündedir](research_protocol.md).
 ## İnsan kararları
 
 Örnek başına bir gerçek insan kararı yeterli. Eski 120+120 ataması kaldırıldı.
-Ceren'in veri incelemesinden 228 onay korundu. 12 değişen kayıt birlikte
-değerlendirilecek. [Veri incelemesi](paired_analysis_and_shared_review.md)
+Ceren'in 228 onayı korundu. Hilal Ay ortak incelemede değişen 12 kaydı
+onayladı. 240 kayıt için insan incelemesi tamamlandı. [Veri incelemesi](paired_analysis_and_shared_review.md)
 aşağıdaki iki **protokol** kararından ayrıdır.
 
 | İnceleyen | Durum | Karar ve tarih |

@@ -1,37 +1,41 @@
 # İnsan incelemesi ve çift analizi
 
-20 Aralık 2026 · **228 onay, 12 bekleyen kayıt, 0 ret**.
-Her örnek için bir gerçek insan incelemesi yeterli. Ceren'in 240 kararı ve
-sev düzeltmesi esas alındı. Hilal'in ikinci bir 120 kayıtlık grubu taraması
-gerekmiyor. Değişen veya tartışmalı örnekleri birlikte çözün. Bu kararlar
-iki ayrı araştırmacının protokol v0.6 kabulü yerine geçmez.
+20 Aralık 2026 · **240 onay, 0 ret, 0 bekleyen kayıt**.
+Her örnek için bir gerçek insan incelemesi yeterlidir. Değişen veya
+tartışmalı örnekler birlikte değerlendirilir. [Eski 120+120 ataması](../data/review_batches/controlled_v2_shared/assignment.json)
+tarihsel kayıttır. Hilal'in ikinci bir 120 kayıtlık grubu incelemesi gerekmez.
 
-[Eski 120+120 dağılımı](../data/review_batches/controlled_v2_shared/assignment.json)
-ve iki kişiye ayrılan tablolar tarihsel kayıttır. Güncel iş akışında
-[12 cümlelik paket](../data/review_batches/controlled_v2_dukkan_koy_revision/review_packet.md)
-ve [kısmi tablo](../data/review_batches/controlled_v2_dukkan_koy_revision/pending.csv) kullanılır.
-İki dükkân grubu ve ikinci köy grubunda dört biçimi birlikte değerlendirin.
-Yüzey, açık ek sayısı, seçili analiz ve alternatifleri, bağlamın doğallığını
-ve karşılaştırılabilirliği kontrol edin. Devam metni yalnız inceleme içindir.
+| İnceleyen | Onay | Kapsam |
+| --- | ---: | --- |
+| Ceren | 228 | Sev sürümünden taşınan kararlar, özgün tarih ve notlarıyla korundu |
+| Hilal Ay | 12 | Ortak incelemede kabul edilen sekiz dükkân ve köyün ikinci bağlamındaki dört kayıt |
 
-Kopyada yalnız `status`, `reviewer`, `reviewed_at`, `notes` alanlarını değiştirin.
-Onay veya ret için gerçek ad ve saat dilimli ISO 8601 tarih gerekir. Ret
-gerekçesini notlara yazın. Bekleyen satırda ad ve tarih boş kalır. Dosyayı
-virgülle ayrılmış UTF-8 CSV olarak saklayın.
+Hilal Ay [12 cümlelik paketi](../data/review_batches/controlled_v2_dukkan_koy_revision/review_packet.md)
+inceledikten sonra 12 kaydın tümünü açıkça onayladı. Kayıt zamanı
+`2026-12-20T16:36:57.046485+03:00` tüm grup için ortaktır.
+[İlk boş tablo](../data/review_batches/controlled_v2_dukkan_koy_revision/pending.csv) ve paketin başlığı
+inceleme öncesine aittir. [Hilal Ay'ın kararları](../data/review_batches/controlled_v2_dukkan_koy_revision/hilal_decisions.csv)
+ayrı saklanır. Güncel durum [review.json](../data/main/controlled_v2_dukkan_koy_revision/review.json)
+ve [son doğrulama kaydında](../docs/validation/controlled_human_review_2026-12-20.json) yer alır.
+Bu kararlar iki araştırmacının protokol v0.6 kabulünden ayrıdır.
+
+## Kararları bağımsız kopyada doğrulama
+
+[İlk geçişi yeni dizinlerde üretin](controlled_main_dataset.md#tekrar-üretim-ve-inceleme).
+Ardından yalnız bu kopyaya kayıtlı kararları aktarın. Yeni ad veya tarih üretilmez.
 
 ```powershell
 $plan = 'data/design/controlled_main_plan.dukkan_koy_revision.v1.json'
-$data = 'data/main/controlled_v2_dukkan_koy_revision'
-Copy-Item data/review_batches/controlled_v2_dukkan_koy_revision/pending.csv .cache/revision_decisions.csv
-# Yalnız gerçek kararlar kaydedildikten sonra çalıştırın.
-.venv/Scripts/python.exe -B scripts/shared_controlled_review.py --plan $plan --dataset-dir $data merge --csv .cache/revision_decisions.csv
+$data = '.cache/rebuild/data'
+$csv = 'data/review_batches/controlled_v2_dukkan_koy_revision/hilal_decisions.csv'
+.venv/Scripts/python.exe -B scripts/shared_controlled_review.py --plan $plan --dataset-dir $data merge --csv $csv
 .venv/Scripts/python.exe -B scripts/build_controlled_dataset.py --plan $plan --output-dir $data --check --require-reviewed
+(Get-FileHash "$data/review.json").Hash -eq (Get-FileHash 'data/main/controlled_v2_dukkan_koy_revision/review.json').Hash
 ```
 
-Kısmi içe aktarma diğer kararları korur ve `review.json` dosyasını atomik
-günceller. Önceki kararı değiştiren, içerik veya hash uyuşmazlığı içeren,
-yabancı veya yinelenen satırlar reddedilir. Bekleyen ya da reddedilen kayıt
-varsa son kontrol durur. Metin düzeltmesi için yeni sürüm ve yeni inceleme gerekir.
+Kısmi içe aktarma diğer kararları korur. İçerik, kimlik veya hash değişikliği
+ve mevcut kararın üzerine yazılması reddedilir. İleride metin değişirse yeni
+sürüm ve etkilenen örnekler için yeni inceleme gerekir.
 
 ## Metrik ve donanım önerisi
 

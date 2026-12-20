@@ -7,9 +7,10 @@ tasarımı kararı bekliyor. RTX 4070 sapması A4 kapsamında açık; RTX 3060�
 Experiment 002’nin NLL değerleri eski 40 kaydın tamamıyla birebir eşleşiyor.
 
 İP3'te 30 kök, 60 grup ve 180 karşıtlık içeren yeni aday teknik kontrollerden geçti.
-Ceren'in 228 onayı korundu, 12 değişen kayıt bekliyor, 0 ret var.
+Ceren'in 228 onayı korundu. Hilal Ay ortak incelemede değişen 12 kaydı onayladı.
+[240/240 onay, 0 ret, 0 bekleyen](validation/controlled_human_review_2026-12-20.json).
 Örnek başına bir gerçek insan incelemesi yeterli. Eski 120+120 bölüşümü
-kaldırıldı. Değişen ve tartışmalı cümleler birlikte çözülecek.
+kaldırıldı. Değişen ve tartışmalı cümleler birlikte değerlendirilir.
 [Denetim ve kalan kararlar](controlled_revision_audit.md).
 
 Ekip: Hilal Ay ve Ceren (`cerentolunay`), iki kişi. Bu ortak planlama aşamasından
@@ -84,8 +85,8 @@ birlikte değerlendirilmelidir. Belgenin normatif kuralları geçerliliğini kor
 Arayüz bu araştırmanın tamamlanma koşulu değildir. Rapor, CSV/JSONL ve
 üretilen grafikler inceleme/sunum için yeterlidir. İstenirse ana rapordan sonra
 kayıtlı sonuçları okuyan küçük bir görüntüleyici değerlendirilebilir; bunun
-için yeni zorunlu iş paketi açılmaz. Sonraki somut iş, İP3 kapsamında sürümlü
-karşılaştırma alanları ve insan incelemesine sunulacak kontrollü veri taslağıdır.
+için yeni zorunlu iş paketi açılmaz. İP3'te insan incelemesi tamamlandı.
+Sıradaki iş protokol ve hesaplama profili kararlarının kaydedilmesidir.
 
 ## 3. Takvim ve çalışma biçimi
 
@@ -233,11 +234,11 @@ olarak kullanılmıyor. D5 ve protokol kabulü tamamlanmadan #4 kapatılmaz.
 - [x] E2. Başlangıç bütçesi olarak toplam 200–300 onaylı örneği değerlendir.
   Bu sayı ders şartı veya istatistiksel yeterlilik garantisi değildir. Aynı birkaç
   kökten çok sayıda örnek üretmek yerine kök çeşitliliğini ve grup dengesini gözet.
-- [ ] E3. İsim/fiil ve ek sayısı düzeylerini mümkün olduğunca dengele; eksik hücreleri
+- [x] E3. İsim/fiil ve ek sayısı düzeylerini mümkün olduğunca dengele; eksik hücreleri
   kaydet. Bağlamları dilbilgisel ve anlamsal uygunluk açısından kontrol et.
 - [x] E4. Morfoloji üretimini, alternatif analizlerin korunmasını ve tokenizer
   hizalamasını doğrula. Kaynak, üretim yöntemi ve kullanım izinlerini belgele.
-- [ ] E5. Her kaydın bağlamını, seçili analizini ve ek sayısını gerçek bir insan
+- [x] E5. Her kaydın bağlamını, seçili analizini ve ek sayısını gerçek bir insan
   incelemesinden geçir. Otomatik kontrolü insan onayı olarak işaretleme.
 - [ ] E6. Tekrarları, kapsam dışı kayıtları ve grup üyeliklerini denetle. İnceleyen
   kişi/tarih, içerik hash'leri ve veri sürümüyle veri setini dondur.
@@ -248,17 +249,16 @@ kayıtlar ana deneyin onaylı veri setine girmez.
 
 [V2 aday veri belgesi](controlled_main_dataset.md): 15 isim + 15 fiil kökü,
 her birinde 4 biçim × 2 bağlam; 240 adayın tamamı teknik kontrollerden geçti.
-E2 işareti bütçenin değerlendirilmesini gösterir; 240 onaylı kayıt olduğunu
-göstermez. E3'ün hücre dengesi hazır. 12 kayıt için insan değerlendirmesi
-bekliyor. E5–E6 tamamlanmadan İP3 kapatılmaz.
+E3 ve E5 tamamlandı. E6 kapsamındaki nihai dondurma kararı bekliyor.
+Veri onayları protokol kabulü sağlamaz.
 
 ### F — Ana deneyi çalıştır
 
 Kod hazırlığı: [kontrollü deney çalıştırıcısı](controlled_experiment.md),
 çalıştırma config'i, veri/protokol kontrolü, dondurulmuş manifest bağı,
 eski dört referans kontrolü ve kalıcı sonuç doğrulaması uygulandı. **196 test
-geçti**; test çıkarımları sentetiktir. Gerçek hazırlıkta 12 veri incelemesi ve
-protokol/hesaplama kararları bekliyor. Bu yüzden aşağıdaki gerçek deney
+geçti**; test çıkarımları sentetiktir. İnsan incelemesi tamamlandı.
+Protokol, hesaplama profili ve veri dondurma kararları bekliyor. Bu yüzden aşağıdaki gerçek deney
 görevleri tamamlandı işaretlenmez.
 
 - [ ] F1. Dondurulmuş veri, model/tokenizer revizyonları ve protokol kimliğiyle
@@ -360,12 +360,12 @@ korunur, yeni onaylar yalnız gerçek incelemeyle kaydedilir.
 
 | Alan | Güncel değer |
 | --- | --- |
-| Aktif aşama | B/D5 protokol ve E3/E5 aday veri insan incelemesi |
-| İlk görev | Değişen 12 adayı birlikte incele, protokol/metrik ve hesaplama profili kararlarını kaydet |
+| Aktif aşama | B/D5 protokol ve E6 veri dondurma hazırlığı |
+| İlk görev | Protokol/metrik ve hesaplama profili kararlarını kaydet |
 | Takvim | Kullanıcıya göre tarih baskısı yok; kesin gün kaydedilmedi |
 | Grup üyeleri / iş dağılımı | Hilal Ay ve Ceren (`cerentolunay`); paket atamaları ekipçe belirlenecek |
 | Konu onayı / makale şablonu | Onay kaydı paylaşılmadı; zorunlu makale biçimi/şablonu yok |
-| Ana veri büyüklüğü | 240 teknik aday, 228 onay, 12 bekleyen kayıt, 0 ret |
+| Ana veri büyüklüğü | 240 onaylı aday, 0 bekleyen kayıt, 0 ret |
 | Tamamlanan yeni aşama | C1–C5, D1–D4: v3 ölçüm hattı, 40/40 entropy pilotu, keşifsel analiz ve 11 grafik |
 
 Yerel ilerleme: [başlangıç doğrulaması](baseline_check.md),

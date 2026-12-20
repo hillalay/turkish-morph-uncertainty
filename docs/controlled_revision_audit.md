@@ -2,8 +2,10 @@
 
 20 Aralık 2026 · `work/controlled-dataset-final-revision` · başlangıç `9a6415088bd177b759b5bdca5d099748faaa1576`
 
-**Ana deney için hazır değil.** 240 adayın 228 onayı korundu. [12 değişen kayıt](../data/review_batches/controlled_v2_dukkan_koy_revision/review_packet.md)
-insan kararı bekliyor. Protokol v0.6 taslak, veri dondurulmadı. Bu çalışmada
+**İnsan incelemesi tamamlandı. Ana deney için protokol ve dondurma kararları bekleniyor.**
+Ceren'in 228 onayı korundu. Hilal Ay ortak incelemede [12 değişen kaydı](../data/review_batches/controlled_v2_dukkan_koy_revision/hilal_decisions.csv)
+onayladı. [Son kontrol](validation/controlled_human_review_2026-12-20.json) 240/240 onayı doğruladı.
+Aşağıdaki ilk denetim kayıtları inceleme öncesindeki geçişe aittir.
 Nafie ağırlıkları yüklenmedi, gerçek çıkarım veya yeni GPU deneyi yapılmadı.
 
 [Makine kaydı](validation/controlled_revision_2026-12-20.json) ·
@@ -82,7 +84,8 @@ Dört model girdisi ve hizalama aynı kaldı. Sekiz sev kaydının tamamı korun
 | --- | ---: | ---: | ---: |
 | Ceren'in ilk birleşik CSV'si | 233 | 7 | 0 |
 | Sev manifesti | 237 | 3 | 0 |
-| Yeni aday | 228 | 0 | 12 |
+| Geçişten hemen sonra | 228 | 0 | 12 |
+| Hilal Ay'ın kararları aktarıldıktan sonra | 240 | 0 | 0 |
 
 Eski araç sürümler arası geçiş komutu sunmuyordu. Yeni yardımcı yalnız yeni
 dizinlere üretir. Önce kaynak plan, analizler, tokenizer, metadata ve insan
@@ -94,9 +97,10 @@ Denetim kaydı yedi dosyanın o andaki gerçek bayt hash'lerini içerir.
 Dondurma aşamasında yedi dosya yeniden doğrulanmalıdır.
 
 Eski config ilk taslağa bakıyordu. Yalnız iki girdi yolu güncellendi.
-Hazırlık çıkış kodu 2 ile durdu. Protokol taslağı, kabul edilen belge hash'i
-ve iki ekip kararı eksik. On iki karar bekliyor. Sürüm ve manifest henüz
-dondurulmadı. `--require-reviewed` ilk bekleyen kayıtta çıkış kodu 1 verdi.
+İlk geçişte `--require-reviewed` 12 bekleyen kayıt nedeniyle durdu.
+Ortak inceleme sonrasında bu kontrol geçti. Hazırlık komutu hâlâ 2 döndürüyor.
+Protokol taslak, kabul edilen belge hash'i ve iki ekip kararı eksik.
+Sürüm ve manifest henüz dondurulmadı.
 Derleme komutlarının varsayılanları tarihsel taslağa ait olduğundan güncel
 kılavuz açık yollar kullanıyor.
 
@@ -159,19 +163,17 @@ Pop-Location
 
 ## Bağımlılık sırasıyla kalan işler
 
-1. 12 satırı birlikte inceleyip gerçek kararları kaydedin. Bir ret varsa yeni
-   sürümde düzeltip etkilenen grupları yeniden doğrulayın.
-2. #3 ve #4 için pilot değerlendirmesini, metrikleri, karşıtlıkları, eksik
+1. #3 ve #4 için pilot değerlendirmesini, metrikleri, karşıtlıkları, eksik
    aile ve uzunluk raporunu, GPU tanısı ve hesaplama profilini karara bağlayın.
    İki araştırmacının gerçek protokol kabulünü ve belge hash'ini kaydedin.
-3. #5 için veri, karar ve tekrar üretim kontrollerini yeniden çalıştırın.
+2. #5 için veri, karar ve tekrar üretim kontrollerini yeniden çalıştırın.
    Hepsi onaylandığında doğrulanmış yedi dosyayı ayrı bir config ile dondurun.
-4. #6 için seçilen ortamda dört tarihsel referans geçerse ana ölçüme geçin.
+3. #6 için seçilen ortamda dört tarihsel referans geçerse ana ölçüme geçin.
    Kapsam, tekrar, çift analizi ve sınırlılıkları doğrulayın.
-5. #7 için gerçek bulguları ve yeniden üretim ekini rapora ekleyin.
+4. #7 için gerçek bulguları ve yeniden üretim ekini rapora ekleyin.
    Bu denetimde hiçbir issue kapatılmadı, push veya merge yapılmadı.
 
-## Değişen dosyalar
+## İlk veri revizyonunda değişen dosyalar
 
 - `README.md`
 - `configs/controlled_experiment.v1.json`

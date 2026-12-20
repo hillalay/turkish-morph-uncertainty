@@ -186,7 +186,9 @@ Entropy araştırmanın kapsamındadır; ilk/sonraki konumları ve token yollar�
 ayrıca gösterilir. Önceki entropy önceliği pilotun ortak-prefix tanılarıyla
 yeniden değerlendirildi. Bu, ana sonuçlar görülmeden hazırlanmış öneridir;
 iki ekip üyesinin protokol kabulü hâlâ bekleniyor.
-**228 onay, 12 bekleyen kayıt, 0 ret var**. Ana deney, nihai dışlamalar ve dondurma yapılmadı.
+**240/240 insan onayı var**. Ceren'in 228 onayı korundu. Hilal Ay ortak
+inceleme sonrasında 12 kaydı onayladı. Bekleyen kayıt ve ret yok.
+Veri dondurulmadı ve ana deney yapılmadı.
 İnceleme CSV’si ve içe aktarma aracı yalnız açık insan kararlarını kaydeder.
 
 ## Analiz, dışlama ve karar kaydı

@@ -261,66 +261,66 @@
     {
       "sample_id": "main-n16-c01-f1",
       "sample_sha256": "fc96d2d4055a4970bc1ff7b29e8a969436f40444933f9d8d9a982fc41f5c56df",
-      "status": "pending",
-      "reviewer": null,
-      "reviewed_at": null,
-      "notes": ""
+      "status": "approved",
+      "reviewer": "Hilal Ay",
+      "reviewed_at": "2026-12-20T16:36:57.046485+03:00",
+      "notes": "Ortak incelemede hedef biçim, bağlam ve seçili morfolojik analiz onaylandı."
     },
     {
       "sample_id": "main-n16-c01-f2",
       "sample_sha256": "0d58c6bbe20a7ecb790635df7cf63b8e60e5493ef8ca4f3cf0ef8f03e6c2a404",
-      "status": "pending",
-      "reviewer": null,
-      "reviewed_at": null,
-      "notes": ""
+      "status": "approved",
+      "reviewer": "Hilal Ay",
+      "reviewed_at": "2026-12-20T16:36:57.046485+03:00",
+      "notes": "Ortak incelemede hedef biçim, bağlam ve seçili morfolojik analiz onaylandı."
     },
     {
       "sample_id": "main-n16-c01-f3",
       "sample_sha256": "88ac825ac48467a61374f20d9eec1a3057bcddc2e8694a844ae43eddd556a16c",
-      "status": "pending",
-      "reviewer": null,
-      "reviewed_at": null,
-      "notes": ""
+      "status": "approved",
+      "reviewer": "Hilal Ay",
+      "reviewed_at": "2026-12-20T16:36:57.046485+03:00",
+      "notes": "Ortak incelemede hedef biçim, bağlam ve seçili morfolojik analiz onaylandı."
     },
     {
       "sample_id": "main-n16-c01-f4",
       "sample_sha256": "eea83ea13f45ef21c130b1e0907a3d558bd3566fba6f6cacb2f6a136d85fdff9",
-      "status": "pending",
-      "reviewer": null,
-      "reviewed_at": null,
-      "notes": ""
+      "status": "approved",
+      "reviewer": "Hilal Ay",
+      "reviewed_at": "2026-12-20T16:36:57.046485+03:00",
+      "notes": "Ortak incelemede hedef biçim, bağlam ve seçili morfolojik analiz onaylandı."
     },
     {
       "sample_id": "main-n16-c02-f1",
       "sample_sha256": "b00b2f62f7b131c8aa5dea3f49858518e2fb275222b0f0c3f27daad6b57e6e8f",
-      "status": "pending",
-      "reviewer": null,
-      "reviewed_at": null,
-      "notes": ""
+      "status": "approved",
+      "reviewer": "Hilal Ay",
+      "reviewed_at": "2026-12-20T16:36:57.046485+03:00",
+      "notes": "Ortak incelemede hedef biçim, bağlam ve seçili morfolojik analiz onaylandı."
     },
     {
       "sample_id": "main-n16-c02-f2",
       "sample_sha256": "5a407c58b0ec56eda797b67899940ad72b5077c0ea308f8fc5cbff6b5d2f7547",
-      "status": "pending",
-      "reviewer": null,
-      "reviewed_at": null,
-      "notes": ""
+      "status": "approved",
+      "reviewer": "Hilal Ay",
+      "reviewed_at": "2026-12-20T16:36:57.046485+03:00",
+      "notes": "Ortak incelemede hedef biçim, bağlam ve seçili morfolojik analiz onaylandı."
     },
     {
       "sample_id": "main-n16-c02-f3",
       "sample_sha256": "fe95de03847dbff2d1d9939dacba24cceff8be1c3d8d55283fea382fb0c59a3c",
-      "status": "pending",
-      "reviewer": null,
-      "reviewed_at": null,
-      "notes": ""
+      "status": "approved",
+      "reviewer": "Hilal Ay",
+      "reviewed_at": "2026-12-20T16:36:57.046485+03:00",
+      "notes": "Ortak incelemede hedef biçim, bağlam ve seçili morfolojik analiz onaylandı."
     },
     {
       "sample_id": "main-n16-c02-f4",
       "sample_sha256": "e64d54ac92c4b4ec4af995c8b73c09a18b3c2f247e28c98da2e3dd07c6f0a572",
-      "status": "pending",
-      "reviewer": null,
-      "reviewed_at": null,
-      "notes": ""
+      "status": "approved",
+      "reviewer": "Hilal Ay",
+      "reviewed_at": "2026-12-20T16:36:57.046485+03:00",
+      "notes": "Ortak incelemede hedef biçim, bağlam ve seçili morfolojik analiz onaylandı."
     },
     {
       "sample_id": "main-n06-c01-f1",
@@ -421,34 +421,34 @@
     {
       "sample_id": "main-n07-c02-f1",
       "sample_sha256": "0c835c606632404f6e1a9abcca5f2a3cce1374a7d947864952b12dcc2d96f002",
-      "status": "pending",
-      "reviewer": null,
-      "reviewed_at": null,
-      "notes": ""
+      "status": "approved",
+      "reviewer": "Hilal Ay",
+      "reviewed_at": "2026-12-20T16:36:57.046485+03:00",
+      "notes": "Ortak incelemede hedef biçim, bağlam ve seçili morfolojik analiz onaylandı."
     },
     {
       "sample_id": "main-n07-c02-f2",
       "sample_sha256": "fde7dfca66d4cecf37addf3c7cf04ccdf160e8744369ca5bbf19da270ce1efca",
-      "status": "pending",
-      "reviewer": null,
-      "reviewed_at": null,
-      "notes": ""
+      "status": "approved",
+      "reviewer": "Hilal Ay",
+      "reviewed_at": "2026-12-20T16:36:57.046485+03:00",
+      "notes": "Ortak incelemede hedef biçim, bağlam ve seçili morfolojik analiz onaylandı."
     },
     {
       "sample_id": "main-n07-c02-f3",
       "sample_sha256": "f48e8ae1736986f6d2ce78a8260efa3e8cc7351b82763639e719e202b5d0c36c",
-      "status": "pending",
-      "reviewer": null,
-      "reviewed_at": null,
-      "notes": ""
+      "status": "approved",
+      "reviewer": "Hilal Ay",
+      "reviewed_at": "2026-12-20T16:36:57.046485+03:00",
+      "notes": "Ortak incelemede hedef biçim, bağlam ve seçili morfolojik analiz onaylandı."
     },
     {
       "sample_id": "main-n07-c02-f4",
       "sample_sha256": "36a02301d2734ab29e462a12610e5ffc83db60c4ffc4c48d52d261f2ec621bfc",
-      "status": "pending",
-      "reviewer": null,
-      "reviewed_at": null,
-      "notes": ""
+      "status": "approved",
+      "reviewer": "Hilal Ay",
+      "reviewed_at": "2026-12-20T16:36:57.046485+03:00",
+      "notes": "Ortak incelemede hedef biçim, bağlam ve seçili morfolojik analiz onaylandı."
     },
     {
       "sample_id": "main-n08-c01-f1",

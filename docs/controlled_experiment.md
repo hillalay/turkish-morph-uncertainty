@@ -3,7 +3,7 @@
 20 Aralık 2026 · [#6](https://github.com/hillalay/turkish-morph-uncertainty/issues/6)
 
 Taslak config [güncel 240 adaya](controlled_main_dataset.md) bağlı.
-**228 onay, 12 bekleyen kayıt, 0 ret.** Gerçek ana deney çalıştırılmadı.
+**240 onay, 0 bekleyen kayıt, 0 ret.** Gerçek ana deney çalıştırılmadı.
 Örnek başına bir gerçek insan kararı yeterli. İki protokol kararı ayrıca gerekiyor.
 
 ## Hazır olan kod
@@ -33,9 +33,9 @@ Hazırlık kontrolü çıkış kodu `0` ile hazır, `2` ile bekleyen işler oldu
 
 ## Gerçek çalıştırma öncesinde gereken kayıtlar
 
-1. [Veri inceleme akışı](controlled_main_dataset.md) ile bütün kayıtların gerçek
-   insan incelemesini tamamlayın; reddedilenleri gerekçeli yeni veri sürümünde
-   düzeltin/dışlayın. Boş inceleme tablosu onay sayılmaz.
+1. [Veri incelemesi](controlled_main_dataset.md) tamamlandı. Güncel manifesti
+   `--check --require-reviewed` ile doğrulayın. Aday değişirse önceki
+   kararların geçerliliğini yeniden değerlendirin.
 2. Protokolü ekipçe değerlendirin. Gerçek karar oluştuğunda config'te protokol
    sürümü, `status=accepted`, seçilen `primary_metric` ve iki farklı ekip
    üyesinin `reviewer`, saat dilimli `reviewed_at`, `decision=accepted`
@@ -105,7 +105,7 @@ eşitliği, v3 sonuç ve CSV bütünlüğü, eski referans başarısızlığınd
 kullanır; proje verisine insan onayı yazmaz. Test fixture'ındaki başarılı
 referans karşılaştırması gerçek RTX 4070 referans kabulü değildir. Gerçek
 hazırlık kontrolü için [ilk taslağın](validation/controlled_experiment_2026-12-19.json)
-ve [güncel adayın](validation/controlled_revision_2026-12-20.json) kayıtları ayrıdır.
+ve [insan incelemesi tamamlanan adayın](validation/controlled_human_review_2026-12-20.json) kayıtları ayrıdır.
 
 Ana sonuç ölçümü, kontrol alt kümesinin gerçek tekrarı, kök düzeyinde bağımlılığı
 gözeten analiz/belirsizlik aralıkları ve ana deney grafikleri henüz yapılmadı.

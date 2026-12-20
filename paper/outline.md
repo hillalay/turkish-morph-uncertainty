@@ -96,10 +96,10 @@ hücreler 30/60/30 kayıttır. 60 grup ve 180 yönlü karşıtlık bulunur.
 
 Gerçek Zeyrek analizleri ve sabit tokenizer hizalaması 240/240 adayda doğrulandı;
 120 hedef tek, 120 hedef iki tokenlıdır. Örnek başına bir insan incelemesi
-yeterli kabul edildi. Ceren'in 228 onayı korundu. Dükkân ve köy gruplarında
-değişen 12 kayıt ortak değerlendirmeyi bekliyor. Bu sayılar veri hazırlığına aittir. Seçili analiz,
-bağlam uygunluğu ve grup karşılaştırılabilirliği incelemesinden sonra adaylar
-düzeltilebilir/dışlanabilir. Üç aday eski pilotla tam prefix/hedef eşleşir;
+yeterli kabul edildi. Ceren'in 228 onayı korundu. Ortak inceleme sonrasında
+Hilal Ay dükkân ailesindeki sekiz ve köyün ikinci bağlamındaki dört kaydı
+onayladı. Böylece 240 adayın tamamı insan onayı aldı. Protokol kabulü ve
+verinin dondurulması bekleniyor. Üç aday eski pilotla tam prefix/hedef eşleşir;
 bağımsız held-out küme iddiası kurulmaz. [Veri belgesi](../docs/controlled_main_dataset.md)
 ve içerik/grup hash'lerine bağlı inceleme manifesti ayrıntıları verir.
 
@@ -198,8 +198,8 @@ karşılaştırmalarını ve tek/çok token ayrımını korumalıdır.
 V2 veriyi ve incelemeleri sabit içerik manifestine bağlayan ayrı deney
 çalıştırıcısı hazırlandı. Çalıştırıcı, ana veri öncesinde eski dört referansı
 korunan toleransla sınar; kesinti/hata günlüğü ve v3/CSV doğrulaması içerir.
-Akış sentetik model testleriyle doğrulandı; gerçek hazırlık kontrolü veri ve
-protokol kararlarının beklediğini gösterdi. Bu hazırlık ana deney sonucu değildir.
+Akış sentetik model testleriyle doğrulandı; gerçek hazırlık kontrolünde protokol
+kabulü ve veri dondurma adımları açık kaldı. Bu hazırlık ana deney sonucu değildir.
 
 İP4 tamamlandığında dondurulmuş veri, ölçüm kapsama oranı, hata dağılımları,
 etki büyüklükleri ve uygun belirsizlik aralıkları eklenecek.

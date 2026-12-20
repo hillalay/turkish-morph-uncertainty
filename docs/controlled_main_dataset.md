@@ -2,11 +2,11 @@
 
 20 Aralık 2026 · [İP3 / #5](https://github.com/hillalay/turkish-morph-uncertainty/issues/5)
 
-**240 adayın 228'i onaylı, 12'si bekliyor, 0 ret.** Veri dondurulmadı.
+**240/240 onay, 0 bekleyen, 0 ret.** Veri dondurulmadı.
 Ana deney yapılmadı. Protokol v0.6 için iki araştırmacının kabulü ayrıca gerekiyor.
 [İnceleme paketi](../data/review_batches/controlled_v2_dukkan_koy_revision/review_packet.md) ·
 [Denetim raporu](controlled_revision_audit.md) ·
-[Doğrulama kaydı](validation/controlled_revision_2026-12-20.json)
+[Son inceleme kaydı](validation/controlled_human_review_2026-12-20.json)
 
 Hilal Ay'ın Zeyrek adapter'ı, ek sayımı, v1 sözleşmesi ve tokenizer hizalaması
 yeniden kullanıldı. İnsan tarafından onaylı 40 örnek ve iki pilot deneyin
@@ -75,7 +75,7 @@ bağımlılıkların kendi koşulları geçerlidir; ağırlıklar veri paketinde
 | `groups.json` | Dört biçimin grup üyeliği; açık düşük/yüksek ekli çift kimlikleri |
 | `analyses.jsonl` | Gerçek Zeyrek analizleri, alternatifler ve seçili v1 örneğinin hash'i |
 | `review_sheet.csv` | İnsan incelemesi için aday metin, morfem yolu, token sayısı, içerik hash'i ve boş karar hücreleri |
-| `review.json` | Her tam v2 kayda ve grup manifestine bağlı insan kararları; 228 onay ve 12 bekleyen kayıt |
+| `review.json` | Her tam v2 kayda ve grup manifestine bağlı insan kararları; Ceren 228, Hilal Ay 12 |
 | `summary.json` | Aday dağılımları ve sınırlılıklar; onaylı deney sonucu değildir |
 | `metadata.json` | Kaynak/çıktı hash'leri, bağımlılıklar, tokenizer revizyonu/backend hash'i ve ayarlar |
 
@@ -112,7 +112,8 @@ Sürüm değişikliği bütün tam kayıt hash'lerini değiştirir. Araç yalnı
 eşleşirse durum, ad, tarih ve not aynen taşınır. Yeni manifest güncel kayıt
 hash'lerine ve tüm grupların kanonik hash'ine bağlıdır. Değişen 9 onay ve
 3 ret yerine 12 boş karar oluştu. `review_sheet.csv` her zaman boş şablondur.
-Güncel kararlar için `review.json` kullanılır.
+Ortak inceleme sonunda Hilal Ay sekiz dükkân ve dört köy kaydını onayladı.
+Ceren'in 228 kararı aynen korundu. Son durum `review.json` içindedir.
 
 ## Tekrar üretim ve inceleme
 
@@ -125,24 +126,22 @@ $env:HF_HUB_OFFLINE = '1'
 $env:TRANSFORMERS_OFFLINE = '1'
 $plan = 'data/design/controlled_main_plan.dukkan_koy_revision.v1.json'
 $data = 'data/main/controlled_v2_dukkan_koy_revision'
-.venv/Scripts/python.exe -B scripts/build_controlled_dataset.py --plan $plan --output-dir $data --check
+.venv/Scripts/python.exe -B scripts/build_controlled_dataset.py --plan $plan --output-dir $data --check --require-reviewed
 .venv/Scripts/python.exe -B scripts/revise_controlled_dataset.py --plan $plan --output-dir .cache/rebuild/data --packet-dir .cache/rebuild/packet
 ```
 
 Kaynak hash'leri UTF-8 LF ile, çıktı hash'leri dosya baytlarıyla hesaplanır.
 Eski betiklerin varsayılan yolları ilk taslağa aittir. Güncel planı ve veri
-yolunu açıkça verin. [12 kayıt için karar alma ve içe aktarma](paired_analysis_and_shared_review.md)
+yolunu açıkça verin. [Hilal Ay’ın kararlarını kopyada doğrulama](paired_analysis_and_shared_review.md)
 adımlarını izleyin. Önceki 120+120 ataması yürürlükten kalktı. Her örnekte
 bir gerçek insan kararı yeterlidir. Değişen ve tartışmalı örnekler birlikte ele alınır.
 
 ## Ana deneye geçiş
 
-Teknik aday hazırlığı tamamlandı. #3/#4 kapsamında metrik önceliği ve protokol
-kararı, gerçek insan incelemesi, varsa düzeltme/dışlama kaydı, veri sürümünün
-dondurulması ve RTX 4070 için hesaplama profili kararı hâlâ gereklidir. Bu
-şartlar oluşmadan bu dosyalar onaylı ana veri veya ana deney sonucu sayılmaz.
-Arayüz bu iş akışının gereği değildir; inceleme CSV/JSON ile yürütülebilir.
+İnsan incelemesi tamamlandı. #3/#4 kapsamında metrik önceliği, protokol ve
+hesaplama profili kararı bekleniyor. RTX 4070 sapması açık. #5 için veri ve
+kararların birlikte dondurulması gerekiyor.
 
-Bağımsız üretimde yedi veri dosyası ve iki inceleme dosyası bayt düzeyinde
-eşleşti. `--require-reviewed` bekleyen kayıtları reddetti. Bu teknik denetimler
-dilbilgisel uygunluk veya protokol kabulü sağlamaz.
+Bağımsız üretimde iki ilk inceleme dosyası ve kayıtlı kararlar aktarıldıktan
+sonra yedi veri dosyası bayt düzeyinde eşleşti. `--require-reviewed` geçti.
+Protokol kabulü ayrı bir adımdır.
