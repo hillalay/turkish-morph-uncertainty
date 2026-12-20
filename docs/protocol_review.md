@@ -1,6 +1,6 @@
 # Protokol v0.7 inceleme kaydı
 
-**20 Aralık 2026 · Taslak · Ceren’in nihai incelemesi bekleniyor**
+**20 Aralık 2026 · Taslak · Ceren tam metni onayladı (1/2 nihai kabul); Hilal Ay’ın tam metin kabulü bekleniyor**
 
 [İncelenecek metin](research_protocol_v0.7.md) · [Karar kaydı](protocol_decisions_v0.7.md) ·
 [Tarihsel v0.6](research_protocol.md) · [İP1 / #3](https://github.com/hillalay/turkish-morph-uncertainty/issues/3)
@@ -51,7 +51,7 @@ tam metne ilişkin olmalıdır. İstatistiksel ayrıntılar hâlâ öneridir.
 | Ekip üyesi | v0.7 kararı | İncelenen sürüm ve hash | Saat dilimli karar zamanı |
 | --- | --- | --- | --- |
 | Hilal Ay | Araştırma çerçevesi ve ölçüt sırası onaylandı (H6–H7). Tam metin kabulü ayrıca kaydedilecek. | v0.7 §§1, 3, 5 | — |
-| Ceren | Bekleniyor | — | — |
+| Ceren | Kabul (tam metin: K1–K3; çekirdek/ek ayrımı, gövde uzunluğu farkı Δ = −2, birincil ölçüt word NLL + 5.000 tekrarlı bootstrap ve tek referans ortam RTX 3060 Laptop / 4070 ayrımı onaylandı) | v0.7 · `30e65eb47580a45ee65ad9d10716a9422db5aca84b3f4485f4a330f6e758a0f1` | `2026-12-20T19:17:59+03:00` |
 
 Her kişi kabul veya değişiklik isteğini kapsamıyla açıkça bildirir. Yalnız
 gerçek karar ve zaman kaydedilir. Önceki tasarım görüşmeleri, kod katkısı,

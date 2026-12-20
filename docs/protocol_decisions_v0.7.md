@@ -4,7 +4,7 @@
 [Ortak inceleme formu](protocol_review.md) · [Bağımlılıklar](project_plan.md)
 
 Aşağıdaki kayıt, hangi konuda kimin karar verdiğini ve sonraki adım için
-hangi kanıtın eksik olduğunu gösterir. **Ceren’in tam metin üzerindeki nihai kararı bekleniyor.**
+hangi kanıtın eksik olduğunu gösterir. **Ceren v0.7 tam metnini onayladı (`30e65eb47580a45ee65ad9d10716a9422db5aca84b3f4485f4a330f6e758a0f1`, `2026-12-20T19:17:59+03:00`); Hilal Ay’ın aynı tam metin üzerindeki nihai kabulü bekleniyor (1/2).**
 
 ## Hilal Ay'ın bildirdiği kararlar
 
@@ -35,10 +35,10 @@ hangi kanıtın eksik olduğunu gösterir. **Ceren’in tam metin üzerindeki ni
 
 | No | Hilal Ay ve Ceren'in değerlendireceği konu | Durum ve beklenen kayıt |
 | --- | --- | --- |
-| K1 | Soru, sınırlı morfoloji kapsamı, sıfır ekin dışarıda kalması, pilotun konumu, ana ve ek tahmin hedefleri (T2) | Hilal’in çerçeve kararı H6’da. Ceren’in incelemesi bekleniyor. İki tasarımın bilimsel kullanımı ve pilot sonrası D5 kararı. |
-| K2 | Ölçüt önceliği, entropi tanıları, eksik birimler, tabakalar, örnekleme ve yorum sınırları (T1, T3, T4) | Ölçüt sırası için H7 geçerli. Teknik ayrıntılar açık. Ana sonuçlar görülmeden kabul veya gerekçeli değişiklik. |
-| K3 | Tek RTX 3060 Laptop profili ve çözülemeyen RTX 4070 sapmasının ayrı tanı olarak izlenmesi (H4) | Açık. Özgün dört kontrol ve toleranslar korunur. |
-| K4 | Aynı protokol metni üzerinde nihai iki karar | Açık. [İnceleme kaydında](protocol_review.md) sürüm, belge özeti, gerçek karar ve saat dilimli zaman. |
+| K1 | Soru, sınırlı morfoloji kapsamı, sıfır ekin dışarıda kalması, pilotun konumu, ana ve ek tahmin hedefleri (T2) | Hilal’in çerçeve kararı H6’da; Ceren v0.7 tam metnini onayladı (2026-12-20T19:17:59+03:00). İki tam metin kabulü tamamlandığında D5 kapanır. |
+| K2 | Ölçüt önceliği, entropi tanıları, eksik birimler, tabakalar, örnekleme ve yorum sınırları (T1, T3, T4) | Hilal için ölçüt sırası H7’de; Ceren v0.7 tam metniyle ölçüt sırasını, 5.000 tekrarlı bootstrap ayarlarını (tohum 20261213) ve yorum sınırlarını onayladı. Hilal’in teknik ayrıntı ve tam metin kabulü bekleniyor. |
+| K3 | Tek RTX 3060 Laptop profili ve çözülemeyen RTX 4070 sapmasının ayrı tanı olarak izlenmesi (H4) | Ceren tek RTX 3060 Laptop profilini ve 4070 ayrımını onayladı (2026-12-20T19:17:59+03:00); Hilal’in tercihi H4’te, tam metin kabulü bekleniyor. Özgün dört kontrol ve toleranslar korunur. |
+| K4 | Aynı protokol metni üzerinde nihai iki karar | 1/2 tamamlandı: Ceren v0.7 tam metnini onayladı (`30e65eb47580a45ee65ad9d10716a9422db5aca84b3f4485f4a330f6e758a0f1`, `2026-12-20T19:17:59+03:00`). Hilal Ay’ın aynı metin üzerindeki tam kabulü bekleniyor. |
 | K5 | Çekirdek ve ek küme için ayrı dondurma kararları | İkisi de bekliyor. K4 sonrasında her biri kendi girdi manifestiyle kaydedilir. |
 
 ## Uygulama ve yürütme engelleri

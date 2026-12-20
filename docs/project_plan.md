@@ -2,7 +2,7 @@
 
 20 Aralık 2026 · [Protokol v0.7](research_protocol_v0.7.md) nihai ekip
 incelemesine hazır. [Karar kaydı](protocol_decisions_v0.7.md) ve
-[inceleme formu](protocol_review.md) açık. Hilal Ay soru çerçevesini ve ölçüt sırasını onayladı. Ceren’in nihai incelemesi bekleniyor.
+[inceleme formu](protocol_review.md) açık. Ceren v0.7 tam metnini onayladı (1/2 nihai kabul, `2026-12-20T19:17:59+03:00`); Hilal Ay soru çerçevesini ve ölçüt sırasını onayladı, tam metin kabulü bekleniyor.
 Hilal’in v3 entropy/rank hattı, 40/40 örneklik Experiment
 002 ve keşifsel analizleri main’e alındı. C1–C5 ve D1–D4 uygulandı; D5 iki tasarımın
 bilimsel kullanımı ve analiz önerilerinin ortak kabulünü bekliyor.
