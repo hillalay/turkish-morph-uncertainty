@@ -186,6 +186,18 @@ ana deney yapılmadı.
 [Denetim ve kalan işler](docs/controlled_revision_audit.md) ·
 [Son inceleme kaydı](docs/validation/controlled_human_review_2026-12-20.json)
 
+[Uzunluğu eşleştirilmiş ek küme](docs/length_matched_supplement.md)
+35 farklı kök çiftiyle 140 kayıt içerir. Hilal Ay 18 isim ve 17 fiil
+çiftinin iki bağlamını da onayladı. Tüm karşıtlıklarda hedeflerin karakter
+ve token sayıları eşittir. Bu küme çekirdek veriden ayrı tutulur.
+[İnceleme paketi](data/supplementary/controlled_length_matched_supplement_v1/review_packet.md) ·
+[Doğrulama](docs/validation/length_matched_supplement_2026-12-20.json)
+
+[İki kümenin ayrı analizleri](docs/cohort_analysis.md) karakter ve token
+eşleşmelerini model ölçümü olmadan gösterir. Çekirdekte 180 karşıtlığın
+hiçbirinde iki sayı birlikte eşleşmez. Ek kümede 70 karşıtlığın tamamında
+eşleşir. İstatistiksel yöntemler protokol onayı bekliyor.
+
 **İP4 kod hazırlığı:** [Kontrollü deney çalıştırıcısı](docs/controlled_experiment.md)
 eklendi. Gerçek çıkarım öncesinde incelemeleri, protokolü ve sabit veri
 manifestini denetler; eski dört referans geçmezse ana ölçümü başlatmaz.
@@ -328,6 +340,7 @@ eklenmez. Arayüz, araştırma sorusunu veya ölçüm doğruluğunu tek başına
 | `data/main/controlled_v2_dukkan_koy_revision/` | Güncel aday, gruplar, gerçek analizler ve inceleme manifesti |
 | `data/review_batches/controlled_v2_dukkan_koy_revision/` | 12 kayıtlık karar tablosu ve inceleme paketi |
 | `data/review_batches/controlled_v2_shared/` | Tarihsel 120+120 ataması ve Ceren'in birleşik kararları |
+| `data/supplementary/controlled_length_matched_supplement_v1/` | Ayrı çapraz kök karşılaştırmaları, insan kararları ve hash manifesti |
 | `data/schema/` | Veri ve model sonuç şemaları |
 | `experiments/experiment_001_nafie_morphology/` | İlk 40 örneklik baseline'ın sonuçları, metadata'sı ve raporu |
 | `experiments/experiment_002_nafie_morphology_uncertainty/` | Aynı 40 kayıtta v3 NLL, entropy ve rank pilotu |

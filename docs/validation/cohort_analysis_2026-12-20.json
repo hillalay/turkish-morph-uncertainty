@@ -1,0 +1,43 @@
+{
+  "branch": "work/controlled-dataset-final-revision",
+  "head_before_uncommitted_changes": "294e4db9c8db6bea9401be597ef5ed58f704fac8",
+  "tests": {
+    "command": "python -B -m unittest discover -s tests -v",
+    "checkout": "LF checkout with pending changes overlaid and historical byte policies preserved",
+    "passed": 246,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "new_cohort_tests": 16,
+    "measurement_fixtures": "synthetic only"
+  },
+  "model_inference_performed": false,
+  "protocol_status": "draft",
+  "bootstrap_status": "proposed",
+  "protected_files_verified_unchanged": 119,
+  "independent_design_rebuild": {
+    "pythonhashseed": 113,
+    "byte_identical_files": 14
+  },
+  "cohorts": {
+    "controlled_v2_dukkan_koy_revision": {
+      "analysis_metadata": "results/analysis/cohort_design_v1/controlled/analysis_metadata.json",
+      "analysis_metadata_sha256": "b03275ff31290e99756555703b826c245c8aa5f72abb9f384fccd35f0c17d1c8",
+      "release_frozen": false,
+      "unchanged_review_sha256": "27761354ada23242ff0c044b61bb0d48eae48d6b6538e77748cc3e430f6337c5",
+      "approvals": {
+        "Ceren": 228,
+        "Hilal Ay": 12
+      }
+    },
+    "controlled_length_matched_supplement_v1": {
+      "analysis_metadata": "results/analysis/cohort_design_v1/supplementary/analysis_metadata.json",
+      "analysis_metadata_sha256": "1701f69bd35f085053c73c51a88227b0c551bd306f841b78c3747355b6409ae9",
+      "release_frozen": false,
+      "unchanged_review_sha256": "14a5a1a1dded00aa27f6c6797795e1955e3ce429899c799a9da45d2cc09a5614",
+      "approvals": {
+        "Hilal Ay": 140
+      }
+    }
+  }
+}

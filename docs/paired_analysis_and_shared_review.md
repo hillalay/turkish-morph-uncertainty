@@ -90,8 +90,10 @@ Yöntem:
    Sonuçlar nedensel etki veya çoklu karşılaştırmalar için anlamlılık iddiası
    olarak sunulmaz. CLI ile farklı seed/tekrar kullanımı keşifsel etiketlenir.
 
-Çıktılar çift bazlı CSV, aile ortalamaları/eksikleri ve aralıklarını içeren JSON,
-üç ana metrik için altı PNG/SVG dosyası ve izlenebilir analiz metadata'sıdır.
+[Güncel analiz](cohort_analysis.md) tasarım karşıtlıklarını ve uzunlukları
+ölçümden önce ayrı raporlar. Ölçüm sonrası çift bazlı CSV, aile ortalamaları,
+eksikler, aralıklar, üç metrik için özet ve aile grafikleri ile SHA-256
+kayıtları üretilir.
 Yeni bir metrik veya grafik eklemek mevcut karşılaştırmanın bootstrap çekimlerini
 değiştirmez. Eksik/hatalı deney de yalnız doğrulanmış ölçülmüş çiftleri ve açık
 eksik kapsamı gösterebilir; bitmiş deney ile tam ölçüm aynı şey değildir.

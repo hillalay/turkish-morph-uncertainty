@@ -1,0 +1,635 @@
+{
+  "cohort_id": "controlled_length_matched_supplement_v1",
+  "pairs": [
+    {
+      "matched_pair_id": "N01",
+      "pos": "NOUN",
+      "lower": {
+        "lemma": "liste",
+        "target": "listelere",
+        "segments": ["liste", "ler", "e"],
+        "target_token_ids": [2514, 1820]
+      },
+      "higher": {
+        "lemma": "not",
+        "target": "notlarıma",
+        "segments": ["not", "lar", "ım", "a"],
+        "target_token_ids": [3659, 23096]
+      },
+      "prefixes": ["Toplantıdan önce ", "Sunum sırasında "],
+      "continuation_for_review": "göz attım."
+    },
+    {
+      "matched_pair_id": "N02",
+      "pos": "NOUN",
+      "lower": {
+        "lemma": "cümle",
+        "target": "cümlelere",
+        "segments": ["cümle", "ler", "e"],
+        "target_token_ids": [6223, 1820]
+      },
+      "higher": {
+        "lemma": "söz",
+        "target": "sözlerime",
+        "segments": ["söz", "ler", "im", "e"],
+        "target_token_ids": [9891, 2393]
+      },
+      "prefixes": ["Editör bu kez ", "Öğretmen özellikle "],
+      "continuation_for_review": "dikkat çekti."
+    },
+    {
+      "matched_pair_id": "N03",
+      "pos": "NOUN",
+      "lower": {
+        "lemma": "çilek",
+        "target": "çileklere",
+        "segments": ["çilek", "ler", "e"],
+        "target_token_ids": [21328, 753]
+      },
+      "higher": {
+        "lemma": "dut",
+        "target": "dutlarıma",
+        "segments": ["dut", "lar", "ım", "a"],
+        "target_token_ids": [31180, 23096]
+      },
+      "prefixes": ["Pazarda herkes ", "Bu sabah müşteriler "],
+      "continuation_for_review": "ilgi gösterdi."
+    },
+    {
+      "matched_pair_id": "N04",
+      "pos": "NOUN",
+      "lower": {
+        "lemma": "pasta",
+        "target": "pastalara",
+        "segments": ["pasta", "lar", "a"],
+        "target_token_ids": [9776, 599]
+      },
+      "higher": {
+        "lemma": "kek",
+        "target": "keklerime",
+        "segments": ["kek", "ler", "im", "e"],
+        "target_token_ids": [8241, 40251]
+      },
+      "prefixes": ["Konuklar özellikle ", "Çocuklar bu kez "],
+      "continuation_for_review": "bayıldı."
+    },
+    {
+      "matched_pair_id": "N05",
+      "pos": "NOUN",
+      "lower": {
+        "lemma": "kablo",
+        "target": "kablolara",
+        "segments": ["kablo", "lar", "a"],
+        "target_token_ids": [9009, 599]
+      },
+      "higher": {
+        "lemma": "pil",
+        "target": "pillerime",
+        "segments": ["pil", "ler", "im", "e"],
+        "target_token_ids": [4877, 40251]
+      },
+      "prefixes": ["Teknisyen önce ", "Tamirci daha sonra "],
+      "continuation_for_review": "baktı."
+    },
+    {
+      "matched_pair_id": "N06",
+      "pos": "NOUN",
+      "lower": {
+        "lemma": "dolap",
+        "target": "dolaplara",
+        "segments": ["dolap", "lar", "a"],
+        "target_token_ids": [8797, 599]
+      },
+      "higher": {
+        "lemma": "raf",
+        "target": "raflarıma",
+        "segments": ["raf", "lar", "ım", "a"],
+        "target_token_ids": [7940, 23096]
+      },
+      "prefixes": ["Temizlik sırasında ", "Taşınırken "],
+      "continuation_for_review": "etiket yapıştırdım."
+    },
+    {
+      "matched_pair_id": "N07",
+      "pos": "NOUN",
+      "lower": {
+        "lemma": "tekne",
+        "target": "teknelere",
+        "segments": ["tekne", "ler", "e"],
+        "target_token_ids": [1016, 1820]
+      },
+      "higher": {
+        "lemma": "yat",
+        "target": "yatlarıma",
+        "segments": ["yat", "lar", "ım", "a"],
+        "target_token_ids": [1956, 23096]
+      },
+      "prefixes": ["Marinada görevli ", "Limanda teknisyen "],
+      "continuation_for_review": "baktı."
+    },
+    {
+      "matched_pair_id": "N08",
+      "pos": "NOUN",
+      "lower": {
+        "lemma": "gömlek",
+        "target": "gömleklere",
+        "segments": ["gömlek", "ler", "e"],
+        "target_token_ids": [14402, 753]
+      },
+      "higher": {
+        "lemma": "etek",
+        "target": "eteklerime",
+        "segments": ["etek", "ler", "im", "e"],
+        "target_token_ids": [10702, 40251]
+      },
+      "prefixes": ["Ütü yaparken ", "Dolabı toplarken "],
+      "continuation_for_review": "göz attım."
+    },
+    {
+      "matched_pair_id": "N09",
+      "pos": "NOUN",
+      "lower": {
+        "lemma": "koltuk",
+        "target": "koltuklara",
+        "segments": ["koltuk", "lar", "a"],
+        "target_token_ids": [5538, 599]
+      },
+      "higher": {
+        "lemma": "halı",
+        "target": "halılarıma",
+        "segments": ["halı", "lar", "ım", "a"],
+        "target_token_ids": [6362, 23096]
+      },
+      "prefixes": ["Temizlikçi önce ", "Eve gelen usta "],
+      "continuation_for_review": "baktı."
+    },
+    {
+      "matched_pair_id": "N10",
+      "pos": "NOUN",
+      "lower": {
+        "lemma": "otobüs",
+        "target": "otobüslere",
+        "segments": ["otobüs", "ler", "e"],
+        "target_token_ids": [4725, 753]
+      },
+      "higher": {
+        "lemma": "araç",
+        "target": "araçlarıma",
+        "segments": ["araç", "lar", "ım", "a"],
+        "target_token_ids": [5524, 279]
+      },
+      "prefixes": ["Garajda usta ", "Denetim sırasında görevli "],
+      "continuation_for_review": "baktı."
+    },
+    {
+      "matched_pair_id": "N11",
+      "pos": "NOUN",
+      "lower": {
+        "lemma": "defter",
+        "target": "defterlere",
+        "segments": ["defter", "ler", "e"],
+        "target_token_ids": [8141, 753]
+      },
+      "higher": {
+        "lemma": "kutu",
+        "target": "kutularıma",
+        "segments": ["kutu", "lar", "ım", "a"],
+        "target_token_ids": [6763, 23096]
+      },
+      "prefixes": ["Masayı toplarken ", "Sınıfta bugün "],
+      "continuation_for_review": "etiket yapıştırdım."
+    },
+    {
+      "matched_pair_id": "N12",
+      "pos": "NOUN",
+      "lower": {
+        "lemma": "mektup",
+        "target": "mektuplara",
+        "segments": ["mektup", "lar", "a"],
+        "target_token_ids": [8709, 599]
+      },
+      "higher": {
+        "lemma": "kart",
+        "target": "kartlarıma",
+        "segments": ["kart", "lar", "ım", "a"],
+        "target_token_ids": [14169, 279]
+      },
+      "prefixes": ["Yıllar sonra ", "Arşivi düzenlerken "],
+      "continuation_for_review": "yeniden baktım."
+    },
+    {
+      "matched_pair_id": "N13",
+      "pos": "NOUN",
+      "lower": {
+        "lemma": "teklif",
+        "target": "tekliflere",
+        "segments": ["teklif", "ler", "e"],
+        "target_token_ids": [3835, 753]
+      },
+      "higher": {
+        "lemma": "plan",
+        "target": "planlarıma",
+        "segments": ["plan", "lar", "ım", "a"],
+        "target_token_ids": [13882, 279]
+      },
+      "prefixes": ["Yönetim sonunda ", "Kurul bu kez "],
+      "continuation_for_review": "onay verdi."
+    },
+    {
+      "matched_pair_id": "N14",
+      "pos": "NOUN",
+      "lower": {
+        "lemma": "pencere",
+        "target": "pencerelere",
+        "segments": ["pencere", "ler", "e"],
+        "target_token_ids": [6862, 1820]
+      },
+      "higher": {
+        "lemma": "duvar",
+        "target": "duvarlarıma",
+        "segments": ["duvar", "lar", "ım", "a"],
+        "target_token_ids": [22614, 279]
+      },
+      "prefixes": ["Boyacı yanlışlıkla ", "Usta çalışırken "],
+      "continuation_for_review": "zarar verdi."
+    },
+    {
+      "matched_pair_id": "N15",
+      "pos": "NOUN",
+      "lower": {
+        "lemma": "anahtar",
+        "target": "anahtarlara",
+        "segments": ["anahtar", "lar", "a"],
+        "target_token_ids": [5364, 599]
+      },
+      "higher": {
+        "lemma": "kilit",
+        "target": "kilitlerime",
+        "segments": ["kilit", "ler", "im", "e"],
+        "target_token_ids": [6037, 40251]
+      },
+      "prefixes": ["Çilingir önce ", "Usta daha sonra "],
+      "continuation_for_review": "baktı."
+    },
+    {
+      "matched_pair_id": "N16",
+      "pos": "NOUN",
+      "lower": {
+        "lemma": "patates",
+        "target": "patateslere",
+        "segments": ["patates", "ler", "e"],
+        "target_token_ids": [10716, 753]
+      },
+      "higher": {
+        "lemma": "soğan",
+        "target": "soğanlarıma",
+        "segments": ["soğan", "lar", "ım", "a"],
+        "target_token_ids": [10113, 23096]
+      },
+      "prefixes": ["Aşçı önce ", "Yemeği hazırlarken annem "],
+      "continuation_for_review": "biraz tuz ekledi."
+    },
+    {
+      "matched_pair_id": "N17",
+      "pos": "NOUN",
+      "lower": {
+        "lemma": "motosiklet",
+        "target": "motosikletlere",
+        "segments": ["motosiklet", "ler", "e"],
+        "target_token_ids": [9441, 753]
+      },
+      "higher": {
+        "lemma": "bisiklet",
+        "target": "bisikletlerime",
+        "segments": ["bisiklet", "ler", "im", "e"],
+        "target_token_ids": [6240, 40251]
+      },
+      "prefixes": ["Yarıştan önce hakem ", "Park yerinde görevli "],
+      "continuation_for_review": "numara verdi."
+    },
+    {
+      "matched_pair_id": "N18",
+      "pos": "NOUN",
+      "lower": {
+        "lemma": "ayakkabı",
+        "target": "ayakkabılara",
+        "segments": ["ayakkabı", "lar", "a"],
+        "target_token_ids": [5519, 599]
+      },
+      "higher": {
+        "lemma": "elbise",
+        "target": "elbiselerime",
+        "segments": ["elbise", "ler", "im", "e"],
+        "target_token_ids": [22964, 2393]
+      },
+      "prefixes": ["Mağazada arkadaşım ", "Düğünde herkes "],
+      "continuation_for_review": "bayıldı."
+    },
+    {
+      "matched_pair_id": "V01",
+      "pos": "VERB",
+      "lower": {
+        "lemma": "dolaş",
+        "target": "dolaştım",
+        "segments": ["dolaş", "tı", "m"],
+        "target_token_ids": [769, 20950]
+      },
+      "higher": {
+        "lemma": "gez",
+        "target": "gezmedim",
+        "segments": ["gez", "me", "di", "m"],
+        "target_token_ids": [2100, 11949]
+      },
+      "prefixes": ["Dün çarşıyı ", "Tatilde eski mahalleyi "],
+      "continuation_for_review": "."
+    },
+    {
+      "matched_pair_id": "V02",
+      "pos": "VERB",
+      "lower": {
+        "lemma": "güven",
+        "target": "güvendim",
+        "segments": ["güven", "di", "m"],
+        "target_token_ids": [987, 2367]
+      },
+      "higher": {
+        "lemma": "kız",
+        "target": "kızmadım",
+        "segments": ["kız", "ma", "dı", "m"],
+        "target_token_ids": [1767, 20484]
+      },
+      "prefixes": ["O gün arkadaşıma ", "Dün kardeşime "],
+      "continuation_for_review": "."
+    },
+    {
+      "matched_pair_id": "V03",
+      "pos": "VERB",
+      "lower": {
+        "lemma": "çağır",
+        "target": "çağırdım",
+        "segments": ["çağır", "dı", "m"],
+        "target_token_ids": [6190, 812]
+      },
+      "higher": {
+        "lemma": "ara",
+        "target": "aramadım",
+        "segments": ["ara", "ma", "dı", "m"],
+        "target_token_ids": [2846, 812]
+      },
+      "prefixes": ["Sabah doktoru ", "Akşam komşuyu "],
+      "continuation_for_review": "."
+    },
+    {
+      "matched_pair_id": "V04",
+      "pos": "VERB",
+      "lower": {
+        "lemma": "katla",
+        "target": "katladım",
+        "segments": ["katla", "dı", "m"],
+        "target_token_ids": [676, 15050]
+      },
+      "higher": {
+        "lemma": "ser",
+        "target": "sermedim",
+        "segments": ["ser", "me", "di", "m"],
+        "target_token_ids": [818, 11949]
+      },
+      "prefixes": ["Temiz çarşafı ", "Yemekten sonra örtüyü "],
+      "continuation_for_review": "."
+    },
+    {
+      "matched_pair_id": "V05",
+      "pos": "VERB",
+      "lower": {
+        "lemma": "pişir",
+        "target": "pişirdim",
+        "segments": ["pişir", "di", "m"],
+        "target_token_ids": [3895, 2367]
+      },
+      "higher": {
+        "lemma": "tat",
+        "target": "tatmadım",
+        "segments": ["tat", "ma", "dı", "m"],
+        "target_token_ids": [1700, 20484]
+      },
+      "prefixes": ["Dün çorbayı ", "Akşam yemeğini "],
+      "continuation_for_review": "."
+    },
+    {
+      "matched_pair_id": "V06",
+      "pos": "VERB",
+      "lower": {
+        "lemma": "doğra",
+        "target": "doğradım",
+        "segments": ["doğra", "dı", "m"],
+        "target_token_ids": [2368, 10187]
+      },
+      "higher": {
+        "lemma": "soy",
+        "target": "soymadım",
+        "segments": ["soy", "ma", "dı", "m"],
+        "target_token_ids": [3402, 20484]
+      },
+      "prefixes": ["Salatalığı ", "Yemek için patatesi "],
+      "continuation_for_review": "."
+    },
+    {
+      "matched_pair_id": "V07",
+      "pos": "VERB",
+      "lower": {
+        "lemma": "harca",
+        "target": "harcadım",
+        "segments": ["harca", "dı", "m"],
+        "target_token_ids": [6910, 10187]
+      },
+      "higher": {
+        "lemma": "çek",
+        "target": "çekmedim",
+        "segments": ["çek", "me", "di", "m"],
+        "target_token_ids": [874, 11949]
+      },
+      "prefixes": ["Dün parayı ", "Geçen hafta maaşımı "],
+      "continuation_for_review": "."
+    },
+    {
+      "matched_pair_id": "V08",
+      "pos": "VERB",
+      "lower": {
+        "lemma": "bağla",
+        "target": "bağladım",
+        "segments": ["bağla", "dı", "m"],
+        "target_token_ids": [722, 15050]
+      },
+      "higher": {
+        "lemma": "çöz",
+        "target": "çözmedim",
+        "segments": ["çöz", "me", "di", "m"],
+        "target_token_ids": [1230, 11949]
+      },
+      "prefixes": ["Bu kez ipi ", "Yola çıkmadan önce halatı "],
+      "continuation_for_review": "."
+    },
+    {
+      "matched_pair_id": "V09",
+      "pos": "VERB",
+      "lower": {
+        "lemma": "süpür",
+        "target": "süpürdüm",
+        "segments": ["süpür", "dü", "m"],
+        "target_token_ids": [12508, 5068]
+      },
+      "higher": {
+        "lemma": "sil",
+        "target": "silmedim",
+        "segments": ["sil", "me", "di", "m"],
+        "target_token_ids": [48706, 2821]
+      },
+      "prefixes": ["Sabah yerleri ", "Dün mutfağı "],
+      "continuation_for_review": "."
+    },
+    {
+      "matched_pair_id": "V10",
+      "pos": "VERB",
+      "lower": {
+        "lemma": "tırman",
+        "target": "tırmandım",
+        "segments": ["tırman", "dı", "m"],
+        "target_token_ids": [9207, 812]
+      },
+      "higher": {
+        "lemma": "yürü",
+        "target": "yürümedim",
+        "segments": ["yürü", "me", "di", "m"],
+        "target_token_ids": [12235, 2821]
+      },
+      "prefixes": ["Sabah tepeye doğru ", "Akşam yamaca doğru "],
+      "continuation_for_review": "."
+    },
+    {
+      "matched_pair_id": "V11",
+      "pos": "VERB",
+      "lower": {
+        "lemma": "seyret",
+        "target": "seyrettim",
+        "segments": ["seyret", "ti", "m"],
+        "target_token_ids": [11161, 2638]
+      },
+      "higher": {
+        "lemma": "izle",
+        "target": "izlemedim",
+        "segments": ["izle", "me", "di", "m"],
+        "target_token_ids": [8353, 2821]
+      },
+      "prefixes": ["Dün maçı ", "Geçen hafta filmi "],
+      "continuation_for_review": "."
+    },
+    {
+      "matched_pair_id": "V12",
+      "pos": "VERB",
+      "lower": {
+        "lemma": "kurula",
+        "target": "kuruladım",
+        "segments": ["kurula", "dı", "m"],
+        "target_token_ids": [14192, 812]
+      },
+      "higher": {
+        "lemma": "yıka",
+        "target": "yıkamadım",
+        "segments": ["yıka", "ma", "dı", "m"],
+        "target_token_ids": [7217, 812]
+      },
+      "prefixes": ["Yemekten sonra tabakları ", "Sabah ellerimi "],
+      "continuation_for_review": "."
+    },
+    {
+      "matched_pair_id": "V13",
+      "pos": "VERB",
+      "lower": {
+        "lemma": "imzala",
+        "target": "imzaladım",
+        "segments": ["imzala", "dı", "m"],
+        "target_token_ids": [9675, 812]
+      },
+      "higher": {
+        "lemma": "yırt",
+        "target": "yırtmadım",
+        "segments": ["yırt", "ma", "dı", "m"],
+        "target_token_ids": [14509, 20484]
+      },
+      "prefixes": ["Önümdeki kâğıdı ", "Bu kez dilekçeyi "],
+      "continuation_for_review": "."
+    },
+    {
+      "matched_pair_id": "V14",
+      "pos": "VERB",
+      "lower": {
+        "lemma": "onayla",
+        "target": "onayladım",
+        "segments": ["onayla", "dı", "m"],
+        "target_token_ids": [2980, 15050]
+      },
+      "higher": {
+        "lemma": "ilet",
+        "target": "iletmedim",
+        "segments": ["ilet", "me", "di", "m"],
+        "target_token_ids": [1551, 11949]
+      },
+      "prefixes": ["Gelen talebi ", "Son raporu "],
+      "continuation_for_review": "."
+    },
+    {
+      "matched_pair_id": "V15",
+      "pos": "VERB",
+      "lower": {
+        "lemma": "eleştir",
+        "target": "eleştirdim",
+        "segments": ["eleştir", "di", "m"],
+        "target_token_ids": [3750, 2367]
+      },
+      "higher": {
+        "lemma": "savun",
+        "target": "savunmadım",
+        "segments": ["savun", "ma", "dı", "m"],
+        "target_token_ids": [5635, 812]
+      },
+      "prefixes": ["Toplantıda öneriyi ", "Dünkü konuşmamda kararı "],
+      "continuation_for_review": "."
+    },
+    {
+      "matched_pair_id": "V16",
+      "pos": "VERB",
+      "lower": {
+        "lemma": "sula",
+        "target": "suladım",
+        "segments": ["sula", "dı", "m"],
+        "target_token_ids": [881, 15050]
+      },
+      "higher": {
+        "lemma": "ek",
+        "target": "ekmedim",
+        "segments": ["ek", "me", "di", "m"],
+        "target_token_ids": [11358, 2821]
+      },
+      "prefixes": ["Bugün çiçekleri ", "Dün fideleri "],
+      "continuation_for_review": "."
+    },
+    {
+      "matched_pair_id": "V17",
+      "pos": "VERB",
+      "lower": {
+        "lemma": "taşı",
+        "target": "taşıdım",
+        "segments": ["taşı", "dı", "m"],
+        "target_token_ids": [1275, 812]
+      },
+      "higher": {
+        "lemma": "at",
+        "target": "atmadım",
+        "segments": ["at", "ma", "dı", "m"],
+        "target_token_ids": [11117, 812]
+      },
+      "prefixes": ["Dün kutuları ", "Geçen hafta eski eşyaları "],
+      "continuation_for_review": "."
+    }
+  ]
+}

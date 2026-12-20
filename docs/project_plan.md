@@ -13,6 +13,10 @@ Ceren'in 228 onayı korundu. Hilal Ay ortak incelemede değişen 12 kaydı onayl
 kaldırıldı. Değişen ve tartışmalı cümleler birlikte değerlendirilir.
 [Denetim ve kalan kararlar](controlled_revision_audit.md).
 
+[Ek veri kümesinde](length_matched_supplement.md) Hilal Ay 35 eşleştirilmiş
+kök çiftinin 140 kaydını onayladı. Çekirdek ve ek küme ayrı taslaklardır.
+İkisinin de dondurma kararı bekliyor.
+
 Ekip: Hilal Ay ve Ceren (`cerentolunay`), iki kişi. Bu ortak planlama aşamasından
 önce repoda bulunan çalışmaların tamamı Hilal Ay'a aittir. Aşağıdaki başlangıç
 kontrolleri önceki emeği yeniden üretilecek görev olarak tanımlamaz; yeni ortak
@@ -251,6 +255,11 @@ kayıtlar ana deneyin onaylı veri setine girmez.
 her birinde 4 biçim × 2 bağlam; 240 adayın tamamı teknik kontrollerden geçti.
 E3 ve E5 tamamlandı. E6 kapsamındaki nihai dondurma kararı bekliyor.
 Veri onayları protokol kabulü sağlamaz.
+
+[İki küme için ayrı analiz kodu ve tasarım raporları](cohort_analysis.md)
+hazırlandı. Ek küme deney çalıştırıcısı ve yöntem onayı bekleniyor. Önerilen
+bootstrap birimi çekirdekte kök ailesi, ek kümede iki bağlamı birlikte taşıyan
+tam kök çiftidir. Çekirdek çalıştırıcı ayarları yalnız çekirdek veriye bağlıdır.
 
 ### F — Ana deneyi çalıştır
 

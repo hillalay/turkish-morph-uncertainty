@@ -1,0 +1,38 @@
+{
+  "cohort_id": "controlled_length_matched_supplement_v1",
+  "mode": "design_only",
+  "model_inference_performed": false,
+  "analysis_source_sha256": "23908686629b30363290ebd7cc1a0a961a775c0678a2a900aba9f5a1669680dc",
+  "input_sha256": {
+    "dataset.jsonl": "1d17fa17cab17dd6787b4ced1328cf7375abfbe927174545d597376a9c626f0f",
+    "matched_pairs.json": "cd9de93289168580dec1cb330fec9011cc784c991c2ca62a89a09e73a9a04fff",
+    "analyses.jsonl": "31a19021bb69345277baf9c8b6912124a9ebe14d2e3bbd967b79742612758f62",
+    "review.json": "14a5a1a1dded00aa27f6c6797795e1955e3ce429899c799a9da45d2cc09a5614",
+    "summary.json": "2f044014ef44951fbd0bdce77f03ba456bd44dfb4ef0dd65dd7e0c89067b90ed",
+    "review_packet.md": "f65e34b2228b4ab9cddb5e332de71b6c9c275c2a3d4638286f88e658abdd8e26",
+    "metadata.json": "c7b782e7a3122b24bb099c5faade793a1f7ca0e7f2216401f7ab909b8e066fbe",
+    "sha256.json": "2f183eba167bd5bd48dfe2c815cfcabca4986ccf05f678a06e77193eeb3fbed3"
+  },
+  "dataset_dir": "data/supplementary/controlled_length_matched_supplement_v1",
+  "supporting_sha256": {
+    "scripts/analyze_supplementary_pairs.py": "23908686629b30363290ebd7cc1a0a961a775c0678a2a900aba9f5a1669680dc",
+    "scripts/paired_analysis.py": "86331ba478dd89eefa48a8597846320bd4661e9a6db3bc9add1e274d0fb1c02b",
+    "scripts/paired_plots.py": "fc30fb17af87fc4344a76b0d7b8c16b81fd9b7e0e2704e0d6e6c3bdf710d5398",
+    "scripts/run_controlled_experiment.py": "edbd89d36d0411bd0d0d44bfca7f1b6a556a3a3ab5637170d18dcd67f7930bef",
+    "scripts/build_controlled_dataset.py": "409e105b159d8788c509d7c63b5e16db696f2ff5da675388b97826f6ff6d97eb",
+    "scripts/build_length_matched_supplement.py": "da9a60af8fd622b1cfb1ff0175e2464ca01642f26d637493f6f3ea59ab7b1438",
+    "data/design/controlled_length_matched_supplement_v1.json": "9e98365b3101b7e3ae3028815b07eb21514eb3d688d52f7adf2bf6dd6ad29242",
+    "data/review_batches/controlled_length_matched_supplement_v1/decision.json": "b57eeb6f6598d7d82d638bb7310fde33f9f5eb8e395e28add1ea5cf31371edd4",
+    "data/schema/dataset.length_matched.v1.schema.json": "ce485c44ae621746eef8368f5d275507d54d8b0820133d614332afd04162a2cd"
+  },
+  "python_version": "3.13.5",
+  "matplotlib_version": "3.11.2",
+  "output_sha256": {
+    "design_pairs.csv": "63b1c9389e95902b9d48d12336750f71bf88341c854f5f852135051e6ae1a90e",
+    "matching.png": "b6f81c41d8cf0d3b1238f3f0b86f0e203cf877b7f49aaf0a16457f3a820ea17f",
+    "matching.svg": "1c2305b285749867074a0eed508dddbd054ff50caf083d15bfc2855ec63278a8",
+    "paired_summary.json": "007ca1eaec8fb937b801ce387ea72ca53914fb8dc87aa00eb6286dd849e5d442",
+    "target_lengths.png": "e671cb26f835e8b5c12ea84c11594bb94b30ddb35c04e5ebe4669055bccec54f",
+    "target_lengths.svg": "36c33d0c75cdb0be1635efcdd3fafb73b11f2c0736ac53bb0ec4448320391069"
+  }
+}

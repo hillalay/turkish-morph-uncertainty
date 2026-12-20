@@ -1,0 +1,33 @@
+{
+  "cohort_id": "controlled_v2_dukkan_koy_revision",
+  "mode": "design_only",
+  "model_inference_performed": false,
+  "analysis_source_sha256": "0c0816a79e352ed0ce3e841b9b5bfeb72a3e28d9777c37ea87aeb2bea6a3fe05",
+  "input_sha256": {
+    "dataset.jsonl": "639e98aae8fa3f1c167168ec03fc449f564a5de31730b135baa3300002c5c7e8",
+    "groups.json": "5aecd0ca65293dc57cdc8770d3eb49d9e868871bbe73e7188cb116f8fba45bb8",
+    "analyses.jsonl": "016cfc2f9024a553baccefed32ab468c4f6be972d17b6567ff4ca0c3d1bc61cb",
+    "summary.json": "9bcc95a8e99acd074e265a1d72b24ed55c36df7f95a92fbde2f8335d3cf4f8e2",
+    "review_sheet.csv": "5071044cc49062d3ef03f15cbe6600640f08186cf262324b9552e4810a51fc7d",
+    "review.json": "27761354ada23242ff0c044b61bb0d48eae48d6b6538e77748cc3e430f6337c5",
+    "metadata.json": "971413051f937dab12917e717bf7c416534d8cdd4c7638517d2a039d7f43076d"
+  },
+  "dataset_dir": "data/main/controlled_v2_dukkan_koy_revision",
+  "supporting_sha256": {
+    "scripts/analyze_controlled_pairs.py": "0c0816a79e352ed0ce3e841b9b5bfeb72a3e28d9777c37ea87aeb2bea6a3fe05",
+    "scripts/paired_analysis.py": "86331ba478dd89eefa48a8597846320bd4661e9a6db3bc9add1e274d0fb1c02b",
+    "scripts/paired_plots.py": "fc30fb17af87fc4344a76b0d7b8c16b81fd9b7e0e2704e0d6e6c3bdf710d5398",
+    "scripts/run_controlled_experiment.py": "edbd89d36d0411bd0d0d44bfca7f1b6a556a3a3ab5637170d18dcd67f7930bef",
+    "scripts/build_controlled_dataset.py": "409e105b159d8788c509d7c63b5e16db696f2ff5da675388b97826f6ff6d97eb"
+  },
+  "python_version": "3.13.5",
+  "matplotlib_version": "3.11.2",
+  "output_sha256": {
+    "design_pairs.csv": "062f4fd63099b6b6e1b939f5a471ad67ed3695c91fb149e8436152c213a0c990",
+    "matching.png": "ecf40f7ed9d87ad0dec4a799aca4212d2d42ba991c788f56cb00e7236a743281",
+    "matching.svg": "9004b7d38aba6d94b73549f878aec76ea3223e582c9d22b99a78fca963e4e629",
+    "paired_summary.json": "42eccc96bc422aa944a49208f7b9079180080b6ed8ecf5e0368b5e5206b29663",
+    "target_lengths.png": "1119403f660599c29ac9d240a508c8d77e9f76d8d280b089b365a8d528269efb",
+    "target_lengths.svg": "a42b4df2ff4d1bb01c16cf1be55fe13190a753d8852cd50beec67b3484948af0"
+  }
+}
