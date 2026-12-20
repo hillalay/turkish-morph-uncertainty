@@ -1,0 +1,271 @@
+{
+  "experiment_id": "experiment_001_nafie_morphology",
+  "status": "error",
+  "started_at_utc": "2026-12-19T17:20:41.726149+00:00",
+  "finished_at_utc": "2026-12-19T17:21:02.814117+00:00",
+  "model_id": "nafie-ai/nafie-473M",
+  "model_revision": "20477766abe4ca9e5ef3ef8891164a346887bba8",
+  "tokenizer_revision": "20477766abe4ca9e5ef3ef8891164a346887bba8",
+  "measurement_policy": "leading_space_in_target_v1",
+  "scoring_profile": "single_cuda_fp16_logsoftmax_fp32_v1",
+  "scoring_settings": {
+    "batch_size": 1,
+    "model_dtype": "torch.float16",
+    "log_softmax_dtype": "torch.float32",
+    "causal_logit_shift": -1,
+    "nll_reduction": "Python sum over FP32 token log probabilities"
+  },
+  "input_sha256": {
+    "data\\pilot\\morphology_pilot_dataset.jsonl": "84a3a48d0aa39816e5158441d59426f48a508f2a4b167ec51bacb0c90b56a31e",
+    "data\\pilot\\morphology_pilot_review.json": "63f0c9e77fd354ca88c2d7ce8bf4ca1882577b07f0c18e0bfd7f0919349ec147",
+    "data\\pilot\\morphology_pilot_analyses.jsonl": "6dc8542704a40ebe8187135773e6ad0d8808f67c439ec33f2701e9aff8f1eb4b"
+  },
+  "dataset_sha256": "84a3a48d0aa39816e5158441d59426f48a508f2a4b167ec51bacb0c90b56a31e",
+  "approved_count": 40,
+  "pending_count": 0,
+  "morphological_analysis_count": 79,
+  "git_head": "b1afe149e56c722c5e420667388b707b2908b1c8",
+  "source_sha256": {
+    "scripts\\run_morphology_baseline.py": "58371aa6b0b22f0f4aec7b61d4f0c32042df0195eac6ae13b8f899a6a5b6e796",
+    "scripts\\validate_dataset.py": "a07a2221e6ee70478e20a66ada1e9b05b48beacb348e9c90f8ddb80f98ed0594",
+    "src\\turkish_llm_morphology\\token_nll.py": "7ae35fe0b53e3cbea40b4473e23fd07b258060305fabaf24c6e825781c7b6b02",
+    "src\\turkish_llm_morphology\\token_boundary.py": "ba00f879e89a1210504d702a0e0347b3c4600f0cdab5bd26d1d40989846ca59c",
+    "src\\turkish_llm_morphology\\models\\nafie.py": "1a6b57d5c785efd0ef6c4174c611a623b89a3d3331beaf795926e2b231e5f4c8",
+    "src\\turkish_llm_morphology\\morphology\\dataset.py": "3a32a92f9cd60fb5d0a7219967abc262686ca8bb84446541453f1e03de09f490"
+  },
+  "reference_tolerance": {
+    "abs_tol": 0.0001,
+    "rel_tol": 1e-05
+  },
+  "load_warnings": [
+    {
+      "logger": "transformers.configuration_utils",
+      "message": "You are using a model of type `nafie` to instantiate a model of type ``. This may be expected if you are loading a checkpoint that shares a subset of the architecture (e.g., loading a `sam2_video` checkpoint into `Sam2Model`), but is otherwise not supported and can yield errors. Please verify that the checkpoint is compatible with the model you are instantiating.",
+      "transformers_stack": [
+        {
+          "file": "transformers\\models\\auto\\tokenization_auto.py",
+          "line": 807,
+          "function": "from_pretrained"
+        },
+        {
+          "file": "transformers\\configuration_utils.py",
+          "line": 896,
+          "function": "from_pretrained"
+        }
+      ]
+    }
+  ],
+  "warning_assessment": "AutoTokenizer uses trust_remote_code=False. In Transformers 5.22.1, tokenization_auto.py catches the unknown/custom AutoConfig ValueError and falls back to PreTrainedConfig (model_type=''). configuration_utils.py then warns about nafie versus the empty model_type. Reproduced with tokenizer-only loading; this warning does not identify the causal model class. The causal model is loaded separately with pinned, SHA-256-verified custom code and trust_remote_code=True. Check runtime model/config classes, empty loading diagnostics and finite forwards below. No architecture, checkpoint, tokenizer settings or logging filters changed.",
+  "successful_count": 4,
+  "failed_count": 0,
+  "not_attempted_count": 36,
+  "environment": {
+    "python": "3.13.3",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "torch": "2.14.1+cu126",
+    "transformers": "5.22.1",
+    "tokenizers": "0.23.3",
+    "huggingface_hub": "2.4.0",
+    "safetensors": "0.8.0",
+    "cuda_runtime": "12.6",
+    "cuda_available": true
+  },
+  "gpu": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "memory_before_load": {
+    "allocated_bytes": 0,
+    "reserved_bytes": 0,
+    "peak_allocated_bytes": 0,
+    "peak_reserved_bytes": 0,
+    "device_free_bytes": 7411335168,
+    "device_total_bytes": 8585216000
+  },
+  "tokenization_config": {
+    "tokenizer_id": "nafie-ai/nafie-473M",
+    "tokenizer_revision": "20477766abe4ca9e5ef3ef8891164a346887bba8",
+    "transformers_version": "5.22.1",
+    "tokenizers_version": "0.23.3",
+    "use_fast": true,
+    "add_special_tokens": false,
+    "padding": false,
+    "truncation": false,
+    "skip_special_tokens": false,
+    "clean_up_tokenization_spaces": false
+  },
+  "verified_sha256": {
+    "configuration_nafie.py": "5e504f0db6380cc3f1a9a216d5939505a617911deb8bdd9a4433e2a9beb033f9",
+    "modeling_nafie.py": "6ca6801bfe72db3b53388dad055e8362afe129e4465046eb01359caf29480120",
+    "config.json": "fd9518bb374c5495f86c76fb8f1c844ec8bab7806de09a00d6f2273e2e47f5a9",
+    "generation_config.json": "2a72d248d738a6f4650e95f8f84ca0d29244647f7f2487b33ac7a65b64edbcdb",
+    "tokenizer.json": "01125b1e34c915563546552555283a7fd183a522b66f856e8a9cebf0ab70b42a",
+    "tokenizer_config.json": "a1a584f73974811f7eff57a83203e499bf54186ed49f0897b50b32700c5ce183",
+    "model.safetensors": "3e5089e03079b26a1836b355189eceb158daefe2a1248043b5bfd8226ce3f963"
+  },
+  "loading_info": {
+    "missing_keys": [],
+    "unexpected_keys": [],
+    "mismatched_keys": [],
+    "error_msgs": []
+  },
+  "load_seconds": 15.203846699994756,
+  "memory_after_load": {
+    "allocated_bytes": 957573120,
+    "reserved_bytes": 1012924416,
+    "peak_allocated_bytes": 957573120,
+    "peak_reserved_bytes": 1012924416,
+    "device_free_bytes": 6398410752,
+    "device_total_bytes": 8585216000
+  },
+  "runtime_architecture": {
+    "model_class": "NafieForCausalLM",
+    "config_class": "NafieConfig",
+    "model_type": "nafie",
+    "architectures": [
+      "NafieForCausalLM"
+    ],
+    "tokenizer_class": "TokenizersBackend",
+    "model_dtype": "torch.float16",
+    "parameter_count": 473019392,
+    "config_dimensions": {
+      "vocab_size": 65536,
+      "hidden_size": 1024,
+      "num_hidden_layers": 36,
+      "max_position_embeddings": 1024
+    }
+  },
+  "inference_seconds": 1.8742597000091337,
+  "memory_after_evaluation": {
+    "allocated_bytes": 967010304,
+    "reserved_bytes": 1015021568,
+    "peak_allocated_bytes": 969304576,
+    "peak_reserved_bytes": 1015021568,
+    "device_free_bytes": 6358564864,
+    "device_total_bytes": 8585216000
+  },
+  "error": {
+    "type": "RuntimeError",
+    "message": "First-four reference mismatch; remaining inference halted for investigation",
+    "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\VICTUS\\REPOS\\turkish-morph-uncertainty\\scripts\\run_morphology_baseline.py\", line 451, in run_experiment\n    raise RuntimeError(\"First-four reference mismatch; remaining inference halted for investigation\")\nRuntimeError: First-four reference mismatch; remaining inference halted for investigation\n"
+  },
+  "reference_comparisons": [
+    {
+      "sample_id": "morph-v1-001",
+      "target": "geldim",
+      "pass": false,
+      "expected_token_count": 1,
+      "actual_token_count": 1,
+      "expected_word_nll": 5.2880983353,
+      "actual_word_nll": 5.290703773498535,
+      "word_nll_delta": 0.0026054381985352038,
+      "expected_normalized_nll": 5.2880983353,
+      "actual_normalized_nll": 5.290703773498535,
+      "normalized_nll_delta": 0.0026054381985352038
+    },
+    {
+      "sample_id": "morph-v1-002",
+      "target": "geldik",
+      "pass": false,
+      "expected_token_count": 1,
+      "actual_token_count": 1,
+      "expected_word_nll": 9.1152467728,
+      "actual_word_nll": 9.117852210998535,
+      "word_nll_delta": 0.0026054381985343156,
+      "expected_normalized_nll": 9.1152467728,
+      "actual_normalized_nll": 9.117852210998535,
+      "normalized_nll_delta": 0.0026054381985343156
+    },
+    {
+      "sample_id": "morph-v1-003",
+      "target": "gelmedim",
+      "pass": false,
+      "expected_token_count": 2,
+      "actual_token_count": 2,
+      "expected_word_nll": 7.9363057613,
+      "actual_word_nll": 7.937591075897217,
+      "word_nll_delta": 0.0012853145972169244,
+      "expected_normalized_nll": 3.9681528807,
+      "actual_normalized_nll": 3.9687955379486084,
+      "normalized_nll_delta": 0.0006426572486084581
+    },
+    {
+      "sample_id": "morph-v1-004",
+      "target": "gelmedik",
+      "pass": false,
+      "expected_token_count": 2,
+      "actual_token_count": 2,
+      "expected_word_nll": 11.6550559998,
+      "actual_word_nll": 11.652434825897217,
+      "word_nll_delta": -0.0026211739027832692,
+      "expected_normalized_nll": 5.8275279999,
+      "actual_normalized_nll": 5.826217412948608,
+      "normalized_nll_delta": -0.0013105869513916346
+    }
+  ],
+  "statistics": {
+    "overall": {
+      "n": 4,
+      "word_nll_mean": 8.499645471572876,
+      "word_nll_median": 8.527721643447876,
+      "word_nll_sample_stdev": 2.6416833175553527,
+      "word_nll_min": 5.290703773498535,
+      "word_nll_max": 11.652434825897217,
+      "normalized_nll_mean": 6.050892233848572,
+      "normalized_nll_median": 5.558460593223572,
+      "token_count_mean": 1.5,
+      "affix_count_mean": 2.5
+    },
+    "by_pos": {
+      "VERB": {
+        "n": 4,
+        "word_nll_mean": 8.499645471572876,
+        "word_nll_median": 8.527721643447876,
+        "word_nll_sample_stdev": 2.6416833175553527,
+        "word_nll_min": 5.290703773498535,
+        "word_nll_max": 11.652434825897217,
+        "normalized_nll_mean": 6.050892233848572,
+        "normalized_nll_median": 5.558460593223572,
+        "token_count_mean": 1.5,
+        "affix_count_mean": 2.5
+      }
+    },
+    "by_affix_count": {
+      "2": {
+        "n": 2,
+        "word_nll_mean": 7.204277992248535,
+        "word_nll_median": 7.204277992248535,
+        "word_nll_sample_stdev": 2.7062026127637497,
+        "word_nll_min": 5.290703773498535,
+        "word_nll_max": 9.117852210998535,
+        "normalized_nll_mean": 7.204277992248535,
+        "normalized_nll_median": 7.204277992248535,
+        "token_count_mean": 1,
+        "affix_count_mean": 2
+      },
+      "3": {
+        "n": 2,
+        "word_nll_mean": 9.795012950897217,
+        "word_nll_median": 9.795012950897217,
+        "word_nll_sample_stdev": 2.6267912066734636,
+        "word_nll_min": 7.937591075897217,
+        "word_nll_max": 11.652434825897217,
+        "normalized_nll_mean": 4.897506475448608,
+        "normalized_nll_median": 4.897506475448608,
+        "token_count_mean": 2,
+        "affix_count_mean": 3
+      }
+    }
+  },
+  "validation": {
+    "exact_40_ids": false,
+    "alignment_ok_count": 4,
+    "v2_schema_valid_count": 4,
+    "sample_hash_match_count": 4,
+    "inputs_unchanged": true,
+    "csv_jsonl_equal": true,
+    "finite_valid_nll_count": 4
+  },
+  "duration_seconds": 21.088024600001518,
+  "output_sha256": {
+    "results.jsonl": "d420a921741e8b3334bcb5cc2930fa46ec9449a4a3eb6d55934bb9a29fe868ac",
+    "results.csv": "f027350a6a0b96f5a365bc65aef9695fc3a5eb506f727d8e7dc9fc23cf45639d"
+  }
+}

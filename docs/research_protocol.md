@@ -1,4 +1,4 @@
-# Araştırma protokolü — inceleme adayı v0.5
+# Araştırma protokolü — inceleme adayı v0.6
 
 Güncelleme: 19 Aralık 2026. İlgili iş paketi: [İP1 / #3](https://github.com/hillalay/turkish-morph-uncertainty/issues/3).
 Durum: **40 örneklik entropy pilotu tamamlandı; ana deney protokolünün ekip
@@ -180,9 +180,12 @@ tek→tek olduğundan ortak prefix altında entropy bu çiftleri hedefe göre
 ayıramaz. Diğer çiftlerde de token yolu/uzunluk ve bağlamla birlikte yorum
 gerekir; veri sayısının artması bu sınırı kaldırmaz.
 
-Mevcut ortalama entropy önceliği önceki taslak önerisidir. Pilotun hedefe
-duyarlılık bulgularıyla NLL/rank karşılaştırmalarının rolü ekip incelemesinde
-kesinleştirilmelidir; bu teknik hazırlık birincil metriği otomatik değiştirmez.
+V0.6 teknik önerisi, hedef biçime duyarlı **word NLL** farkını ana ölçüt;
+token başına NLL, ortalama entropy ve target rank'i tamamlayıcı ölçüt yapar.
+Entropy araştırmanın kapsamındadır; ilk/sonraki konumları ve token yolları
+ayrıca gösterilir. Önceki entropy önceliği pilotun ortak-prefix tanılarıyla
+yeniden değerlendirildi. Bu, ana sonuçlar görülmeden hazırlanmış öneridir;
+iki ekip üyesinin protokol kabulü hâlâ bekleniyor.
 **0/240 insan onayı vardır**. Ana deney, nihai dışlamalar ve dondurma yapılmadı.
 İnceleme CSV’si ve içe aktarma aracı yalnız açık insan kararlarını kaydeder.
 
@@ -195,13 +198,15 @@ kesinleştirilmelidir; bu teknik hazırlık birincil metriği otomatik değişti
    önceden tanımlanmış çiftin yüksek ekli eksi düşük ekli metrik farkı alınacak.
    Karşıtlık türleri ve POS ayrı raporlanacak. Birden fazla bağlamdaki farklar
    önce kök × karşıtlık içinde ortalanacak; kökler sonra eşit ağırlıkla özetlenecek.
-   Entropy farkı ana, iki NLL farkı yardımcı çıktıdır.
+   V0.6 önerisinde word NLL farkı ana; entropy, token başına NLL ve rank
+   tamamlayıcı çıktılardır. Aynı-prefix tek-token entropy'si hedef etkisi sayılmaz.
 3. **Belirsizlik:** Ana veri için kök ailesi bütün kayıtlarıyla yeniden örneklenecek;
    bağlam ve biçimler tek tek bağımsız çekilmeyecek. Önerilen ayar 5.000 tekrar,
    sabit seed `20261213`, yüzde 2,5–97,5 percentile aralığıdır. Her tabloda kök
    sayısı belirtilecek; 15 köklük POS tasarımı sınırlı bir örneklemdir. Tek köklü
    karşıtlıkta popülasyon aralığı üretilmez; yalnız betimsel fark gösterilir.
-   Bu ayarlar bir ön tasarım kararıdır, henüz analiz kodu uygulanmadı.
+   Analiz kodu uygulandı ve sentetik verilerle test edildi; gerçek ana deneyde
+   henüz çalıştırılmadı. Ayarlar ekip incelemesine sunulan ön tasarımdır.
 4. **Token ve uzunluk:** Ham çift farklarıyla birlikte her iki hedefin token ve
    karakter sayıları raporlanacak. Token sayısı aynı olan çiftler ile tek/çok
    token tabakaları ayrı duyarlılık özetleridir. Token sayısı eşitlemesi bütün
@@ -212,8 +217,10 @@ kesinleştirilmelidir; bu teknik hazırlık birincil metriği otomatik değişti
 5. **Dışlama:** Kapsam dışı yapı, yanlış/uygunsuz bağlam, incelenmemiş analiz ve
    yinelenmiş kayıt veri dondurma öncesinde gerekçeyle ayrılır. Ölçüm aşamasında
    hizalama hatası, bağlam penceresini aşma, sonlu olmayan metrik ve hesaplama
-   hatası ayrı tutulur. Bir üyesi eksik çift birincil çift analizine alınmaz;
-   tekil sonuç ve eksik çift sayısı kapsama tablosunda korunur. Sessiz imputasyon
+   hatası ayrı tutulur. Bir üyesi eksik çift birincil çift analizine alınmaz.
+   İlgili metrik/karşıtlık/token tabakasında planlanan bir çifti eksik, hatalı
+   veya tanımsız olan aile o özette eksik sayılır; yalnız kalan bağlamla sessizce
+   doldurulmaz. Tekil sonuç ve eksik çift/aile kimlikleri korunur. Sessiz imputasyon
    ve yalnız elverişli sonuçları seçme yapılmaz.
 6. **Yorum:** Tüm çift farkları ve belirsiz sonuçlar raporlanır; başarı koşulu
    belirli bir yön, p değeri veya anlamlılık değildir. Gözlemsel/kurulmuş
@@ -260,6 +267,7 @@ hedefte ortalama entropy ilk-token değeridir; ana tasarım bunu hesaba katmalı
 | v0.3 | 40 kayıtta iki süreçle sayısal fark tanısı ve mevcut pilotun çift/token kapsamı eklendi; metrik/analiz önerileri korunuyor | Teknik inceleme adayı; insan kabulü kaydedilmedi |
 | v0.4 | Hilal’in v3 entropy/rank hattı, Experiment 002 ve keşifsel analiz kanıtı işlendi; ana veri tasarımı öneri olarak korundu | Ekip incelemesi bekleniyor |
 | v0.5 | Ayrı v2 şema, 240 kontrollü aday, 60 grup/180 karşıtlık ve insan inceleme araçları uygulandı; metrik/tasarım kabulü bekleniyor | Teknik hazırlık; 0/240 insan onayı |
+| v0.6 | Word NLL ana ölçüt önerisi; tamamlayıcı entropy/rank; eksik aile kuralı ve kök bootstrap kodu; 120+120 insan inceleme iş bölümü; referansı geçen RTX 3060 varsayılanı | Kullanıcı incelemeyi paylaşmayı seçti; bilimsel kabul kaydı ve veri onayı yok |
 
 Kısa inceleme formu ve karar başlıkları [protokol inceleme kaydındadır](protocol_review.md).
 

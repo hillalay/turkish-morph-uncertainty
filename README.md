@@ -27,7 +27,7 @@ tekrarında ilk dört NLL değeri eski referans toleransını aştığından kal
 [başlangıç doğrulamasında](docs/baseline_check.md), farklar
 [GPU tekrar raporunda](docs/gpu_baseline_repeat.md) kayıtlıdır.
 [10 kaynaklık literatür değerlendirmesi](docs/literature_review.md),
-[protokol v0.5](docs/research_protocol.md) ve giriş/ilgili çalışmalar/yöntem içeren
+[protokol v0.6](docs/research_protocol.md) ve giriş/ilgili çalışmalar/yöntem içeren
 [proje raporu taslağı](paper/outline.md) ekip incelemesine hazırdır. Bunlar ana
 deneyin veya ortak protokol kabulünün tamamlandığı anlamına gelmez.
 
@@ -188,12 +188,28 @@ tokenizer hizalaması doğrulandı; v2 şema, grup manifesti ve inceleme CSV'si 
 **İP4 kod hazırlığı:** [Kontrollü deney çalıştırıcısı](docs/controlled_experiment.md)
 eklendi. Gerçek çıkarım öncesinde incelemeleri, protokolü ve sabit veri
 manifestini denetler; eski dört referans geçmezse ana ölçümü başlatmaz.
-Güncel takım **196/196 test** geçti. Ana deney henüz yapılmadı; varsayılan
+İP4 çalıştırıcı hazırlığında **196/196 test** geçti. Ana deney henüz yapılmadı; varsayılan
 hazırlık komutu kalan kararları model yüklemeden gösterir:
 
 ```powershell
 .venv/Scripts/python.exe -B scripts/run_controlled_experiment.py
 ```
+
+**Paylaşılan inceleme ve analiz:** İsteğiniz üzerine adaylar Ceren ve Hilal'e
+120'şer kayıt olarak ayrıldı; aynı kökün sekiz örneği bölünmedi.
+[Ceren'in tablosu](data/review_batches/controlled_v2_shared/ceren.csv),
+[Hilal'in tablosu](data/review_batches/controlled_v2_shared/hilal.csv) ve
+[cümleleri birlikte gösteren inceleme paketi](data/review_batches/controlled_v2_shared/review_packet.md)
+hazır. AI ön incelemesinde 24 kayda doğallık notu eklendi; insan onayı üretilmedi.
+Çift farkları, kök düzeyinde bootstrap ve ana grafiklerin kodu da hazırdır.
+[Kullanım ve yöntem](docs/paired_analysis_and_shared_review.md).
+Güncel takım **215/215 test** geçti, hata ve atlanan yok.
+[Yeni doğrulama kaydı](docs/validation/paired_analysis_shared_review_2026-12-19.json).
+
+V0.6 taslağı word NLL'yi ana ölçüt; entropy, token başına NLL ve rank'i
+tamamlayıcı olarak önerir. Kapsam ve entropy araştırması korunur. Varsayılan
+ana ölçüm GPU'su eski pilotla eşleşen RTX 3060 Laptop'tır. RTX 4070'nin gerçek
+19 Aralık tekrarında eski referanslar 0/4 geçti; eski tolerans genişletilmedi.
 
 Kalan çalışma beş iş paketiyle izlenir. Tamamlanmış Hilal çalışmalarını yeniden
 yapılacak iş olarak açmak yerine yeni paketlerde başlangıç kanıtı olarak kullanırız.
@@ -319,6 +335,7 @@ eklenmez. Arayüz, araştırma sorusunu veya ölçüm doğruluğunu tek başına
 | `data/pilot/` | Pilot veri, ham analizler ve insan onayları |
 | `data/design/` | Kontrollü ana veri adaylarının kök, biçim ve bağlam planı |
 | `data/main/controlled_v2_draft/` | 240 aday, gruplar, gerçek analizler ve bekleyen insan incelemesi |
+| `data/review_batches/controlled_v2_shared/` | 120+120 insan incelemesi, atamalar, cümle paketi ve AI dikkat notları |
 | `data/schema/` | Veri ve model sonuç şemaları |
 | `experiments/experiment_001_nafie_morphology/` | İlk 40 örneklik baseline'ın sonuçları, metadata'sı ve raporu |
 | `experiments/experiment_002_nafie_morphology_uncertainty/` | Aynı 40 kayıtta v3 NLL, entropy ve rank pilotu |
