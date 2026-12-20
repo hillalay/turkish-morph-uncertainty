@@ -17,17 +17,18 @@ morfoloji, veri hazırlama, model entegrasyonu, testler ve deney çalışmaları
 çalışmalara dayanır. Bundan sonraki geliştirme ve araştırma işleri ekipçe yürütülür;
 katkılar ilgili issue, commit ve raporlarda izlenir.
 
-Bu rapor 19 Aralık 2026 tarihinde güncellendi. Hilal'in 14 Aralık tarihli entropy
+Bu rapor 20 Aralık 2026 tarihinde güncellendi. Hilal'in 14 Aralık tarihli entropy
 uygulaması ve Experiment 002'si, 18 Aralık'ta birleşen PR #10 ile `main` üzerindedir.
 Ölçüm, betimsel/keşifsel analiz ve pilot raporu hazırdır. Ana veri ve ana deney
 henüz tamamlanmadı. İlk ortak doğrulamada **116/116 test geçti; atlanan yok**,
 40 örneklik veri ve arşiv sonuçları kontrol edildi. CUDA ortamı kuruldu; RTX 4070
 tekrarında ilk dört NLL değeri eski referans toleransını aştığından kalan 36 örnek
-çalıştırılmadı. Tam tekrar üretimi henüz doğrulanmadı. Ortam ve sınırlar
+çalıştırılmadı. RTX 4070'de tam tekrar üretimi henüz doğrulanmadı. Ortam ve sınırlar
 [başlangıç doğrulamasında](docs/baseline_check.md), farklar
 [GPU tekrar raporunda](docs/gpu_baseline_repeat.md) kayıtlıdır.
 [10 kaynaklık literatür değerlendirmesi](docs/literature_review.md),
-[protokol v0.6](docs/research_protocol.md) ve giriş/ilgili çalışmalar/yöntem içeren
+[protokol v0.7 taslağı](docs/research_protocol_v0.7.md),
+[karar kaydı](docs/protocol_decisions_v0.7.md) ve giriş/ilgili çalışmalar/yöntem içeren
 [proje raporu taslağı](paper/outline.md) ekip incelemesine hazırdır. Bunlar ana
 deneyin veya ortak protokol kabulünün tamamlandığı anlamına gelmez.
 
@@ -215,7 +216,7 @@ Değişen veya tartışmalı cümleler birlikte değerlendirilir.
 ve [incelemenin doğrulanması](docs/paired_analysis_and_shared_review.md)
 kayıtlıdır. Veri onayı, iki araştırmacının protokol kabulünden ayrıdır.
 
-V0.6 taslağı word NLL'yi ana ölçüt; entropy, token başına NLL ve rank'i
+V0.7 taslağı word NLL'yi ana ölçüt, entropy, token başına NLL ve rank'i
 tamamlayıcı olarak önerir. Kapsam ve entropy araştırması korunur. Ana ölçüm için
 eski pilotla eşleşen RTX 3060 Laptop öneriliyor. RTX 4070'nin gerçek
 19 Aralık tekrarında eski referanslar 0/4 geçti; eski tolerans genişletilmedi.

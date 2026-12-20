@@ -3,7 +3,7 @@
 20 Aralık 2026 · [İP3 / #5](https://github.com/hillalay/turkish-morph-uncertainty/issues/5)
 
 **240/240 onay, 0 bekleyen, 0 ret.** Veri dondurulmadı.
-Ana deney yapılmadı. Protokol v0.6 için iki araştırmacının kabulü ayrıca gerekiyor.
+Ana deney yapılmadı. [Protokol v0.7](research_protocol_v0.7.md) için iki araştırmacının kabulü ayrıca gerekiyor.
 [İnceleme paketi](../data/review_batches/controlled_v2_dukkan_koy_revision/review_packet.md) ·
 [Denetim raporu](controlled_revision_audit.md) ·
 [Son inceleme kaydı](validation/controlled_human_review_2026-12-20.json)

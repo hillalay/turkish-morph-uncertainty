@@ -89,9 +89,10 @@ buna dahil değildir. İç sınır, ilk tokenın hedef içinde bittiği konumdur
 V03, V04, V08, V12, V14, V15 ve V17'de bu sınır da eşleşir. Diğer 28 çift
 tasarımda kalır. İç sınır eşitliği duyarlılık analizinde kullanılabilir.
 
-İki hedefin kökü, kök uzunluğu, sözcük sıklığı, anlamı, bağlama uygunluğu
-ve morfem kimliği farklı olabilir. Ek sayısı yüksek hedeflerin kısa köklerden
-seçilmesi de sonuçların yorumunu sınırlar. Token kimliklerinden sıklık
+Üç ekli hedefin yüzey gövdesi 35 çiftin tamamında iki ekli hedefinkinden
+iki karakter daha kısadır. Seçili çözümlemenin `stem_char_length` alanı
+iki bağlamda da bu farkı verir. Kök, sözcük sıklığı, anlam, bağlama
+uygunluk ve morfem kimliği de yorumları sınırlar. Token kimliklerinden sıklık
 çıkarılmaz. `frequency_controlled=false`. Nedensel bir ek sayısı etkisi
 iddia edilemez. Ortak prefix ilk-token dağılımını sabitler. İki tokenlı
 hedeflerin ortalama entropy farkı, sayısal sapmalar dışında ikinci token
@@ -106,7 +107,7 @@ ağırlıkla ve POS ayrı tutularak özetlenmelidir. Eksik çiftler raporlanmal�
 sonuçları](cohort_analysis.md) hazırlandı. Ek kümenin deney çalıştırıcısı
 henüz hazır değil.
 
-[Protokol v0.6](research_protocol.md) taslaktır. Word NLL'nin ana ölçüt,
+[Protokol v0.7](research_protocol_v0.7.md) taslaktır. Word NLL'nin ana ölçüt,
 entropy, token başına NLL ve hedef sırasının tamamlayıcı ölçüt olması ile
 bootstrap yöntemi ekip kabulü bekliyor. Her iki veri sürümü de dondurulmadı.
 Tercih edilen RTX 3060 Laptop ortamı tarihsel referans kontrolüne tabidir.

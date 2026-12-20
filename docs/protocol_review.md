@@ -1,47 +1,65 @@
-# Protokol v0.6 inceleme kaydı
+# Protokol v0.7 inceleme kaydı
 
-20 Aralık 2026 güncellemesi. Kapsam: [İP1 / #3](https://github.com/hillalay/turkish-morph-uncertainty/issues/3).
-Bu belge incelemeyi kolaylaştırır; aşağıdaki kararlar henüz ortak kabul değildir.
-Tam öneri [araştırma protokolündedir](research_protocol.md).
+**20 Aralık 2026 · Nihai ekip incelemesine hazır taslak · 0/2 kabul**
 
-| Karar | İncelemeye sunulan öneri | Kontrol edilecek nokta |
-| --- | --- | --- |
-| Araştırma ve metrik | Teknik öneri: word NLL ana; token başına NLL, entropy ve rank tamamlayıcı; ortak prefix/konum tanıları ayrı | Entropy hedef olasılığı veya doğruluk değildir; kapsamdan çıkarılmadı. |
-| İlk pilot | Mevcut 40 onaylı kayıtla tamamlanan Experiment 002 ve metrik tanısı | 31 hedef tek tokenlı; isimlerde aynı kök/prefix çift adayı yok. Bu pilot ana araştırma sonucuna yeterli sayılmayacak. |
-| Ana veri adayı | 240 teknik aday, 30 kök × 4 biçim × 2 bağlam | İnsan incelemesi tamamlandı. Örnek sayısı istatistiksel güç garantisi sağlamaz. |
-| Analiz | Çift farkları; POS/karşıtlık ayrı; önce kök içinde, sonra eşit kök ağırlığı; eksik çiftli aile ilgili özette eksik sayılır | Kod hazır; bootstrap 5.000 tekrar, seed `20261213`; az kökte iddialar sınırlı. |
-| Sayısal referans | Eski arşiv ve tolerans korunacak; farkın nedeni araştırılacak | Yerelde 40/40 tekrar eşit ama arşivle 0/40 tolerans içinde. Yeni donanım referansı kabulü otomatik yapılmadı. |
-| Ders teslimi | Öncelik anlaşılır, tekrar üretilebilir proje raporu | Kullanıcıya göre tarih baskısı ve zorunlu makale şablonu yok. |
+[İncelenecek metin](research_protocol_v0.7.md) · [Karar kaydı](protocol_decisions_v0.7.md) ·
+[Tarihsel v0.6](research_protocol.md) · [İP1 / #3](https://github.com/hillalay/turkish-morph-uncertainty/issues/3)
 
-## İnsan kararları
+İnceleme kopyasının SHA-256 değeri (UTF-8, LF)
+`416a325499197e7da9009f448f2f271eb4f1717dd85657a17f85fee98ae34ca9`
 
-Örnek başına bir gerçek insan kararı yeterli. Eski 120+120 ataması kaldırıldı.
-Ceren'in 228 onayı korundu. Hilal Ay ortak incelemede değişen 12 kaydı
-onayladı. 240 kayıt için insan incelemesi tamamlandı. [Veri incelemesi](paired_analysis_and_shared_review.md)
-aşağıdaki iki **protokol** kararından ayrıdır.
+Bu değer incelenecek kopyayı tanımlar. Çalıştırma ayarlarına kabul kaydı
+girilmedi. Metinde değişiklik yapılırsa özeti yenileyin ve iki kararın
+aynı nihai metni kapsadığını doğrulayın.
 
-| İnceleyen | Durum | Karar ve tarih |
-| --- | --- | --- |
-| Ceren | Tasarımın ana hatları sohbet içinde incelemeye sunuldu; yanıt bekleniyor | Henüz kaydedilmedi |
-| Hilal Ay | İnceleme bekleniyor | Henüz kaydedilmedi |
+## v0.6'dan bu yana
 
-Sohbette ana tasarıma verilen yanıt, bütün teknik ayrıntıların veya diğer ekip
-üyesinin kabulü olarak yorumlanmayacak. Her kişi için yalnız gerçek yanıt ve
-incelenen kapsam yazılacak. Buradan otomatik onay manifesti oluşturulmaz.
+- İlk bütçe önerisi yerini gerçekleşen çekirdek ve ek tasarımlara bıraktı.
+  [Çekirdek](controlled_main_dataset.md) 240/240 onaylıdır. Ceren 228,
+  Hilal Ay 12 kaydı onayladı. [Ek kümede](length_matched_supplement.md)
+  140/140 kayıt Hilal Ay tarafından onaylandı. İkinci toplu veri incelemesi yoktur.
+- Çekirdekte aile içi, ek kümede kökler arası iki farklı tahmin hedefi
+  tanımlandı. [Analiz kodu ve tasarım raporları](cohort_analysis.md)
+  hazır. Tam yüzey eşleşmesi gövde uzunluğunu eşitlemiyor.
+- Word NLL önceliği v0.6'daki öneriyi sürdürür. Entropinin ilk ve sonraki
+  konumları, iki tokenlı ölçütlerin bağımlılığı ve birim düzeyindeki
+  eksik veri kuralları açıklandı. Pilot sonuçları ve [on kaynaklık okuma
+  kapsamı](literature_review.md) korunuyor.
+- RTX 3060 Laptop tek tercih olarak belgelendi. 4070 sapması hâlâ açık.
+  [Experiment 002](../experiments/experiment_002_nafie_morphology_uncertainty/experiment_report.md)
+  arşivi 40/40 NLL eşleşmesini gösterir. Güncel ortam denetimi çıkarımsızdır.
 
-## Kapanış için gereken kanıtlar
+## İki araştırmacının yanıtlayacağı sorular
 
-- [x] Yerel 40 kayıt iki ayrı süreçte karşılaştırıldı; sayısal farkın kapsamı kayıtlı.
-- [x] Mevcut pilotun token ve karşılaştırma kapsamı denetlendi.
-- [ ] Eski RTX 3060 ortamının tanı çıktısı incelendi veya referans/profil politikası gerekçeli olarak ortak karara bağlandı.
-- [x] Kullanılan iddialar için literatür matrisindeki hedefli yöntem okumaları tamamlandı.
-- [ ] Ceren'in incelediği kapsam ve kararı kaydedildi.
-- [ ] Hilal'in incelediği kapsam ve kararı kaydedildi.
+| Başlık | İnceleme sorusu |
+| --- | --- |
+| K1 · Tasarım | Çekirdeğin altı ayrı karşıtlığı ve ek kümenin iki ayrı 2→3 karşılaştırması, sıfır ekin dışarıda kaldığı kapsam ve pilotun sınırlı rolü uygun mu? |
+| K2 · Ölçütler | Sözcük NLL önceliği, tamamlayıcı token başına NLL, entropi ve sıra ile ilk/sonraki konum ayrımı uygun mu? |
+| K2 · Analiz | İki bağlamı koruyan tam aile ve tam çift bootstrap'ı, 5.000 tekrar, 20261213 tohumu, %95 yüzdelik aralık, dışlamalar ve duyarlılık özetleri uygun mu? |
+| K2 · Sınırlar | Sıklık, gövde farkı, bağlam, ek kimliği ve küçük birim sayısı nedeniyle genelleme sınırları yeterli mi? |
+| K3 · Ortam | Tek RTX 3060 Laptop profili, zorunlu 4/4 kontrol ve 4070 tanısının ayrı tutulması uygun mu? |
 
-Hilal’in v3 uygulaması ve RTX 3060 Experiment 002 kaydı incelendi: 40/40
-başarılı; eski NLL alanlarıyla 40/40 birebir eşleşme var. Bu, yeni protokolün
-Hilal tarafından açıkça kabul edildiğini göstermez; RTX 4070 profil kararı
-hâlâ bekliyor. Arayüz ana teslimin kabul koşulu değildir.
+## K4 · Gerçek protokol kararları
 
-Son iki kutu gerçek insan incelemesi gerektirir. İlk iki yeni tanı tamamlandı
-diye #3 kapatılmaz; özgün baseline kabul kapısı halen başarısızdır.
+| Ekip üyesi | v0.7 kararı | İncelenen sürüm ve hash | Saat dilimli karar zamanı |
+| --- | --- | --- | --- |
+| Hilal Ay | Bekleniyor | — | — |
+| Ceren | Bekleniyor | — | — |
+
+Her kişi kabul veya değişiklik isteğini kapsamıyla açıkça bildirir. Yalnız
+gerçek karar ve zaman kaydedilir. Önceki tasarım görüşmeleri, kod katkısı,
+örnek onayları veya GPU tercihi bu tabloya protokol kabulü olarak aktarılmaz.
+İki açık kabul aynı metne bağlandığında B ve D5 için bilimsel karar
+belgelenebilir. Bir değişiklik talebi varsa önce ilgili madde çözümlenir.
+
+## K5 ve uygulama sırası
+
+1. Kabul edilen belgeyi ve iki kararı yürütme ayarına bağlayın. Şu an
+   [çekirdek ayarları](../configs/controlled_experiment.v1.json) v0.6
+   taslağını gösteriyor. Hazırlık denetiminin kodu 2. Eksik olanlar kabul
+   durumu, belge hash'i, iki karar, dondurulmuş sürüm ve manifest hash'idir.
+2. [İş planındaki](project_plan.md) E6 adımını her küme için ayrı kaydedin.
+   Ek kümenin çalıştırıcısı ayrıca uygulanıp doğrulanmalıdır.
+3. İlgili sürüm hazır olduğunda aynı koşuda özgün toleranslarla 4/4 referansı
+   geçmeden hiçbir aday ölçülmez. Her iki veri kümesi halen taslak adaydır.
+   Bu form herhangi bir GitHub işini kapatmaz.

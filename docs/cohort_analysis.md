@@ -115,7 +115,7 @@ inceleme sırasındaki girdilerle tekrar doğrulanır. Ek küme için bu biçimi
 üreten ayrı bir deney çalıştırıcısı henüz yoktur. Testlerdeki sentetik
 ölçümler yalnız geçici dizinlerde kullanılır.
 
-[Protokol v0.6](research_protocol.md) için iki araştırmacının kabulü,
+[Protokol v0.7](research_protocol_v0.7.md) için iki araştırmacının kabulü,
 ölçütler, analiz tercihleri, hesaplama ortamı ve ayrı veri dondurma
 kararları bekleniyor. RTX 3060 Laptop tarihsel kontrolü geçmelidir.
 RTX 4070 sapması açık kalmaktadır.

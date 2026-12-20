@@ -17,7 +17,7 @@ inceledikten sonra 12 kaydın tümünü açıkça onayladı. Kayıt zamanı
 inceleme öncesine aittir. [Hilal Ay'ın kararları](../data/review_batches/controlled_v2_dukkan_koy_revision/hilal_decisions.csv)
 ayrı saklanır. Güncel durum [review.json](../data/main/controlled_v2_dukkan_koy_revision/review.json)
 ve [son doğrulama kaydında](../docs/validation/controlled_human_review_2026-12-20.json) yer alır.
-Bu kararlar iki araştırmacının protokol v0.6 kabulünden ayrıdır.
+Bu kararlar iki araştırmacının [v0.7 protokol incelemesinden](protocol_review.md) ayrıdır.
 
 ## Kararları bağımsız kopyada doğrulama
 
