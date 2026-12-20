@@ -27,3 +27,15 @@
 /experiments/experiment_001_repeat_2026_12_19_rtx4070/** text eol=lf
 /results/analysis/experiment_003_controlled_morphology/** text eol=lf
 /results/analysis/experiment_003_controlled_morphology/*.png -text
+
+# Cross-lemma supplement: output manifests hash exact LF bytes.
+/data/supplementary/** text eol=lf
+/data/schema/dataset.length_matched.v1.schema.json text eol=lf
+/scripts/build_length_matched_supplement.py text eol=lf
+
+# Cohort-specific design reports and their hashed sources.
+/scripts/analyze_supplementary_pairs.py text eol=lf
+/scripts/paired_analysis.py text eol=lf
+/scripts/paired_plots.py text eol=lf
+/results/analysis/cohort_design_v1/** text eol=lf
+/results/analysis/cohort_design_v1/**/*.png -text

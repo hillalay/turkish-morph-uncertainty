@@ -1,0 +1,113 @@
+{
+  "base_commit": "e6853c53e7ba0fd2144c3c29593678919a886018",
+  "dataset_version": "controlled-main-v2-dukkan-koy-revision-2026-12-20",
+  "dataset_dir": "data/main/controlled_v2_dukkan_koy_revision",
+  "policy": "One human review per sample. Modified or disputed samples reviewed jointly. The former 120+120 assignment is historical.",
+  "prior_check": "docs/validation/controlled_revision_2026-12-20.json",
+  "prior_review_sha256": "ea0f1761ed565448fa65663d7aff865432e3702d4dad3d56ce262cde16eff942",
+  "source": "Hilal Ay explicitly approved the eight dükkân and four köy samples after joint review of the complete packet. Timestamp is the local time the batch decision was recorded.",
+  "decision_csv": "data/review_batches/controlled_v2_dukkan_koy_revision/hilal_decisions.csv",
+  "decision_csv_sha256": "05192748c6b48af6622f1a71ada01ffd69e61350150f037590e61bc5e77ca873",
+  "original_packet_sha256": "ee0957eeda59c7a3b7a4d6d076881f6e786c740c8e088de0c09f25527e77ea54",
+  "recorded_at": "2026-12-20T16:36:57.046485+03:00",
+  "new_approval_ids": [
+    "main-n07-c02-f1",
+    "main-n07-c02-f2",
+    "main-n07-c02-f3",
+    "main-n07-c02-f4",
+    "main-n16-c01-f1",
+    "main-n16-c01-f2",
+    "main-n16-c01-f3",
+    "main-n16-c01-f4",
+    "main-n16-c02-f1",
+    "main-n16-c02-f2",
+    "main-n16-c02-f3",
+    "main-n16-c02-f4"
+  ],
+  "approved_by_reviewer": {
+    "Ceren": 228,
+    "Hilal Ay": 12
+  },
+  "final_counts": {
+    "approved": 240,
+    "rejected": 0,
+    "pending": 0
+  },
+  "preserved_Ceren_entries_exact": 228,
+  "complete_sample_hashes_verified": 240,
+  "unchanged_canonical_groups_sha256": "138b97f4703a263ab66e17fc528e9533ac12f747f90838d890e0dd3ba9e9a2a2",
+  "comparison_groups": 60,
+  "unchanged_tracked_files_in_data_experiments_results_configs": 112,
+  "validation": {
+    "tool": "scripts/shared_controlled_review.py merge",
+    "check": "scripts/build_controlled_dataset.py --check --require-reviewed",
+    "require_reviewed_exit": 0,
+    "independent_rebuild": {
+      "pythonhashseed": 811,
+      "original_packet_files_byte_equal": 2,
+      "replayed_decisions": "data/review_batches/controlled_v2_dukkan_koy_revision/hilal_decisions.csv",
+      "release_files_byte_equal": [
+        "analyses.jsonl",
+        "dataset.jsonl",
+        "groups.json",
+        "metadata.json",
+        "review.json",
+        "review_sheet.csv",
+        "summary.json"
+      ],
+      "require_reviewed_exit": 0
+    }
+  },
+  "suite": {
+    "command": "python -B -m unittest discover -s tests -v",
+    "environment": "Separate LF checkout with working changes, preserving local historical CRLF bytes in the original workspace.",
+    "ran": 222,
+    "passed": 222,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "dataset_release": {
+    "status": "candidate",
+    "manifest_sha256": null
+  },
+  "protocol": {
+    "path": "docs/research_protocol.md",
+    "version": "v0.6",
+    "status": "draft",
+    "document_sha256": null,
+    "primary_metric": "word_nll",
+    "reviewers": []
+  },
+  "readiness_exit": 2,
+  "readiness": {
+    "ready": false,
+    "blockers": [
+      "Research protocol is still a draft",
+      "Accepted protocol document hash is missing or stale",
+      "Two explicit team protocol reviews have not been recorded",
+      "Dataset release has not been frozen",
+      "Frozen dataset manifest hash is missing or stale"
+    ],
+    "dataset_version": "controlled-main-v2-dukkan-koy-revision-2026-12-20",
+    "sample_count": 240,
+    "human_review": {
+      "approved": 240
+    },
+    "manifest_sha256": "fc1b4aca0402b5fdd0ca20ee2b3fb9d79230debc16e4a88024746fc722718747",
+    "input_sha256": {
+      "dataset.jsonl": "639e98aae8fa3f1c167168ec03fc449f564a5de31730b135baa3300002c5c7e8",
+      "groups.json": "5aecd0ca65293dc57cdc8770d3eb49d9e868871bbe73e7188cb116f8fba45bb8",
+      "analyses.jsonl": "016cfc2f9024a553baccefed32ab468c4f6be972d17b6567ff4ca0c3d1bc61cb",
+      "summary.json": "9bcc95a8e99acd074e265a1d72b24ed55c36df7f95a92fbde2f8335d3cf4f8e2",
+      "review_sheet.csv": "5071044cc49062d3ef03f15cbe6600640f08186cf262324b9552e4810a51fc7d",
+      "review.json": "27761354ada23242ff0c044b61bb0d48eae48d6b6538e77748cc3e430f6337c5",
+      "metadata.json": "971413051f937dab12917e717bf7c416534d8cdd4c7638517d2a039d7f43076d"
+    },
+    "config_sha256": "49d1b7e06a8245ba869a48cf1faa68b6832dfe7339d507fa217c34ae8016bdb2",
+    "config_path": "configs\\controlled_experiment.v1.json",
+    "model_loaded": false,
+    "inference_performed": false,
+    "reference_policy": "historical_four_strict"
+  }
+}

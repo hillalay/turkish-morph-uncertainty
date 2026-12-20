@@ -1,6 +1,6 @@
 # Araştırma protokolü — inceleme adayı v0.6
 
-Güncelleme: 19 Aralık 2026. İlgili iş paketi: [İP1 / #3](https://github.com/hillalay/turkish-morph-uncertainty/issues/3).
+20 Aralık 2026 durum güncellemesi. İlgili iş paketi: [İP1 / #3](https://github.com/hillalay/turkish-morph-uncertainty/issues/3).
 Durum: **40 örneklik entropy pilotu tamamlandı; ana deney protokolünün ekip
 incelemesi ve veri tasarımı kararı bekleniyor**. Hilal Ay’ın PR #9–#10 ile
 eklediği v3 ölçüm hattı ve Experiment 002 artık mevcuttur. Aşağıdaki ana veri
@@ -74,8 +74,8 @@ varsaymaz; hesaplama profili ve önceden belgelenmiş toleransla kontrol edilir.
 ### Entropy pilotunun uygulama ve kabul kararı
 
 - Hedefin her token konumu için tam sözlük dağılımından entropy dizisi ve bu
-  dizinin aritmetik ortalaması v3 sonuçlarında saklanıyor. Word NLL ve token başına NLL yardımcı
-  ölçütler olarak korunacak. Entropy toplamı varsa yalnız uzunluğa duyarlı tanı
+  dizinin aritmetik ortalaması v3 sonuçlarında saklanıyor. Pilotta word NLL ve
+  token başına NLL yardımcı ölçütlerdi. Ana deney için word NLL önceliği öneriliyor. Entropy toplamı varsa yalnız uzunluğa duyarlı tanı
   olarak verilecek; ana ölçüt yapılmayacak.
 - İlk-token entropy dizinin ilk öğesinden türetilecek. Birden çok token varsa
   ilk token hariç ortalama ayrıca tanı olarak hesaplanabilecek; tek tokenlı
@@ -175,7 +175,7 @@ seçilmediği için sıklık kontrol edilmiş sayılmaz; bu açık bir sınırl�
 
 [V2 aday veri](controlled_main_dataset.md) 240 kayıt, 30 kök ailesi, 60 grup
 ve 180 karşıtlık içerir. Şema/grup/morfoloji/tokenizer kontrolleri başarılı;
-179 test geçti. 122 hedef tek, 118 hedef iki tokenlıdır. 180 çiftin 38’i
+120 hedef tek, 120 hedef iki tokenlıdır. 180 çiftin 36’sı
 tek→tek olduğundan ortak prefix altında entropy bu çiftleri hedefe göre
 ayıramaz. Diğer çiftlerde de token yolu/uzunluk ve bağlamla birlikte yorum
 gerekir; veri sayısının artması bu sınırı kaldırmaz.
@@ -186,7 +186,9 @@ Entropy araştırmanın kapsamındadır; ilk/sonraki konumları ve token yollar�
 ayrıca gösterilir. Önceki entropy önceliği pilotun ortak-prefix tanılarıyla
 yeniden değerlendirildi. Bu, ana sonuçlar görülmeden hazırlanmış öneridir;
 iki ekip üyesinin protokol kabulü hâlâ bekleniyor.
-**0/240 insan onayı vardır**. Ana deney, nihai dışlamalar ve dondurma yapılmadı.
+**240/240 insan onayı var**. Ceren'in 228 onayı korundu. Hilal Ay ortak
+inceleme sonrasında 12 kaydı onayladı. Bekleyen kayıt ve ret yok.
+Veri dondurulmadı ve ana deney yapılmadı.
 İnceleme CSV’si ve içe aktarma aracı yalnız açık insan kararlarını kaydeder.
 
 ## Analiz, dışlama ve karar kaydı
@@ -266,8 +268,8 @@ hedefte ortalama entropy ilk-token değeridir; ana tasarım bunu hesaba katmalı
 | v0.2 | Yakın çalışma konumu; entropy tanıları; çift/grup kuralları; 240 kayıt adayı; kök düzeyinde analiz ve dışlama önerisi; güncel ders bilgisi | Teknik inceleme adayı; ortak kabul yok |
 | v0.3 | 40 kayıtta iki süreçle sayısal fark tanısı ve mevcut pilotun çift/token kapsamı eklendi; metrik/analiz önerileri korunuyor | Teknik inceleme adayı; insan kabulü kaydedilmedi |
 | v0.4 | Hilal’in v3 entropy/rank hattı, Experiment 002 ve keşifsel analiz kanıtı işlendi; ana veri tasarımı öneri olarak korundu | Ekip incelemesi bekleniyor |
-| v0.5 | Ayrı v2 şema, 240 kontrollü aday, 60 grup/180 karşıtlık ve insan inceleme araçları uygulandı; metrik/tasarım kabulü bekleniyor | Teknik hazırlık; 0/240 insan onayı |
-| v0.6 | Word NLL ana ölçüt önerisi; tamamlayıcı entropy/rank; eksik aile kuralı ve kök bootstrap kodu; 120+120 insan inceleme iş bölümü; referansı geçen RTX 3060 varsayılanı | Kullanıcı incelemeyi paylaşmayı seçti; bilimsel kabul kaydı ve veri onayı yok |
+| v0.5 | Ayrı v2 şema, 240 kontrollü aday, 60 grup/180 karşıtlık ve insan inceleme araçları uygulandı; metrik/tasarım kabulü bekleniyor | İlk boş inceleme şablonu |
+| v0.6 | Word NLL ana ölçüt önerisi; tamamlayıcı entropy/rank; eksik aile kuralı ve kök bootstrap kodu; referansı geçen RTX 3060 önerisi | Ortak kabul bekleniyor. Eski 120+120 atamasının yerini örnek başına tek insan incelemesi aldı |
 
 Kısa inceleme formu ve karar başlıkları [protokol inceleme kaydındadır](protocol_review.md).
 

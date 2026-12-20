@@ -1,0 +1,123 @@
+{
+  "base_commit": "294e4db9c8db6bea9401be597ef5ed58f704fac8",
+  "cohort": "controlled_length_matched_supplement_v1",
+  "release": "data/supplementary/controlled_length_matched_supplement_v1",
+  "summary": {
+    "cohort_id": "controlled_length_matched_supplement_v1",
+    "status": "draft_not_frozen",
+    "frequency_controlled": false,
+    "sample_count": 140,
+    "lemma_family_count": 70,
+    "matched_pair_count": 35,
+    "pairs_by_pos": {
+      "NOUN": 18,
+      "VERB": 17
+    },
+    "comparison_count": 70,
+    "affix_counts": {
+      "2": 70,
+      "3": 70
+    },
+    "word_char_lengths": {
+      "9": 48,
+      "10": 28,
+      "11": 12,
+      "14": 4,
+      "12": 4,
+      "8": 36,
+      "7": 8
+    },
+    "target_token_counts": {
+      "2": 140
+    },
+    "character_length_matches": 70,
+    "token_count_matches": 70,
+    "internal_boundary_matching_pairs": [
+      "V03",
+      "V04",
+      "V08",
+      "V12",
+      "V14",
+      "V15",
+      "V17"
+    ],
+    "internal_boundary_matching_comparisons": 14,
+    "analyses_per_sample": {
+      "1": 118,
+      "2": 18,
+      "3": 4
+    },
+    "review_counts": {
+      "approved": 140
+    },
+    "reviewers": {
+      "Hilal Ay": 140
+    },
+    "proposed_resampling_unit": "complete matched lemma pair across both contexts",
+    "model_inference_performed": false
+  },
+  "source_files_checked": 16,
+  "sha256_manifest": "2f183eba167bd5bd48dfe2c815cfcabca4986ccf05f678a06e77193eeb3fbed3",
+  "sample_ids_unique": 140,
+  "distinct_lemmas": 70,
+  "overlap_with_core": {
+    "sample_ids": 0,
+    "lemmas": 0
+  },
+  "prefix_id_matches": 70,
+  "validated_zeyrek_records": 140,
+  "all_analyses": 166,
+  "alternative_analyses": 26,
+  "aligned_records": 140,
+  "approved_by": {
+    "Hilal Ay": 140
+  },
+  "recorded_at": "2026-12-20T17:15:30.311092+03:00",
+  "review_groups_sha256": "0488bec4dc720ac877cd44441ae18bd012a04d51ea9575be3844807b0994633e",
+  "review_sha256": "14a5a1a1dded00aa27f6c6797795e1955e3ce429899c799a9da45d2cc09a5614",
+  "check_exit": 0,
+  "independent_rebuild": {
+    "pythonhashseed": 481,
+    "byte_identical_files": [
+      "analyses.jsonl",
+      "dataset.jsonl",
+      "matched_pairs.json",
+      "metadata.json",
+      "review.json",
+      "review_packet.md",
+      "sha256.json",
+      "summary.json"
+    ]
+  },
+  "tests": {
+    "command": "python -B -m unittest discover -s tests -v",
+    "environment": "Separate LF checkout with the supplementary implementation and artifacts",
+    "passed": 230,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "preserved": {
+    "existing_files_byte_unchanged": 129,
+    "scope": "Base tracked data, experiments, results, configs, docs/validation and docs/research_protocol.md",
+    "core_approved": {
+      "Ceren": 228,
+      "Hilal Ay": 12
+    },
+    "core_check_require_reviewed_exit": 0,
+    "core_review_sha256": "27761354ada23242ff0c044b61bb0d48eae48d6b6538e77748cc3e430f6337c5",
+    "pilot_files_sha256": {
+      "experiments/experiment_001_nafie_morphology/experiment_report.md": "4e27f97e06b97e4183fc1db6e051f24c47d850a78e81142e5e8553f69ac4692a",
+      "experiments/experiment_001_nafie_morphology/metadata.json": "7101b39a6d136848f139d30508a5f980872272181351463c49ef2dd528b79ef2",
+      "experiments/experiment_001_nafie_morphology/results.csv": "fba723367e0ddbb93180a024e9be622ee8fbafa1493ed3e76cac4c5652c8b140",
+      "experiments/experiment_001_nafie_morphology/results.jsonl": "b6a275eb2461a7cc290c83cc6a979e87236c8a4807bfa240fc20864593ebf92f",
+      "experiments/experiment_002_nafie_morphology_uncertainty/experiment_report.md": "3dc73b60894c228c994e974650c38468b22dd13275958e5d1e7f61dc74e62c7c",
+      "experiments/experiment_002_nafie_morphology_uncertainty/metadata.json": "28e8c49ac835e90a3d6872a380cb2c03e527d40874ca8179218fb3d07ee3c2d2",
+      "experiments/experiment_002_nafie_morphology_uncertainty/results.csv": "7839f9285cbefda8273165b089bd1f4b4422f2be5fb02c6a09a4b96390beaf09",
+      "experiments/experiment_002_nafie_morphology_uncertainty/results.jsonl": "7b9ff259ad4dcfcaa6c66f88ed428d6af3ea6b7d81582be94372f70b23e0bbcf"
+    }
+  },
+  "frozen": false,
+  "protocol_accepted": false,
+  "model_inference_performed": false
+}

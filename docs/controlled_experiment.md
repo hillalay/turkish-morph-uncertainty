@@ -1,9 +1,10 @@
 # Kontrollü ana deney çalıştırıcısı — İP4 hazırlığı
 
-19 Aralık 2026; [#6](https://github.com/hillalay/turkish-morph-uncertainty/issues/6).
-#11 ve #12 main'e birleştirildi. Bu aşama, incelenecek 240 v2 adayı ana ölçüm
-hattına bağlayan kodu hazırlar. **Gerçek ana deney çalıştırılmadı.** Mevcut veri
-hâlâ 0 onaylı / 240 inceleme bekliyor durumundadır.
+20 Aralık 2026 · [#6](https://github.com/hillalay/turkish-morph-uncertainty/issues/6)
+
+Taslak config [güncel 240 adaya](controlled_main_dataset.md) bağlı.
+**240 onay, 0 bekleyen kayıt, 0 ret.** Gerçek ana deney çalıştırılmadı.
+Örnek başına bir gerçek insan kararı yeterli. İki protokol kararı ayrıca gerekiyor.
 
 ## Hazır olan kod
 
@@ -24,17 +25,18 @@ $env:TRANSFORMERS_OFFLINE = '1'
 
 Varsayılan ayarlar [controlled_experiment.v1.json](../configs/controlled_experiment.v1.json)
 dosyasındadır. Bu dosya özellikle **draft/candidate** bırakıldı; inceleyen
-adları, onay tarihleri veya ortak kabul yazılmadı. V0.6 teknik önerisi word NLL
-ve önceki referansları geçen RTX 3060 Laptop GPU'yu varsayılan olarak seçer;
-[gerekçe ve kalan insan kararları](paired_analysis_and_shared_review.md) ayrıdır.
+adları, onay tarihleri veya ortak kabul yazılmadı. Ayar hâlâ tarihsel v0.6
+metnine bağlıdır. [V0.7 inceleme metni](research_protocol_v0.7.md) word NLL
+ve RTX 3060 Laptop önerisini korur. [Karar kaydında](protocol_decisions_v0.7.md)
+belirtilen kabullerden sonra yeni ayarda belge yolunu ve sürümü de güncelleyin.
 Hazırlık kontrolü çıkış kodu `0` ile hazır, `2` ile bekleyen işler olduğunu,
 `1` ile geçersiz girdi/çalışma hatasını bildirir. Bugünkü beklenen sonuç `2`'dir.
 
 ## Gerçek çalıştırma öncesinde gereken kayıtlar
 
-1. [Veri inceleme akışı](controlled_main_dataset.md) ile bütün kayıtların gerçek
-   insan incelemesini tamamlayın; reddedilenleri gerekçeli yeni veri sürümünde
-   düzeltin/dışlayın. Boş inceleme tablosu onay sayılmaz.
+1. [Veri incelemesi](controlled_main_dataset.md) tamamlandı. Güncel manifesti
+   `--check --require-reviewed` ile doğrulayın. Aday değişirse önceki
+   kararların geçerliliğini yeniden değerlendirin.
 2. Protokolü ekipçe değerlendirin. Gerçek karar oluştuğunda config'te protokol
    sürümü, `status=accepted`, seçilen `primary_metric` ve iki farklı ekip
    üyesinin `reviewer`, saat dilimli `reviewed_at`, `decision=accepted`
@@ -95,7 +97,7 @@ değiştirmez; tasarımla bağlantıyı tam v2 kayıt hash'i sağlar.
 
 ## Doğrulama ve kalan kapsam
 
-**196 test başarılı; hata/atlama yok.** Yeni 17 test, taslak girdide modelin
+**19 Aralık çalıştırıcı sürümünde 196 test geçti.** Yeni 17 test, taslak girdide modelin
 yüklenmemesi ve dizin oluşmaması, inceleme/manifest bağları, runtime tokenizer
 eşitliği, v3 sonuç ve CSV bütünlüğü, eski referans başarısızlığında ana
 çıkarımın başlamaması, örnek hatası, kesinti, CPU reddi ve girdi değişimini kapsar.
@@ -103,8 +105,8 @@ eşitliği, v3 sonuç ve CSV bütünlüğü, eski referans başarısızlığınd
 Çıkarım akışının testleri **sentetik CPU modeli** ve açıkça sahte test kararları
 kullanır; proje verisine insan onayı yazmaz. Test fixture'ındaki başarılı
 referans karşılaştırması gerçek RTX 4070 referans kabulü değildir. Gerçek
-hazırlık kontrolü 240 bekleyen incelemeyi ve eksik protokol/hesaplama kararlarını
-göstermiştir. [Makine kaydı](validation/controlled_experiment_2026-12-19.json).
+hazırlık kontrolü için [ilk taslağın](validation/controlled_experiment_2026-12-19.json)
+ve [insan incelemesi tamamlanan adayın](validation/controlled_human_review_2026-12-20.json) kayıtları ayrıdır.
 
 Ana sonuç ölçümü, kontrol alt kümesinin gerçek tekrarı, kök düzeyinde bağımlılığı
 gözeten analiz/belirsizlik aralıkları ve ana deney grafikleri henüz yapılmadı.

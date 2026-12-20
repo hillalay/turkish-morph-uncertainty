@@ -1,0 +1,391 @@
+{
+  "base_commit": "9a6415088bd177b759b5bdca5d099748faaa1576",
+  "scope": "Offline candidate preparation and review migration only",
+  "plan": "data/design/controlled_main_plan.dukkan_koy_revision.v1.json",
+  "dataset_dir": "data/main/controlled_v2_dukkan_koy_revision",
+  "dataset_version": "controlled-main-v2-dukkan-koy-revision-2026-12-20",
+  "summary": {
+    "status": "draft_not_frozen",
+    "sample_count": 240,
+    "lemma_family_count": 30,
+    "comparison_group_count": 60,
+    "contrast_count": 180,
+    "pos_affix_counts": {
+      "NOUN:1": 30,
+      "NOUN:2": 60,
+      "NOUN:3": 30,
+      "VERB:1": 30,
+      "VERB:2": 60,
+      "VERB:3": 30
+    },
+    "target_token_counts": {
+      "1": 120,
+      "2": 120
+    },
+    "word_char_length_range": [
+      3,
+      12
+    ],
+    "exclusions": [],
+    "frequency_controlled": false,
+    "notes": [
+      "Not independent rows; inference must respect lemma-family dependence.",
+      "Shared-prefix first-token entropy cannot identify target morphology.",
+      "No automatic grammaticality, protocol approval or human-review claim."
+    ]
+  },
+  "char_lengths": {
+    "3": 2,
+    "4": 6,
+    "5": 44,
+    "6": 48,
+    "7": 50,
+    "8": 46,
+    "9": 16,
+    "10": 18,
+    "11": 8,
+    "12": 2
+  },
+  "token_transitions": {
+    "1->1": 36,
+    "1->2": 92,
+    "2->2": 52
+  },
+  "by_contrast": {
+    "number_without_possession": {
+      "1->1": 14,
+      "1->2": 14,
+      "2->2": 2
+    },
+    "number_with_possession": {
+      "1->2": 2,
+      "2->2": 28
+    },
+    "possession_singular": {
+      "1->1": 2,
+      "1->2": 26,
+      "2->2": 2
+    },
+    "possession_plural": {
+      "1->2": 14,
+      "2->2": 16
+    },
+    "negation_third": {
+      "1->1": 14,
+      "1->2": 16
+    },
+    "negation_first": {
+      "1->2": 20,
+      "1->1": 6,
+      "2->2": 4
+    }
+  },
+  "character_length_delta": {
+    "3": 36,
+    "2": 120,
+    "4": 14,
+    "0": 10
+  },
+  "affix_count_by_token_count": {
+    "1:1": 58,
+    "2:1": 56,
+    "3:2": 54,
+    "2:2": 64,
+    "1:2": 2,
+    "3:1": 6
+  },
+  "analyses_per_record": {
+    "1": 178,
+    "3": 10,
+    "2": 48,
+    "4": 4
+  },
+  "pilot_overlap": [
+    "main-v01-c01-f2",
+    "main-v01-c01-f4",
+    "main-v04-c01-f2"
+  ],
+  "unique_ids_matching_plan": 240,
+  "real_zeyrek_and_pinned_tokenizer_rebuild": 240,
+  "changed_targets": {
+    "dükkana": {
+      "lemma": "dükkân",
+      "affix_count": 1,
+      "target_token_ids": [
+        62929
+      ],
+      "analyses": 1
+    },
+    "dükkanlara": {
+      "lemma": "dükkân",
+      "affix_count": 2,
+      "target_token_ids": [
+        8483,
+        599
+      ],
+      "analyses": 1
+    },
+    "dükkanıma": {
+      "lemma": "dükkân",
+      "affix_count": 2,
+      "target_token_ids": [
+        29450,
+        279
+      ],
+      "analyses": 1
+    },
+    "dükkanlarıma": {
+      "lemma": "dükkân",
+      "affix_count": 3,
+      "target_token_ids": [
+        8483,
+        23096
+      ],
+      "analyses": 1
+    },
+    "köye": {
+      "lemma": "köy",
+      "affix_count": 1,
+      "target_token_ids": [
+        24224
+      ],
+      "analyses": 2
+    },
+    "köylere": {
+      "lemma": "köy",
+      "affix_count": 2,
+      "target_token_ids": [
+        47006
+      ],
+      "analyses": 1
+    },
+    "köyüme": {
+      "lemma": "köy",
+      "affix_count": 2,
+      "target_token_ids": [
+        2472,
+        2026
+      ],
+      "analyses": 1
+    },
+    "köylerime": {
+      "lemma": "köy",
+      "affix_count": 3,
+      "target_token_ids": [
+        39571,
+        2393
+      ],
+      "analyses": 1
+    }
+  },
+  "migration": {
+    "source": "data/main/controlled_v2_sev_revision",
+    "source_hashes": {
+      "dataset.jsonl": "62657c7ad7d2a8a39c2c21968a90f0ddf4f3221ee7916d039aac425836b36a45",
+      "groups.json": "23d1f5bf3cd43cedbb92c5a092bc906ba8d6c671c9d24c56e881564d63fbf62f",
+      "analyses.jsonl": "cddc9b4ee15df8e436dc35cd60653cc29076e04ca4f8eeb0d2a1e821397e486e",
+      "summary.json": "34dc33bf39fd489af64d81fa1855c61e18bf028ec2cba47eb2b16f629fd8b3d9",
+      "review_sheet.csv": "567a15da729c126d4739635ba7324d659a5a436e298237c3e0d02c8965d9609a",
+      "review.json": "34f3448694ccf22133e76859bda16a2b0b9eece1bf661a57b73741222c283446",
+      "metadata.json": "a8204ae19c2a60191aebef6049dced045f4856eb820c1f91fbeaedebe98005d2"
+    },
+    "source_decisions_sha256": "f658d654d6fc285b50d97d816001865718ea1646892597f506c20f6381ce7d4d",
+    "before": {
+      "approved": 237,
+      "rejected": 3,
+      "pending": 0
+    },
+    "after": {
+      "approved": 228,
+      "rejected": 0,
+      "pending": 12
+    },
+    "old_groups_canonical_sha256": "07dbc6622445bfb4133ae0255ce37525122f7518e0c5da6244bbe2bec583e9ca",
+    "new_groups_canonical_sha256": "138b97f4703a263ab66e17fc528e9533ac12f747f90838d890e0dd3ba9e9a2a2",
+    "rule": "Same ID, identical full record except dataset_version, identical local group including members and contrasts. Preserve all four human fields.",
+    "preserved": 228,
+    "pending_ids": [
+      "main-n16-c01-f1",
+      "main-n16-c01-f2",
+      "main-n16-c01-f3",
+      "main-n16-c01-f4",
+      "main-n16-c02-f1",
+      "main-n16-c02-f2",
+      "main-n16-c02-f3",
+      "main-n16-c02-f4",
+      "main-n07-c02-f1",
+      "main-n07-c02-f2",
+      "main-n07-c02-f3",
+      "main-n07-c02-f4"
+    ],
+    "retired_ids": [
+      "main-n05-c01-f1",
+      "main-n05-c01-f2",
+      "main-n05-c01-f3",
+      "main-n05-c01-f4",
+      "main-n05-c02-f1",
+      "main-n05-c02-f2",
+      "main-n05-c02-f3",
+      "main-n05-c02-f4"
+    ],
+    "packet_sha256": {
+      "pending.csv": "923525be9fad5baefe257658d83da9375ef2572869b3c04cd4348d6369b3e75f",
+      "review_packet.md": "ee0957eeda59c7a3b7a4d6d076881f6e786c740c8e088de0c09f25527e77ea54"
+    },
+    "helper_sha256_lf": "983808660ffb3a41815c2e557f6959eca11f32d69fb93568959215e41cb828ee"
+  },
+  "rebuild": {
+    "separate_process": true,
+    "second_pythonhashseed": 152,
+    "byte_equal_release_files": 7,
+    "byte_equal_packet_files": 2
+  },
+  "check_exit": 0,
+  "require_reviewed_exit": 1,
+  "readiness_exit": 2,
+  "readiness": {
+    "ready": false,
+    "blockers": [
+      "Research protocol is still a draft",
+      "Accepted protocol document hash is missing or stale",
+      "Two explicit team protocol reviews have not been recorded",
+      "Dataset release has not been frozen",
+      "Dataset human review incomplete: 12 pending, 0 rejected",
+      "Frozen dataset manifest hash is missing or stale"
+    ],
+    "dataset_version": "controlled-main-v2-dukkan-koy-revision-2026-12-20",
+    "sample_count": 240,
+    "human_review": {
+      "approved": 228,
+      "pending": 12
+    },
+    "manifest_sha256": "b8c4ae9a96509e215c040de1952484633e270de17f7002d767995194d8166bb9",
+    "input_sha256": {
+      "dataset.jsonl": "639e98aae8fa3f1c167168ec03fc449f564a5de31730b135baa3300002c5c7e8",
+      "groups.json": "5aecd0ca65293dc57cdc8770d3eb49d9e868871bbe73e7188cb116f8fba45bb8",
+      "analyses.jsonl": "016cfc2f9024a553baccefed32ab468c4f6be972d17b6567ff4ca0c3d1bc61cb",
+      "summary.json": "9bcc95a8e99acd074e265a1d72b24ed55c36df7f95a92fbde2f8335d3cf4f8e2",
+      "review_sheet.csv": "5071044cc49062d3ef03f15cbe6600640f08186cf262324b9552e4810a51fc7d",
+      "review.json": "ea0f1761ed565448fa65663d7aff865432e3702d4dad3d56ce262cde16eff942",
+      "metadata.json": "971413051f937dab12917e717bf7c416534d8cdd4c7638517d2a039d7f43076d"
+    },
+    "config_sha256": "49d1b7e06a8245ba869a48cf1faa68b6832dfe7339d507fa217c34ae8016bdb2",
+    "config_path": "configs\\controlled_experiment.v1.json",
+    "model_loaded": false,
+    "inference_performed": false,
+    "reference_policy": "historical_four_strict"
+  },
+  "tests": {
+    "command": "python -B -m unittest discover -s tests -v",
+    "initial_sandbox": {
+      "ran": 215,
+      "errors": 34,
+      "notes": "Temporary directory access denied and archive EOL mismatches, before final integration test"
+    },
+    "workspace": {
+      "ran": 216,
+      "failures": 0,
+      "errors": 3,
+      "skipped": 0,
+      "notes": "One archive test error and two setUpClass errors due to historical CRLF bytes"
+    },
+    "git_checkout_index_with_current_changes": {
+      "ran": 222,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 222
+    },
+    "lf_checkout_index_with_current_changes": {
+      "ran": 222,
+      "passed": 222,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0
+    }
+  },
+  "preservation": {
+    "historical_file_count": 112,
+    "before_after_sha256_of_sorted_json_path_digest_map": "2e5ce578a646f598e4006df130b4a55a650f6410bd0529d8ca9b842ded17e666",
+    "paths": "Base git ls-files data experiments results docs/validation",
+    "checked_output_and_analysis_hashes_matching_only_after_crlf_to_lf": [
+      "experiments/baseline_drift_2026_12_13_rtx4070/run_a/results.jsonl",
+      "experiments/baseline_drift_2026_12_13_rtx4070/run_b/results.jsonl",
+      "experiments/experiment_001_repeat_2026_12_13_rtx4070/results.csv",
+      "experiments/experiment_001_repeat_2026_12_13_rtx4070/results.jsonl",
+      "experiments/experiment_002_nafie_morphology_uncertainty/metadata.json",
+      "experiments/experiment_002_nafie_morphology_uncertainty/results.csv",
+      "experiments/experiment_002_nafie_morphology_uncertainty/results.jsonl",
+      "results/analysis/experiment_002_nafie_morphology_uncertainty/analysis_dataset.csv",
+      "results/analysis/experiment_002_nafie_morphology_uncertainty/correlations.csv",
+      "results/analysis/experiment_002_nafie_morphology_uncertainty/correlations.json",
+      "results/analysis/experiment_002_nafie_morphology_uncertainty/descriptive_statistics.json",
+      "results/analysis/experiment_002_nafie_morphology_uncertainty/exploratory_analysis.md",
+      "results/analysis/experiment_002_nafie_morphology_uncertainty/lemma_analysis.json",
+      "results/analysis/experiment_002_nafie_morphology_uncertainty/prefix_analysis.json",
+      "results/analysis/experiment_002_nafie_morphology_uncertainty/validation.json"
+    ],
+    "clean_checkout_pilot_analysis_hashes_verified": 30,
+    "independent_analysis_outputs_byte_equal": 3,
+    "lf_checkout_index": {
+      "command": "git -c core.autocrlf=false -c core.eol=lf checkout-index --all --prefix=.cache/revision_lf/",
+      "verified_experiment_outputs": 10,
+      "verified_pilot_analysis_inputs_and_outputs": 30
+    }
+  },
+  "pilots": {
+    "coverage": [
+      40,
+      40
+    ],
+    "exact_nll": {
+      "token_count": {
+        "matched": 40,
+        "mismatched": 0,
+        "unavailable": 0
+      },
+      "token_logprobs": {
+        "matched": 40,
+        "mismatched": 0,
+        "unavailable": 0
+      },
+      "word_nll": {
+        "matched": 40,
+        "mismatched": 0,
+        "unavailable": 0
+      },
+      "token_normalized_nll": {
+        "matched": 40,
+        "mismatched": 0,
+        "unavailable": 0
+      }
+    },
+    "token_counts": {
+      "1": 31,
+      "2": 9
+    },
+    "mean_entropy": 4.453541223704815,
+    "mean_word_nll": 8.214675035700202,
+    "repeated_prefix_groups_with_equal_first_entropy": 6
+  },
+  "archived_4070": {
+    "tolerance": {
+      "abs_tol": 0.0001,
+      "rel_tol": 1e-05
+    },
+    "word_nll_deltas": [
+      0.0026054381985352038,
+      0.0026054381985343156,
+      0.0012853145972169244,
+      -0.0026211739027832692
+    ],
+    "passed": 0,
+    "unattempted": 36,
+    "diagnostic_local_exact": 40,
+    "diagnostic_historical_matches": 0,
+    "cause": "unresolved"
+  },
+  "model_inference_performed": false,
+  "frozen": false,
+  "protocol_accepted": false
+}

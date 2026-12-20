@@ -1,0 +1,394 @@
+{
+  "cohort_id": "controlled_v2_dukkan_koy_revision",
+  "mode": "design_only",
+  "design": {
+    "sample_count": 240,
+    "independent_unit": "lemma_family_id",
+    "contrasts": 180,
+    "distinct_units": 30,
+    "character_length_matches": 10,
+    "token_count_matches": 88,
+    "joint_matches": 0,
+    "higher_longer": 170,
+    "internal_boundaries": {
+      "neither": 36,
+      "different": 122,
+      "same": 22
+    },
+    "by_pos": {
+      "NOUN": {
+        "contrasts": 120,
+        "distinct_units": 15,
+        "character_length_matches": 10,
+        "token_count_matches": 64,
+        "joint_matches": 0,
+        "higher_longer": 110,
+        "internal_boundaries": {
+          "neither": 16,
+          "different": 82,
+          "same": 22
+        }
+      },
+      "VERB": {
+        "contrasts": 60,
+        "distinct_units": 15,
+        "character_length_matches": 0,
+        "token_count_matches": 24,
+        "joint_matches": 0,
+        "higher_longer": 60,
+        "internal_boundaries": {
+          "neither": 20,
+          "different": 40
+        }
+      }
+    },
+    "by_contrast_type": {
+      "negation_first": {
+        "contrasts": 30,
+        "distinct_units": 15,
+        "character_length_matches": 0,
+        "token_count_matches": 10,
+        "joint_matches": 0,
+        "higher_longer": 30,
+        "internal_boundaries": {
+          "different": 24,
+          "neither": 6
+        }
+      },
+      "negation_third": {
+        "contrasts": 30,
+        "distinct_units": 15,
+        "character_length_matches": 0,
+        "token_count_matches": 14,
+        "joint_matches": 0,
+        "higher_longer": 30,
+        "internal_boundaries": {
+          "neither": 14,
+          "different": 16
+        }
+      },
+      "number_with_possession": {
+        "contrasts": 30,
+        "distinct_units": 15,
+        "character_length_matches": 0,
+        "token_count_matches": 28,
+        "joint_matches": 0,
+        "higher_longer": 30,
+        "internal_boundaries": {
+          "different": 22,
+          "same": 8
+        }
+      },
+      "number_without_possession": {
+        "contrasts": 30,
+        "distinct_units": 15,
+        "character_length_matches": 0,
+        "token_count_matches": 16,
+        "joint_matches": 0,
+        "higher_longer": 30,
+        "internal_boundaries": {
+          "neither": 14,
+          "different": 14,
+          "same": 2
+        }
+      },
+      "possession_plural": {
+        "contrasts": 30,
+        "distinct_units": 15,
+        "character_length_matches": 0,
+        "token_count_matches": 16,
+        "joint_matches": 0,
+        "higher_longer": 30,
+        "internal_boundaries": {
+          "different": 20,
+          "same": 10
+        }
+      },
+      "possession_singular": {
+        "contrasts": 30,
+        "distinct_units": 15,
+        "character_length_matches": 10,
+        "token_count_matches": 4,
+        "joint_matches": 0,
+        "higher_longer": 20,
+        "internal_boundaries": {
+          "neither": 2,
+          "different": 26,
+          "same": 2
+        }
+      }
+    },
+    "by_affix_transition": {
+      "1->2": {
+        "contrasts": 90,
+        "distinct_units": 30,
+        "character_length_matches": 10,
+        "token_count_matches": 34,
+        "joint_matches": 0,
+        "higher_longer": 80,
+        "internal_boundaries": {
+          "neither": 30,
+          "different": 56,
+          "same": 4
+        }
+      },
+      "2->3": {
+        "contrasts": 90,
+        "distinct_units": 30,
+        "character_length_matches": 0,
+        "token_count_matches": 54,
+        "joint_matches": 0,
+        "higher_longer": 90,
+        "internal_boundaries": {
+          "different": 66,
+          "same": 18,
+          "neither": 6
+        }
+      }
+    },
+    "by_char_length_difference": {
+      "0": {
+        "contrasts": 10,
+        "distinct_units": 5,
+        "character_length_matches": 10,
+        "token_count_matches": 0,
+        "joint_matches": 0,
+        "higher_longer": 0,
+        "internal_boundaries": {
+          "different": 10
+        }
+      },
+      "2": {
+        "contrasts": 120,
+        "distinct_units": 30,
+        "character_length_matches": 0,
+        "token_count_matches": 48,
+        "joint_matches": 0,
+        "higher_longer": 120,
+        "internal_boundaries": {
+          "neither": 26,
+          "different": 82,
+          "same": 12
+        }
+      },
+      "3": {
+        "contrasts": 36,
+        "distinct_units": 9,
+        "character_length_matches": 0,
+        "token_count_matches": 26,
+        "joint_matches": 0,
+        "higher_longer": 36,
+        "internal_boundaries": {
+          "neither": 8,
+          "different": 20,
+          "same": 8
+        }
+      },
+      "4": {
+        "contrasts": 14,
+        "distinct_units": 6,
+        "character_length_matches": 0,
+        "token_count_matches": 14,
+        "joint_matches": 0,
+        "higher_longer": 14,
+        "internal_boundaries": {
+          "different": 10,
+          "neither": 2,
+          "same": 2
+        }
+      }
+    },
+    "by_token_count_difference": {
+      "0": {
+        "contrasts": 88,
+        "distinct_units": 24,
+        "character_length_matches": 0,
+        "token_count_matches": 88,
+        "joint_matches": 0,
+        "higher_longer": 88,
+        "internal_boundaries": {
+          "neither": 36,
+          "different": 30,
+          "same": 22
+        }
+      },
+      "1": {
+        "contrasts": 92,
+        "distinct_units": 26,
+        "character_length_matches": 10,
+        "token_count_matches": 0,
+        "joint_matches": 0,
+        "higher_longer": 82,
+        "internal_boundaries": {
+          "different": 92
+        }
+      }
+    },
+    "by_token_transition": {
+      "1->1": {
+        "contrasts": 36,
+        "distinct_units": 14,
+        "character_length_matches": 0,
+        "token_count_matches": 36,
+        "joint_matches": 0,
+        "higher_longer": 36,
+        "internal_boundaries": {
+          "neither": 36
+        }
+      },
+      "1->2": {
+        "contrasts": 92,
+        "distinct_units": 26,
+        "character_length_matches": 10,
+        "token_count_matches": 0,
+        "joint_matches": 0,
+        "higher_longer": 82,
+        "internal_boundaries": {
+          "different": 92
+        }
+      },
+      "2->2": {
+        "contrasts": 52,
+        "distinct_units": 16,
+        "character_length_matches": 0,
+        "token_count_matches": 52,
+        "joint_matches": 0,
+        "higher_longer": 52,
+        "internal_boundaries": {
+          "different": 30,
+          "same": 22
+        }
+      }
+    },
+    "matches": {
+      "character_length_match": {
+        "contrasts": 10,
+        "distinct_units": 5,
+        "character_length_matches": 10,
+        "token_count_matches": 0,
+        "joint_matches": 0,
+        "higher_longer": 0,
+        "internal_boundaries": {
+          "different": 10
+        }
+      },
+      "token_count_match": {
+        "contrasts": 88,
+        "distinct_units": 24,
+        "character_length_matches": 0,
+        "token_count_matches": 88,
+        "joint_matches": 0,
+        "higher_longer": 88,
+        "internal_boundaries": {
+          "neither": 36,
+          "different": 30,
+          "same": 22
+        }
+      },
+      "joint_match": {
+        "contrasts": 0,
+        "distinct_units": 0,
+        "character_length_matches": 0,
+        "token_count_matches": 0,
+        "joint_matches": 0,
+        "higher_longer": 0,
+        "internal_boundaries": {}
+      },
+      "internal_token_boundary_match": {
+        "contrasts": 22,
+        "distinct_units": 5,
+        "character_length_matches": 0,
+        "token_count_matches": 22,
+        "joint_matches": 0,
+        "higher_longer": 22,
+        "internal_boundaries": {
+          "same": 22
+        }
+      }
+    },
+    "joint_differences": [
+      {
+        "char_length_difference": 0,
+        "token_count_difference": 1,
+        "contrasts": 10
+      },
+      {
+        "char_length_difference": 2,
+        "token_count_difference": 0,
+        "contrasts": 48
+      },
+      {
+        "char_length_difference": 2,
+        "token_count_difference": 1,
+        "contrasts": 72
+      },
+      {
+        "char_length_difference": 3,
+        "token_count_difference": 0,
+        "contrasts": 26
+      },
+      {
+        "char_length_difference": 3,
+        "token_count_difference": 1,
+        "contrasts": 10
+      },
+      {
+        "char_length_difference": 4,
+        "token_count_difference": 0,
+        "contrasts": 14
+      }
+    ],
+    "target_statistics": {
+      "affix_count": {
+        "count": 240,
+        "minimum": 1,
+        "maximum": 3,
+        "mean": 2,
+        "median": 2.0,
+        "sample_sd": 0.7085845399168719
+      },
+      "char_length": {
+        "count": 240,
+        "minimum": 3,
+        "maximum": 12,
+        "mean": 7.05,
+        "median": 7.0,
+        "sample_sd": 1.7825279402412142
+      },
+      "token_count": {
+        "count": 240,
+        "minimum": 1,
+        "maximum": 2,
+        "mean": 1.5,
+        "median": 1.5,
+        "sample_sd": 0.50104493321917
+      }
+    },
+    "difference_statistics": {
+      "affix_count_difference": {
+        "count": 180,
+        "minimum": 1,
+        "maximum": 1,
+        "mean": 1,
+        "median": 1.0,
+        "sample_sd": 0.0
+      },
+      "char_length_difference": {
+        "count": 180,
+        "minimum": 0,
+        "maximum": 4,
+        "mean": 2.2444444444444445,
+        "median": 2.0,
+        "sample_sd": 0.8230086664505801
+      },
+      "token_count_difference": {
+        "count": 180,
+        "minimum": 0,
+        "maximum": 1,
+        "mean": 0.5111111111111111,
+        "median": 1.0,
+        "sample_sd": 0.5012708863995905
+      }
+    }
+  }
+}

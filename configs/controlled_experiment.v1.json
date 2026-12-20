@@ -1,8 +1,8 @@
 {
   "config_version": "controlled-experiment-v1",
   "experiment_id": "experiment_003_controlled_morphology",
-  "dataset_dir": "data/main/controlled_v2_draft",
-  "plan_path": "data/design/controlled_main_plan.v1.json",
+  "dataset_dir": "data/main/controlled_v2_dukkan_koy_revision",
+  "plan_path": "data/design/controlled_main_plan.dukkan_koy_revision.v1.json",
   "dataset_release": {"status": "candidate", "manifest_sha256": null},
   "protocol": {
     "path": "docs/research_protocol.md",
