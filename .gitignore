@@ -21,6 +21,8 @@ pytorch_model*.bin
 
 # Temporary reports, test coverage and build products
 /IP3_gecici_raporlar/
+# Local replay directory used by the F4 report's reproduction command.
+/results/analysis/f4_reproduction/
 .coverage
 .coverage.*
 /htmlcov/

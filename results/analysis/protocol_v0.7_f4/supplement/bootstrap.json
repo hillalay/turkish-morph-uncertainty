@@ -1,0 +1,539 @@
+{
+  "method": {
+    "protocol_status": "accepted",
+    "difference_direction": "higher-affix target minus lower-affix target",
+    "resampling_unit": "complete matched lemma pair with both contexts",
+    "aggregation": "mean of two context differences, equal pair weights within POS",
+    "missing_policy": "exclude incomplete pairs per metric, no imputation",
+    "bootstrap_repetitions": 5000,
+    "seed": 20261213,
+    "confidence": 0.95,
+    "interval": "central percentiles with linear interpolation, null below two pairs",
+    "analysis_role": "v0.7 planned",
+    "significance_tests": false
+  },
+  "summaries": [
+    {
+      "pos": "NOUN",
+      "contrast_type": "possession_plural",
+      "metric": "word_nll",
+      "planned_pair_count": 18,
+      "complete_pair_count": 18,
+      "context_status_counts": {
+        "ok": 36
+      },
+      "excluded_incomplete_pairs": {},
+      "pair_means": {
+        "N01": -2.3371505737304688,
+        "N02": 2.206610083580017,
+        "N03": 7.561677932739258,
+        "N04": 6.503912448883057,
+        "N05": 10.12878942489624,
+        "N06": 5.392805814743042,
+        "N07": 8.58137845993042,
+        "N08": 5.002753257751465,
+        "N09": 2.9689972400665283,
+        "N10": 0.20772647857666016,
+        "N11": 3.216541290283203,
+        "N12": 5.0169917345047,
+        "N13": 1.6078839302062988,
+        "N14": 0.4313952922821045,
+        "N15": 2.484372615814209,
+        "N16": 8.271225929260254,
+        "N17": 5.8278563022613525,
+        "N18": 5.548640251159668
+      },
+      "descriptive": {
+        "count": 18,
+        "minimum": -2.3371505737304688,
+        "maximum": 10.12878942489624,
+        "mean": 4.367911550733778,
+        "median": 5.009872496128082,
+        "sample_sd": 3.282935276890361
+      },
+      "mean_difference": 4.367911550733778,
+      "percentile_interval": [
+        2.8724747470683525,
+        5.800137715538343
+      ]
+    },
+    {
+      "pos": "NOUN",
+      "contrast_type": "possession_plural",
+      "metric": "token_normalized_nll",
+      "planned_pair_count": 18,
+      "complete_pair_count": 18,
+      "context_status_counts": {
+        "ok": 36
+      },
+      "excluded_incomplete_pairs": {},
+      "pair_means": {
+        "N01": -1.1685752868652344,
+        "N02": 1.1033050417900085,
+        "N03": 3.780838966369629,
+        "N04": 3.2519562244415283,
+        "N05": 5.06439471244812,
+        "N06": 2.696402907371521,
+        "N07": 4.29068922996521,
+        "N08": 2.5013766288757324,
+        "N09": 1.4844986200332642,
+        "N10": 0.10386323928833008,
+        "N11": 1.6082706451416016,
+        "N12": 2.50849586725235,
+        "N13": 0.8039419651031494,
+        "N14": 0.21569764614105225,
+        "N15": 1.2421863079071045,
+        "N16": 4.135612964630127,
+        "N17": 2.9139281511306763,
+        "N18": 2.774320125579834
+      },
+      "descriptive": {
+        "count": 18,
+        "minimum": -1.1685752868652344,
+        "maximum": 5.06439471244812,
+        "mean": 2.183955775366889,
+        "median": 2.504936248064041,
+        "sample_sd": 1.6414676384451805
+      },
+      "mean_difference": 2.183955775366889,
+      "percentile_interval": [
+        1.4362373735341762,
+        2.9000688577691713
+      ]
+    },
+    {
+      "pos": "NOUN",
+      "contrast_type": "possession_plural",
+      "metric": "mean_token_predictive_entropy",
+      "planned_pair_count": 18,
+      "complete_pair_count": 18,
+      "context_status_counts": {
+        "ok": 36
+      },
+      "excluded_incomplete_pairs": {},
+      "pair_means": {
+        "N01": 0.8025951981544495,
+        "N02": 0.14064541459083557,
+        "N03": 0.33172082901000977,
+        "N04": -0.30931246280670166,
+        "N05": -1.1382966041564941,
+        "N06": -0.14258849620819092,
+        "N07": 1.2588356137275696,
+        "N08": 0.41984832286834717,
+        "N09": -1.6418010592460632,
+        "N10": 1.2281861901283264,
+        "N11": 0.2294589877128601,
+        "N12": 0.8849421739578247,
+        "N13": -0.3646817207336426,
+        "N14": 2.4071991741657257,
+        "N15": 1.3903807401657104,
+        "N16": -0.48321354389190674,
+        "N17": 0.3770819306373596,
+        "N18": 0.20907509326934814
+      },
+      "descriptive": {
+        "count": 18,
+        "minimum": -1.6418010592460632,
+        "maximum": 2.4071991741657257,
+        "mean": 0.3111153211858537,
+        "median": 0.28058990836143494,
+        "sample_sd": 0.9556106122007867
+      },
+      "mean_difference": 0.3111153211858537,
+      "percentile_interval": [
+        -0.11931896979610122,
+        0.7497065701004525
+      ]
+    },
+    {
+      "pos": "NOUN",
+      "contrast_type": "possession_plural",
+      "metric": "first_token_predictive_entropy",
+      "planned_pair_count": 18,
+      "complete_pair_count": 18,
+      "context_status_counts": {
+        "ok": 36
+      },
+      "excluded_incomplete_pairs": {},
+      "pair_means": {
+        "N01": 0.0,
+        "N02": 0.0,
+        "N03": 0.0,
+        "N04": 0.0,
+        "N05": 0.0,
+        "N06": 0.0,
+        "N07": 0.0,
+        "N08": 0.0,
+        "N09": 0.0,
+        "N10": 0.0,
+        "N11": 0.0,
+        "N12": 0.0,
+        "N13": 0.0,
+        "N14": 0.0,
+        "N15": 0.0,
+        "N16": 0.0,
+        "N17": 0.0,
+        "N18": 0.0
+      },
+      "descriptive": {
+        "count": 18,
+        "minimum": 0.0,
+        "maximum": 0.0,
+        "mean": 0.0,
+        "median": 0.0,
+        "sample_sd": 0.0
+      },
+      "mean_difference": 0.0,
+      "percentile_interval": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "pos": "NOUN",
+      "contrast_type": "possession_plural",
+      "metric": "mean_subsequent_token_entropy",
+      "planned_pair_count": 18,
+      "complete_pair_count": 18,
+      "context_status_counts": {
+        "ok": 36
+      },
+      "excluded_incomplete_pairs": {},
+      "pair_means": {
+        "N01": 1.605190396308899,
+        "N02": 0.28129082918167114,
+        "N03": 0.6634416580200195,
+        "N04": -0.6186249256134033,
+        "N05": -2.2765932083129883,
+        "N06": -0.28517699241638184,
+        "N07": 2.517671227455139,
+        "N08": 0.8396966457366943,
+        "N09": -3.2836021184921265,
+        "N10": 2.456372380256653,
+        "N11": 0.4589179754257202,
+        "N12": 1.7698843479156494,
+        "N13": -0.7293634414672852,
+        "N14": 4.814398348331451,
+        "N15": 2.780761480331421,
+        "N16": -0.9664270877838135,
+        "N17": 0.7541638612747192,
+        "N18": 0.4181501865386963
+      },
+      "descriptive": {
+        "count": 18,
+        "minimum": -3.2836021184921265,
+        "maximum": 4.814398348331451,
+        "mean": 0.6222306423717074,
+        "median": 0.5611798167228699,
+        "sample_sd": 1.9112212244015734
+      },
+      "mean_difference": 0.6222306423717074,
+      "percentile_interval": [
+        -0.23863793959220245,
+        1.499413140200905
+      ]
+    },
+    {
+      "pos": "NOUN",
+      "contrast_type": "possession_plural",
+      "metric": "mean_token_target_rank",
+      "planned_pair_count": 18,
+      "complete_pair_count": 18,
+      "context_status_counts": {
+        "ok": 36
+      },
+      "excluded_incomplete_pairs": {},
+      "pair_means": {
+        "N01": -799.0,
+        "N02": 3271.75,
+        "N03": 13520.25,
+        "N04": 1889.0,
+        "N05": 5916.75,
+        "N06": 128.75,
+        "N07": 7827.25,
+        "N08": 35.25,
+        "N09": -222.5,
+        "N10": 3016.75,
+        "N11": 1531.25,
+        "N12": 4082.75,
+        "N13": 1131.75,
+        "N14": 256.5,
+        "N15": 703.0,
+        "N16": 2818.75,
+        "N17": 8649.0,
+        "N18": 9678.25
+      },
+      "descriptive": {
+        "count": 18,
+        "minimum": -799.0,
+        "maximum": 13520.25,
+        "mean": 3524.1944444444443,
+        "median": 2353.875,
+        "sample_sd": 4035.610468940993
+      },
+      "mean_difference": 3524.1944444444443,
+      "percentile_interval": [
+        1845.3611111111113,
+        5440.144791666667
+      ]
+    },
+    {
+      "pos": "VERB",
+      "contrast_type": "negation_first",
+      "metric": "word_nll",
+      "planned_pair_count": 17,
+      "complete_pair_count": 17,
+      "context_status_counts": {
+        "ok": 34
+      },
+      "excluded_incomplete_pairs": {},
+      "pair_means": {
+        "V01": 3.1004549860954285,
+        "V02": 3.1578259468078613,
+        "V03": 5.228503227233887,
+        "V04": 1.1225858926773071,
+        "V05": 6.652667164802551,
+        "V06": 4.246515393257141,
+        "V07": -0.42908626794815063,
+        "V08": 2.079643726348877,
+        "V09": 5.443409442901611,
+        "V10": 4.42794144153595,
+        "V11": -0.23359912633895874,
+        "V12": 0.41070616245269775,
+        "V13": 4.03499710559845,
+        "V14": 5.006106615066528,
+        "V15": 4.199437320232391,
+        "V16": 7.158849060535431,
+        "V17": 2.4522539377212524
+      },
+      "descriptive": {
+        "count": 17,
+        "minimum": -0.42908626794815063,
+        "maximum": 7.158849060535431,
+        "mean": 3.4152477664106033,
+        "median": 4.03499710559845,
+        "sample_sd": 2.2693103463819155
+      },
+      "mean_difference": 3.4152477664106033,
+      "percentile_interval": [
+        2.3699415339266556,
+        4.44908361469998
+      ]
+    },
+    {
+      "pos": "VERB",
+      "contrast_type": "negation_first",
+      "metric": "token_normalized_nll",
+      "planned_pair_count": 17,
+      "complete_pair_count": 17,
+      "context_status_counts": {
+        "ok": 34
+      },
+      "excluded_incomplete_pairs": {},
+      "pair_means": {
+        "V01": 1.5502274930477142,
+        "V02": 1.5789129734039307,
+        "V03": 2.6142516136169434,
+        "V04": 0.5612929463386536,
+        "V05": 3.3263335824012756,
+        "V06": 2.1232576966285706,
+        "V07": -0.21454313397407532,
+        "V08": 1.0398218631744385,
+        "V09": 2.7217047214508057,
+        "V10": 2.213970720767975,
+        "V11": -0.11679956316947937,
+        "V12": 0.20535308122634888,
+        "V13": 2.017498552799225,
+        "V14": 2.503053307533264,
+        "V15": 2.0997186601161957,
+        "V16": 3.5794245302677155,
+        "V17": 1.2261269688606262
+      },
+      "descriptive": {
+        "count": 17,
+        "minimum": -0.21454313397407532,
+        "maximum": 3.5794245302677155,
+        "mean": 1.7076238832053017,
+        "median": 2.017498552799225,
+        "sample_sd": 1.1346551731909578
+      },
+      "mean_difference": 1.7076238832053017,
+      "percentile_interval": [
+        1.1849707669633278,
+        2.22454180734999
+      ]
+    },
+    {
+      "pos": "VERB",
+      "contrast_type": "negation_first",
+      "metric": "mean_token_predictive_entropy",
+      "planned_pair_count": 17,
+      "complete_pair_count": 17,
+      "context_status_counts": {
+        "ok": 34
+      },
+      "excluded_incomplete_pairs": {},
+      "pair_means": {
+        "V01": 0.7710269391536713,
+        "V02": -0.1172863245010376,
+        "V03": 0.1817578673362732,
+        "V04": 0.09549593925476074,
+        "V05": -0.038731515407562256,
+        "V06": 0.3589484691619873,
+        "V07": 0.8097344040870667,
+        "V08": 0.15876686573028564,
+        "V09": 0.6770943403244019,
+        "V10": 0.20815443992614746,
+        "V11": 0.09261518716812134,
+        "V12": 0.34232810139656067,
+        "V13": -0.41954541206359863,
+        "V14": -0.007398784160614014,
+        "V15": 1.4740820527076721,
+        "V16": 0.8631229996681213,
+        "V17": 0.9451812505722046
+      },
+      "descriptive": {
+        "count": 17,
+        "minimum": -0.41954541206359863,
+        "maximum": 1.4740820527076721,
+        "mean": 0.37619687178555655,
+        "median": 0.20815443992614746,
+        "sample_sd": 0.4789700165940749
+      },
+      "mean_difference": 0.37619687178555655,
+      "percentile_interval": [
+        0.16028568025897538,
+        0.5949781396371472
+      ]
+    },
+    {
+      "pos": "VERB",
+      "contrast_type": "negation_first",
+      "metric": "first_token_predictive_entropy",
+      "planned_pair_count": 17,
+      "complete_pair_count": 17,
+      "context_status_counts": {
+        "ok": 34
+      },
+      "excluded_incomplete_pairs": {},
+      "pair_means": {
+        "V01": 0.0,
+        "V02": 0.0,
+        "V03": 0.0,
+        "V04": 0.0,
+        "V05": 0.0,
+        "V06": 0.0,
+        "V07": 0.0,
+        "V08": 0.0,
+        "V09": 0.0,
+        "V10": 0.0,
+        "V11": 0.0,
+        "V12": 0.0,
+        "V13": 0.0,
+        "V14": 0.0,
+        "V15": 0.0,
+        "V16": 0.0,
+        "V17": 0.0
+      },
+      "descriptive": {
+        "count": 17,
+        "minimum": 0.0,
+        "maximum": 0.0,
+        "mean": 0.0,
+        "median": 0.0,
+        "sample_sd": 0.0
+      },
+      "mean_difference": 0.0,
+      "percentile_interval": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "pos": "VERB",
+      "contrast_type": "negation_first",
+      "metric": "mean_subsequent_token_entropy",
+      "planned_pair_count": 17,
+      "complete_pair_count": 17,
+      "context_status_counts": {
+        "ok": 34
+      },
+      "excluded_incomplete_pairs": {},
+      "pair_means": {
+        "V01": 1.5420538783073425,
+        "V02": -0.2345726490020752,
+        "V03": 0.3635157346725464,
+        "V04": 0.19099187850952148,
+        "V05": -0.07746303081512451,
+        "V06": 0.7178969383239746,
+        "V07": 1.6194688081741333,
+        "V08": 0.3175337314605713,
+        "V09": 1.3541886806488037,
+        "V10": 0.4163088798522949,
+        "V11": 0.18523037433624268,
+        "V12": 0.6846562027931213,
+        "V13": -0.8390908241271973,
+        "V14": -0.014797568321228027,
+        "V15": 2.9481641054153442,
+        "V16": 1.7262459993362427,
+        "V17": 1.8903625011444092
+      },
+      "descriptive": {
+        "count": 17,
+        "minimum": -0.8390908241271973,
+        "maximum": 2.9481641054153442,
+        "mean": 0.7523937435711131,
+        "median": 0.4163088798522949,
+        "sample_sd": 0.9579400331881498
+      },
+      "mean_difference": 0.7523937435711131,
+      "percentile_interval": [
+        0.32057136051795077,
+        1.1899562792742944
+      ]
+    },
+    {
+      "pos": "VERB",
+      "contrast_type": "negation_first",
+      "metric": "mean_token_target_rank",
+      "planned_pair_count": 17,
+      "complete_pair_count": 17,
+      "context_status_counts": {
+        "ok": 34
+      },
+      "excluded_incomplete_pairs": {},
+      "pair_means": {
+        "V01": 8.75,
+        "V02": 44.25,
+        "V03": 296.75,
+        "V04": -8.75,
+        "V05": 134.0,
+        "V06": 53.5,
+        "V07": -211.5,
+        "V08": -619.5,
+        "V09": 1049.5,
+        "V10": 27.25,
+        "V11": -2.5,
+        "V12": -146.75,
+        "V13": 124.75,
+        "V14": 68.75,
+        "V15": 104.5,
+        "V16": 5787.75,
+        "V17": 59.25
+      },
+      "descriptive": {
+        "count": 17,
+        "minimum": -619.5,
+        "maximum": 5787.75,
+        "mean": 398.2352941176471,
+        "median": 53.5,
+        "sample_sd": 1425.2182767874438
+      },
+      "mean_difference": 398.2352941176471,
+      "percentile_interval": [
+        -48.25882352941173,
+        1155.6761029411762
+      ]
+    }
+  ]
+}

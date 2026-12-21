@@ -59,3 +59,10 @@
 /scripts/core_descriptive_report.py text eol=lf
 /scripts/diagnose_first_entropy.py text eol=lf
 /results/analysis/experiment_003_controlled_morphology/run_001_descriptive/*.png -text !eol
+
+# F4 verifies exact analysis and output bytes across Git checkouts.
+/scripts/analyze_f4.py text eol=lf
+/scripts/report_f4.py text eol=lf
+/scripts/f4_report.md.in text eol=lf
+/results/analysis/protocol_v0.7_f4/** text eol=lf
+/results/analysis/protocol_v0.7_f4/*.png -text !eol
