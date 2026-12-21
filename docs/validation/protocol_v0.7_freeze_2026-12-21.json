@@ -1,0 +1,42 @@
+{
+  "protocol_sha256_lf": "30e65eb47580a45ee65ad9d10716a9422db5aca84b3f4485f4a330f6e758a0f1",
+  "pre_freeze_report": "docs/validation/protocol_v0.7_pre_freeze_2026-12-21.json",
+  "model_inference_performed": false,
+  "verification": [
+    "PowerShell Get-FileHash and .NET SHA-256: release file, all frozen inputs, original inputs and canonical map against pre-freeze hashes",
+    "Independent Python standard library tests: pinned manifest bytes, exact file set, SHA-256, full record reviews, group bindings, comparison coverage and historical evidence",
+    "Offline build checks on original and frozen directories: morphology, tokenizer, provenance and approval checks"
+  ],
+  "regression_test": "python -B -m unittest discover -s tests -p test_frozen_v07.py -v",
+  "releases": {
+    "core": {
+      "release_id": "core-v0.7-fc1b4aca0402",
+      "manifest_path": "data/releases/protocol_v0.7/core/manifest.json",
+      "manifest_file_sha256": "559a2fee1fa6bb068ed0213f8f65b46a4692045e4b1e8d06375ba78b0b6f6d95",
+      "manifest_sha256": "fc1b4aca0402b5fdd0ca20ee2b3fb9d79230debc16e4a88024746fc722718747",
+      "files_verified": 7,
+      "approved": 240,
+      "comparison_count": 180,
+      "comparison_unit": "directed_contrast",
+      "source_check_exit": 0,
+      "frozen_offline_check": "./.venv/Scripts/python.exe -B scripts/build_controlled_dataset.py --plan data/design/controlled_main_plan.dukkan_koy_revision.v1.json --output-dir data/releases/protocol_v0.7/core/inputs --check --require-reviewed",
+      "frozen_check_exit": 0,
+      "independent_verification": "passed"
+    },
+    "supplement": {
+      "release_id": "supplement-v0.7-99c3dc203ccc",
+      "manifest_path": "data/releases/protocol_v0.7/supplement/manifest.json",
+      "manifest_file_sha256": "5281af01e3751251ffec6eaecdff160abe9ed82bae92d5724b17b41b1d5d6496",
+      "manifest_sha256": "99c3dc203cccffb7cb350e6fd3b28c89e372ab45e0119449668a93f39da16570",
+      "files_verified": 8,
+      "approved": 140,
+      "comparison_count": 70,
+      "comparison_unit": "contextual_comparison",
+      "source_check_exit": 0,
+      "frozen_offline_check": "./.venv/Scripts/python.exe -B scripts/build_length_matched_supplement.py --check --output-dir data/releases/protocol_v0.7/supplement/inputs",
+      "frozen_check_exit": 0,
+      "independent_verification": "passed"
+    }
+  },
+  "verified_at": "2026-12-21T18:15:45+03:00"
+}

@@ -1,11 +1,11 @@
 # Proje iş planı — başlangıç kontrolünden final teslimine
 
-20 Aralık 2026 · [Protokol v0.7](research_protocol_v0.7.md) nihai ekip
-incelemesine hazır. [Karar kaydı](protocol_decisions_v0.7.md) ve
-[inceleme formu](protocol_review.md) açık. Ceren v0.7 tam metnini onayladı (1/2 nihai kabul, `2026-12-20T19:17:59+03:00`); Hilal Ay soru çerçevesini ve ölçüt sırasını onayladı, tam metin kabulü bekleniyor.
+21 Aralık 2026 · Hilal Ay ve Ceren [protokol v0.7](research_protocol_v0.7.md)
+tam metnini aynı SHA-256 ile kabul etti (2/2). [İnceleme kaydı](protocol_review.md)
+iki kararı ve saat dilimli zamanlarını, [karar kaydı](protocol_decisions_v0.7.md)
+kabul edilen yöntemi gösterir. E6a, E6b ve [F0–F1 hazırlığı](experiment_preparation_v0.7.md) tamamlandı.
 Hilal’in v3 entropy/rank hattı, 40/40 örneklik Experiment
-002 ve keşifsel analizleri main’e alındı. C1–C5 ve D1–D4 uygulandı; D5 iki tasarımın
-bilimsel kullanımı ve analiz önerilerinin ortak kabulünü bekliyor.
+002 ve keşifsel analizleri main’e alındı. C1–C5 ve D1–D5 tamamlandı.
 RTX 4070 sapması A4 kapsamında açık. RTX 3060’da
 Experiment 002’nin NLL değerleri eski 40 kaydın tamamıyla birebir eşleşiyor.
 
@@ -17,8 +17,10 @@ kaldırıldı. Değişen ve tartışmalı cümleler birlikte değerlendirilir.
 [Denetim ve kalan kararlar](controlled_revision_audit.md).
 
 [Ek veri kümesinde](length_matched_supplement.md) Hilal Ay 35 eşleştirilmiş
-kök çiftinin 140 kaydını onayladı. Çekirdek ve ek küme ayrı taslaklardır.
-İkisinin de dondurma kararı bekliyor. [Faz 2 doğrulamasında](validation/cohort_analysis_2026-12-20.json)
+kök çiftinin 140 kaydını onayladı. İki küme ayrı sürümler olarak donduruldu.
+[Dondurma öncesi doğrulamada](validation/protocol_v0.7_pre_freeze_2026-12-21.json)
+çekirdeğin yedi ve ek kümenin sekiz girdisi kontrol edildi. [Bağımsız doğrulama](validation/protocol_v0.7_freeze_2026-12-21.json)
+her iki sürümün girdi hash’lerini ve karar bağlarını doğruladı. [Faz 2 doğrulamasında](validation/cohort_analysis_2026-12-20.json)
 246 test geçti. Ayrı tasarım raporları hazır. Ölçüm testleri sentetiktir.
 
 Ekip: Hilal Ay ve Ceren (`cerentolunay`), iki kişi. Bu ortak planlama aşamasından
@@ -91,7 +93,7 @@ Arayüz bu araştırmanın tamamlanma koşulu değildir. Rapor, CSV/JSONL ve
 üretilen grafikler inceleme/sunum için yeterlidir. İstenirse ana rapordan sonra
 kayıtlı sonuçları okuyan küçük bir görüntüleyici değerlendirilebilir; bunun
 için yeni zorunlu iş paketi açılmaz. İP3'te insan incelemesi tamamlandı.
-Sıradaki iş protokol ve hesaplama profili kararlarının kaydedilmesidir.
+Her küme için ölçüm ayrı koşuda yapılacaktır.
 
 ## 3. Takvim ve çalışma biçimi
 
@@ -105,8 +107,8 @@ son 2–3 oturum teslim kontrolüne ayrılarak geriye doğru tarihlendirme yapı
 | A — Başlangıç doğrulaması | 1–2 | Yok | Ortam ve başlangıç kontrol kaydı |
 | B — Literatür ve deney protokolü | 2–3 | A kanıtları ve pilot değerlendirmesi | Kaynak matrisi ve iki açık protokol kararı |
 | C — Entropy ve sonuç sözleşmesi | 2–3 | A, B'nin metrik kararları | Test edilmiş ölçüm hattı |
-| D — 40 örneklik genişletilmiş pilot | 1–2 | C tamamlandı. D5 için B kabulü bekleniyor | Pilot raporu ve devam kararı |
-| E — İki veri kümesi | 3–5 | E1–E5 tamamlandı. E6 için ortak kabul ve D5 | İki ayrı sürüm kararı ve manifest |
+| D — 40 örneklik genişletilmiş pilot | 1–2 | C ve D5 tamamlandı | Pilot raporu ve devam kararı |
+| E — İki veri kümesi | 3–5 | E1–E6, B9 ve D5 tamamlandı | İki ayrı sürüm kararı ve manifest |
 | F — Deneyler | 1–2 | İlgili E6 kararı, doğrulanmış çalıştırıcı, ortam ve 4/4 kontrol | Küme başına ayrı sonuç arşivi |
 | G — Analiz ve sağlamlık kontrolleri | 2–3 | F; analiz iskeleti D'de hazırlanır | Nihai tablo ve grafikler |
 | H — Rapor ve teslim kontrolü | 3–4 | Yazım B'de başlar, bulgular G'den gelir | Final raporu ve teslim paketi |
@@ -128,13 +130,13 @@ veri incelemesi ve sonuç doğrulaması korunur.
 - [x] A4a. RTX 3060 Laptop için Experiment 002'nin 40/40 uyumunu, güncel
   ortamın karşılaştırılabilir alanlarını ve yedi dosyanın hash'lerini doğrula.
   [Profil ve kanıt sınırı](research_protocol_v0.7.md) §7'de kayıtlı.
-- [ ] A4b. K3 ile tek referans kararını kesinleştir. 4070'de cihazlar arası
+- [x] A4b. K3 ile tek referans kararını kesinleştir. 4070'de cihazlar arası
   tekrar üretim doğrulanmadı. Bu tanının durumu ayrıca izlenir.
 - [x] A5. Başlangıç kontrol kaydını ve eski belgelerdeki durum tutarsızlıklarını
   güncelle; eski deney çıktılarını koru.
 
 **Bitti sayılması.** A4 için ekip tek profil kararını kaydeder ve
-sınırları belgeler. K3 kabul edilirse 4070 sapmasının kök nedenini bulmak
+sınırları belgeler. K3 uyarınca 4070 sapmasının kök nedenini bulmak
 3060 koşusunu bekletmez. F aşamasındaki gerçek koşu kontrolleri zorunludur.
 
 13 Aralık kontrolü: CUDA kurulumu sonrası 116/116 test geçti, atlanan yok; veri
@@ -158,9 +160,8 @@ Sonraki ayrı tanıda iki Python sürecinde 40'ar kayıt ölçüldü. Yerel sonu
   ilgili birincil kaynakları tara. Başlangıç hedefi 6–10 kaynak; her biri için
   bağlantı, yöntem, temel bulgu ve bu çalışmayla ilişkisini kaydet.
 - [x] B3. Pilotun ortalama predictive entropy ölçütünü ve token dizisini kaydet.
-  Ortak prefix ilk-token dağılımını sabitler. V0.7 taslağı word NLL'yi ana,
-  entropy, token başına NLL ve rank'i tamamlayıcı ölçüt olarak öneriyor.
-  İki araştırmacının protokol kabulü bekleniyor.
+  Ortak prefix ilk-token dağılımını sabitler. v0.7’de word NLL ana,
+  entropy, token başına NLL ve rank tamamlayıcı ölçüt olarak kabul edildi.
 - [x] B4. Baştaki boşluğun dahil olduğu ölçüm aralığını ve ilk tokenın anlamını
   protokole yaz. Entropy, teacher forcing altında ziyaret edilen konumlardaki
   sonraki-token dağılımlarından hesaplanır.
@@ -174,16 +175,16 @@ Sonraki ayrı tanıda iki Python sürecinde 40'ar kayıt ölçüldü. Yerel sonu
 - [x] B8. Veri dışlama kuralları, belirsizlik aralıkları, analiz yöntemi ve keşifsel
   analizlerin nasıl etiketleneceğini ana deneyden önce yazılı hale getir.
 
-- [ ] B9. Hilal Ay ve Ceren'in K1–K4 kararlarını aynı metin, hash ve gerçek
-  karar zamanlarıyla kaydet. Kaynak matrisinin kapsamını birlikte değerlendir.
+- [x] B9. İki araştırmacının K1–K4 kararları aynı metin ve hash için
+  [kaydedildi](protocol_review.md). Kaynak matrisinin kapsamı ve sınırları
+  kabul edilen v0.7 §2’de yer alıyor.
 
 19 Aralık güncellemesi: B2 başlangıç taraması 10 birincil kaynağı kapsar;
 iddialarda kullanılan eksik Arnett/Bergen §5–6 ve Başar/Bisazza §4–6 yöntem
 bölümleri okundu. B3–B8’in yazılı teknik tasarımı
-[tarihsel v0.6](research_protocol.md) içinde yer aldı. Güncel öneri v0.7'dir. İşaretler bu tanımların yazıldığını
-gösterir; iki ekip üyesinin protokol kabulü veya uygulamanın tamamlandığı anlamına
-gelmez. B1 için tarih baskısı ve zorunlu şablon olmadığı kaydedildi; konu onay
-kaydı paylaşılmadı. **B aşaması ortak inceleme bitmeden kapanmaz.**
+[tarihsel v0.6](research_protocol.md) içinde yer aldı. Güncel sürüm v0.7’dir.
+B1 için tarih baskısı ve zorunlu şablon olmadığı kaydedildi. Konu onay
+kaydı paylaşılmadı.
 
 **Metodolojik kontrol:** Aynı prefix için ilk hedef tokenından önceki entropy,
 hedef kelime değişse de aynıdır. Tek tokenlı hedefte ortalama entropy de bu değere
@@ -223,7 +224,7 @@ doğrulayıcıdan geçer. Entropy değerleri sayısal toleransla `0..log(V)` ara
   çıkar. Tek tokenlı hedeflerde entropy yorumunu ayrıca kontrol et.
 - [x] D4. İlk analiz betiğini ve tanı grafiklerini hazırla; mevcut 40 örneği
   betimsel pilot olarak değerlendir.
-- [ ] D5. B9 sonrasında pilotun gerekçelendirdiği iki tasarımı, ölçüt
+- [x] D5. B9 sonrasında pilotun gerekçelendirdiği iki tasarımı, ölçüt
   hiyerarşisini ve ayrı analiz yöntemlerini kabul edilen sürümle kaydet.
 
 **Bitti sayılması:** Pilot raporu, hata dökümü ve ana deney tasarımına geçiş kararı
@@ -235,7 +236,7 @@ düzeltilir; veri sayısı artırılarak bu sorunların çözüldüğü varsayı
 [v3 sözleşme](data_contract.md) ve
 [pilot bilimsel raporu](../results/analysis/experiment_002_nafie_morphology_uncertainty/pilot_scientific_report.md).
 C5 için metadata/config kimlikleri mevcut; boş YAML dosyaları ayar kaynağı
-olarak kullanılmıyor. D5 ve protokol kabulü tamamlanmadan #4 kapatılmaz.
+olarak kullanılmıyor. D5 kararı v0.7’deki iki ayrı analiz için alındı.
 
 ### E — Çekirdeği ve ek kümeyi ayrı hazırla ve dondur
 
@@ -250,10 +251,12 @@ olarak kullanılmıyor. D5 ve protokol kabulü tamamlanmadan #4 kapatılmaz.
   hizalamasını doğrula. Kaynak, üretim yöntemi ve kullanım izinlerini belgele.
 - [x] E5. Her kaydın bağlamını, seçili analizini ve ek sayısını gerçek bir insan
   incelemesinden geçir. Otomatik kontrolü insan onayı olarak işaretleme.
-- [ ] E6a. B9 ve D5 sonrası çekirdeğin yedi girdisini, grup üyeliğini ve
-  onay bağlarını doğrula. Ayrı dondurma kararıyla manifesti sabitle.
-- [ ] E6b. B9 ve D5 sonrası ek kümenin sekiz girdisini, ayrık kökleri,
-  iki bağlamı ve karar bağlarını doğrula. Ayrı dondurma kararıyla manifesti sabitle.
+- [x] E6a. [Çekirdek sürümü](../data/releases/protocol_v0.7/core/manifest.json)
+  `core-v0.7-fc1b4aca0402` donduruldu. Yedi girdi, 240 onay ve 180 yönlü
+  karşıtlık bağımsız olarak doğrulandı.
+- [x] E6b. [Ek küme sürümü](../data/releases/protocol_v0.7/supplement/manifest.json)
+  `supplement-v0.7-99c3dc203ccc` donduruldu. Sekiz girdi, 140 onay ve 35 ayrık
+  çiftin iki bağlamdaki 70 karşılaştırması bağımsız olarak doğrulandı.
 
 **Bitti sayılması:** Bekleyen insan incelemesi yoktur; veri ve grup kontrolleri
 başarılıdır; veri açıklaması ve sabit sürüm mevcuttur. İnsan incelemesi yapılmamış
@@ -261,33 +264,26 @@ kayıtlar ana deneyin onaylı veri setine girmez.
 
 [V2 aday veri belgesi](controlled_main_dataset.md): 15 isim + 15 fiil kökü,
 her birinde 4 biçim × 2 bağlam; 240 adayın tamamı teknik kontrollerden geçti.
-E3 ve E5 tamamlandı. E6 kapsamındaki nihai dondurma kararı bekliyor.
-Veri onayları protokol kabulü sağlamaz.
+Sürüm kimlikleri ve doğrulama komutu [K5 kaydındadır](protocol_review.md).
 
 [İki küme için ayrı analiz kodu ve tasarım raporları](cohort_analysis.md)
-hazırlandı. Ek küme deney çalıştırıcısı ve yöntem onayı bekleniyor. Önerilen
+hazırlandı. İki çalıştırıcı da girdi denetimini geçti. Kabul edilen
 bootstrap birimi çekirdekte kök ailesi, ek kümede iki bağlamı birlikte taşıyan
 tam kök çiftidir. Çekirdek çalıştırıcı ayarları yalnız çekirdek veriye bağlıdır.
 
 ### F — Çekirdek ve ek küme deneylerini ayrı çalıştır
 
-- [ ] F0a. K4 sonrası çekirdek ayarlarını kabul edilen belgeye, sürüme,
-  hash'e ve iki gerçek karara bağla. Mevcut ayar v0.6 taslağındadır.
-- [ ] F0b. Ek küme için ayrı çalıştırıcı ve ayar desteğini uygula ve test et.
-  U2 yalnız ek küme ölçümünü bekletir.
-- [ ] F0c. İlgili E6 ve F0a veya F0b tamamlanınca hazırlık denetimini geçir.
-  RTX 3060 Laptop ortamını ve tokenizer kimliklerini doğrula.
-
-Kod hazırlığı: [kontrollü deney çalıştırıcısı](controlled_experiment.md),
-çalıştırma config'i, veri/protokol kontrolü, dondurulmuş manifest bağı,
-eski dört referans kontrolü ve kalıcı sonuç doğrulaması uygulandı. İlk çalıştırıcı
-hazırlığında 196 test geçti. Test çıkarımları sentetiktir. İnsan incelemesi tamamlandı.
-Protokol, hesaplama profili ve veri dondurma kararları bekliyor. Bu yüzden aşağıdaki gerçek deney
-görevleri tamamlandı işaretlenmez.
-
-- [ ] F1. Dondurulmuş veri, model/tokenizer revizyonları ve protokol kimliğiyle
-  çalıştırma ayarlarını sabitle. Her koşuda yeni dizin kullan. Adaylardan
-  önce özgün dört kontrolü geçir. Tek hatada aday ölçümlerini durdur.
+- [x] F0a. [Çekirdek ayarı](../configs/core_experiment.v0.7.json) iki kabul,
+  v0.7 ve E6a ile doğrulandı. 240 kayıt ve 180 karşıtlık denetimden geçti.
+- [x] F0b. [Ek küme çalıştırıcısı](../scripts/run_supplementary_experiment.py)
+  [E6b ayarıyla](../configs/supplement_experiment.v0.7.json) 140 kaydı,
+  35 çiftin iki bağlamını ve 70 karşılaştırmayı doğruladı.
+- [x] F0c. RTX 3060 Laptop, yedi model dosyası, v3 ölçüm profili, değerlendirme
+  modu ve iki veri kümesinde 380/380 tokenizer kaydı doğrulandı.
+- [x] F1. [Bağımsız hazırlık koşusunda](experiment_preparation_v0.7.md)
+  dört pilot referansı özgün toleranslarla geçti. Her gerçek koşuda ilk
+  örnekten önce aynı modelle 4/4 geçiş yeniden zorunludur. İki veri
+  kümesinde henüz ölçüm yapılmadı.
 - [ ] F2. NLL, entropy, hizalama, süre, hata sayıları ve ortam bilgilerini kaydet.
 - [ ] F3. Sonuçları veriyle eşleştir; eksik/fazla/yinelenen kayıtları, sonlu değerleri,
   NLL denklemlerini, entropy özetlerini ve JSONL/CSV eşitliğini doğrula.
@@ -306,9 +302,9 @@ sonuç görevleri kapatılmaz. [Yöntem ve insan incelemesi](paired_analysis_and
 
 - [ ] G1. POS, ek sayısı, kök ve token sayısı grupları için örnek sayıları,
   dağılımlar ve hizalama başarı oranlarını raporla.
-- [ ] G2. Kabul edilen yöntemi her arşive ayrı uygula. V0.7 önerisinde
+- [ ] G2. Kabul edilen yöntemi her arşive ayrı uygula. v0.7 uyarınca
   çekirdekte tam aile, ek kümede tam çift örneklenir. İki bağlam birlikte
-  kalır. 5.000 tekrar, tohum 20261213 ve %95 yüzdelik aralık önerilir.
+  kalır. 5.000 tekrar, tohum 20261213 ve %95 yüzdelik aralık kullanılır.
   Eksik birimleri ve gerekçeleri raporla. İki tam birimin altında aralık yok.
 - [ ] G3. NLL ve entropy sonuçlarını ayrı yorumla. Korelasyon varsa keşifsel
   gösterge olarak sun; tek başına nedensel açıklama yapma.
@@ -364,9 +360,9 @@ Hilal çalışmaları yeni bir açık issue olarak tekrar listelenmez.
 
 | Paket | Bu plandaki kapsam | Önkoşul / kapanış koşulu |
 | --- | --- | --- |
-| [İP1 — Araştırma protokolü ve başlangıç doğrulaması](https://github.com/hillalay/turkish-morph-uncertainty/issues/3) | A + B | A4b ve B9 için aynı v0.7 metni üzerinde iki açık karar |
-| [İP2 — Entropy ölçümü ve genişletilmiş pilot](https://github.com/hillalay/turkish-morph-uncertainty/issues/4) | C + D | Pilot tamamlandı. D5 için İP1 kabulü |
-| [İP3 — Kontrollü ana veri seti](https://github.com/hillalay/turkish-morph-uncertainty/issues/5) | E | İnsan kararları tamam. B9 ve D5 sonrası E6a ve E6b ayrı |
+| [İP1 — Araştırma protokolü ve başlangıç doğrulaması](https://github.com/hillalay/turkish-morph-uncertainty/issues/3) | A + B | A4b ve B9 tamamlandı. İki kabul aynı v0.7 metnine bağlı |
+| [İP2 — Entropy ölçümü ve genişletilmiş pilot](https://github.com/hillalay/turkish-morph-uncertainty/issues/4) | C + D | Pilot ve D5 tamamlandı |
+| [İP3 — Kontrollü ana veri seti](https://github.com/hillalay/turkish-morph-uncertainty/issues/5) | E | E6a ve E6b ayrı ayrı donduruldu ve doğrulandı |
 | [İP4 — Ana deney ve istatistiksel analiz](https://github.com/hillalay/turkish-morph-uncertainty/issues/6) | F + G | D5 ve ilgili E6, F0a veya F0b, ardından F0c. Ayrı analizler |
 | [İP5 — Akademik makale ve final teslim paketi](https://github.com/hillalay/turkish-morph-uncertainty/issues/7) | H | Erken yazım İP1 ile başlar; sonuçlar ve kapanış İP4'e bağlıdır |
 
@@ -382,19 +378,19 @@ korunur, yeni onaylar yalnız gerçek incelemeyle kaydedilir.
 
 | Alan | Güncel değer |
 | --- | --- |
-| Aktif aşama | B/D5 protokol ve E6 veri dondurma hazırlığı |
-| İlk görev | Protokol/metrik ve hesaplama profili kararlarını kaydet |
+| Aktif aşama | F0 ve F1 hazırlığı tamamlandı. Ana ölçümler başlamadı |
+| İlk görev | Her koşuda ilk örnekten önce dört tarihsel kontrolü tekrarla |
 | Takvim | Kullanıcıya göre tarih baskısı yok; kesin gün kaydedilmedi |
 | Grup üyeleri / iş dağılımı | Hilal Ay ve Ceren (`cerentolunay`); paket atamaları ekipçe belirlenecek |
 | Konu onayı / makale şablonu | Onay kaydı paylaşılmadı; zorunlu makale biçimi/şablonu yok |
-| Veri büyüklükleri | Çekirdek 240/240, ek küme 140/140 onaylı. Her ikisi de aday |
+| Veri büyüklükleri | Çekirdek 240/240, ek küme 140/140 onaylı. İki ayrı dondurulmuş sürüm |
 | Tamamlanan yeni aşama | C1–C5, D1–D4: v3 ölçüm hattı, 40/40 entropy pilotu, keşifsel analiz ve 11 grafik |
 
 Yerel ilerleme: [başlangıç doğrulaması](baseline_check.md),
 [10 kaynaklık literatür değerlendirmesi](literature_review.md),
 [protokol v0.7](research_protocol_v0.7.md) ve [proje raporu taslağı](../paper/outline.md).
-Kullanılan iddialar için hedefli yöntem okumaları tamamlandı. Protokolün ekip
-kabulü bekleniyor; yazılı taslak B aşamasının kapandığı anlamına gelmez.
+Kullanılan iddialar için hedefli yöntem okumaları tamamlandı. İki araştırmacı
+v0.7’yi kabul etti. B1 ders bilgileri ayrı izleniyor.
 
 ### İP1 / #3 alt görevlerinin yerel kanıtı
 
@@ -402,16 +398,15 @@ kabulü bekleniyor; yazılı taslak B aşamasının kapandığı anlamına gelme
 | --- | --- | --- |
 | Ortam, GPU ve mevcut testler | Kontrol edildi | [19 Aralık bütünleştirme kaydı](integration_check_2026-12-19.md); tarihsel 123 test kaydı ayrıca korunuyor |
 | Veri, insan onayları ve baseline | Kısmi | 3060 pilotları 40/40 eşleşti. 4070 tanısında yerel 40/40 eşleşti, arşiv toleransında 0/40 |
-| Başlangıç literatürü | İlk kapsam ve hedefli ek okumalar tamamlandı | 10 kaynak, yöntem bölümleri ve yakın Türkçe çalışma; ekip değerlendirmesi bekliyor |
-| Soru ve metrik tanımları | Yazıldı, incelemede | v0.7 önerisi. Entropy/rank v3 ile kodlandı ve pilotta çalıştırıldı |
-| İlk-token ve tek/çok token yorumu | Yazıldı, incelemede | Matematiksel eşitlik ve sayısal kontrol ayrıldı |
-| Kök/bağlam grupları ve kontrol değişkenleri | Yazıldı, incelemede | 240 çekirdek ve 140 ek kayıt iki ayrı onaylı aday kümede |
-| Sıfır ek, dışlama ve bağımlı gözlem analizi | Yazıldı, incelemede | Sıfır ek kapsam dışı. Aile ve çift düzeyinde ayrı bootstrap önerisi |
+| Başlangıç literatürü | İlk kapsam ve hedefli ek okumalar tamamlandı | 10 kaynak, yöntem bölümleri ve yakın Türkçe çalışma; kapsam ve sınırlar v0.7 §2’de |
+| Soru ve metrik tanımları | Kabul edildi | v0.7. Entropy/rank v3 ile kodlandı ve pilotta çalıştırıldı |
+| İlk-token ve tek/çok token yorumu | Kabul edildi | Matematiksel eşitlik ve sayısal kontrol ayrıldı |
+| Kök/bağlam grupları ve kontrol değişkenleri | Kabul edildi | 240 çekirdek ve 140 ek kayıt iki ayrı dondurulmuş kümede |
+| Sıfır ek, dışlama ve bağımlı gözlem analizi | Kabul edildi | Sıfır ek kapsam dışı. Aile ve çift düzeyinde ayrı bootstrap |
 | Ders bilgisi ve yazı iskeleti | Kısmi | Güncel esneklik bilgisi kaydedildi; giriş/ilgili çalışmalar/yöntem taslağı var; konu onay belgesi paylaşılmadı |
 
-Yerel kayıt GitHub issue kutularının güncellendiği anlamına gelmez. İP1 kapanışı
-için donanımlar arası referans/profil kararı ve Hilal/Ceren inceleme kaydı açık.
-İncelemeye sunulan kararlar [kısa inceleme formunda](protocol_review.md) bir aradadır.
+[Kabul kaydı](protocol_review.md) protokol ve tek referans ortamı kararlarını
+belgeler. GitHub işlerinin durumunu değiştirmez.
 
 Her aşama sonunda bu belgedeki kutular gerçek kontrol çıktısına göre güncellenir.
 Çalıştırılmamış kontrol veya yapılmamış insan incelemesi tamamlandı sayılmaz.

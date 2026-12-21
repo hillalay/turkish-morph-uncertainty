@@ -13,7 +13,7 @@ morfem yolu, karakter uzunluğu ve gerçek tokenizer hizalamasını ekler. Günc
 sürümü doğrulamak için [kontrollü veri belgesindeki](controlled_main_dataset.md)
 açık plan ve dizin yollarıyla `--check --require-reviewed` kullanılır.
 V1 CLI'ya v2 zarf doğrudan verilmez. 240 örneğin insan incelemesi
-tamamlandı. Veri henüz dondurulmadı. Mevcut sonuç sürümleri değişmedi.
+tamamlandı. [E6a sürümü](../data/releases/protocol_v0.7/core/manifest.json) donduruldu. Mevcut sonuç sürümleri değişmedi.
 Deney örneği
 Her kayıt aşağıdaki alanları taşır:
 Alan	Anlamı
@@ -447,7 +447,7 @@ Karşılaştırmalar yalnızca ek sayısı farklı diye eşdeğer kabul edilmeye
 
 Bu alanlar v1 şemasına eklenmedi; ayrı v2 veri zarfı, grup manifesti ve doğrulayıcı birlikte uygulandı. 240 teknik adayda üyelik kuralları, morfem yolları ve ortak prefix token kimlikleri denetlenir. Karşılaştırılabilirlik ve dilbilgisel uygunluk yalnızca bir ID'nin bulunmasıyla garanti edilmez. İnsan kararları tam kayıt ve grup hash’lerine bağlıdır.
 
-V2 aday veride insan incelemesi tamamlandı. Ceren'in 228 ve Hilal Ay'ın 12 onayı var. Protokol kabulü ve veri dondurma kararı bekleniyor. Bkz. [ana veri tasarımı](controlled_main_dataset.md).
+V2 aday veride insan incelemesi tamamlandı. Ceren'in 228 ve Hilal Ay'ın 12 onayı var. [v0.7 kabulü ve dondurma kararları](protocol_review.md) kaydedildi. Bkz. [ana veri tasarımı](controlled_main_dataset.md).
 3. Sıfır ekli kontrol grubu (veri kümesi büyütülmeden önce karar)
 Mevcut sürüm 1 kapsamı simple_verb_inflection ve noun_case için en az bir açık çekim eki gerektirir; affix_count = 0 örnekleri şimdilik deney kapsamında geçerli değildir. Ancak “ek sayısı arttıkça belirsizlik artıyor mu?” sorusu için sıfır ekli karşılaştırma grubu yararlı olabilir.
 - Yalın isimler (ev) ve çekimli isimler (evde) kontrollü bağlamlarda karşılaştırılabilir; ancak yalın biçimin ve ekli biçimin sözdizimsel rolleri farklı olduğundan doğrudan aynı bağlamı kullanmak her zaman geçerli değildir.

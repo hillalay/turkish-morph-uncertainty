@@ -1,0 +1,284 @@
+{
+  "experiment_id": "experiment_003_controlled_morphology",
+  "config": {
+    "config_version": "controlled-experiment-v1",
+    "experiment_id": "experiment_003_controlled_morphology",
+    "dataset_dir": "data/releases/protocol_v0.7/core/inputs",
+    "plan_path": "data/design/controlled_main_plan.dukkan_koy_revision.v1.json",
+    "dataset_release": {
+      "status": "frozen",
+      "manifest_sha256": "fc1b4aca0402b5fdd0ca20ee2b3fb9d79230debc16e4a88024746fc722718747"
+    },
+    "protocol": {
+      "path": "docs/research_protocol_v0.7.md",
+      "version": "v0.7",
+      "status": "accepted",
+      "document_sha256": "30e65eb47580a45ee65ad9d10716a9422db5aca84b3f4485f4a330f6e758a0f1",
+      "primary_metric": "word_nll",
+      "reviewers": [
+        {
+          "reviewer": "Ceren",
+          "decision": "accepted",
+          "reviewed_at": "2026-12-20T19:17:59+03:00"
+        },
+        {
+          "reviewer": "Hilal Ay",
+          "decision": "accepted",
+          "reviewed_at": "2026-12-21T18:06:55+03:00"
+        }
+      ]
+    },
+    "compute": {
+      "model_id": "nafie-ai/nafie-473M",
+      "model_revision": "20477766abe4ca9e5ef3ef8891164a346887bba8",
+      "profile": "single_cuda_fp16_logsoftmax_fp32_v1",
+      "allowed_gpu_names": [
+        "NVIDIA GeForce RTX 3060 Laptop GPU"
+      ],
+      "reference_policy": "historical_four_strict"
+    }
+  },
+  "readiness": {
+    "ready": true,
+    "cohort": "core",
+    "release_id": "core-v0.7-fc1b4aca0402",
+    "dataset_version": "controlled-main-v2-dukkan-koy-revision-2026-12-20",
+    "sample_count": 240,
+    "comparison_count": 180,
+    "approved": 240,
+    "config_path": "configs/core_experiment.v0.7.json",
+    "config_sha256": "be7c113c6bd045596824e6d48c0cfa86674aa2ee0b96ebec1816b710b0b4d31a",
+    "manifest_file_sha256": "559a2fee1fa6bb068ed0213f8f65b46a4692045e4b1e8d06375ba78b0b6f6d95",
+    "manifest_sha256": "fc1b4aca0402b5fdd0ca20ee2b3fb9d79230debc16e4a88024746fc722718747",
+    "input_sha256": {
+      "dataset.jsonl": "639e98aae8fa3f1c167168ec03fc449f564a5de31730b135baa3300002c5c7e8",
+      "groups.json": "5aecd0ca65293dc57cdc8770d3eb49d9e868871bbe73e7188cb116f8fba45bb8",
+      "analyses.jsonl": "016cfc2f9024a553baccefed32ab468c4f6be972d17b6567ff4ca0c3d1bc61cb",
+      "summary.json": "9bcc95a8e99acd074e265a1d72b24ed55c36df7f95a92fbde2f8335d3cf4f8e2",
+      "review_sheet.csv": "5071044cc49062d3ef03f15cbe6600640f08186cf262324b9552e4810a51fc7d",
+      "review.json": "27761354ada23242ff0c044b61bb0d48eae48d6b6538e77748cc3e430f6337c5",
+      "metadata.json": "971413051f937dab12917e717bf7c416534d8cdd4c7638517d2a039d7f43076d"
+    },
+    "model_loaded": false,
+    "inference_performed": false
+  },
+  "status": "ok",
+  "started_at_utc": "2026-12-21T15:48:08.874724+00:00",
+  "reference_controls_passed": true,
+  "git_head": "a857f16db3123655185f8b2b745a4f5dddecbd5d",
+  "environment": {
+    "python": "3.13.5",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "cuda_runtime": "12.6",
+    "cuda_available": true,
+    "torch": "2.14.1+cu126",
+    "transformers": "5.22.1",
+    "tokenizers": "0.23.3",
+    "huggingface_hub": "2.4.0",
+    "safetensors": "0.8.0"
+  },
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "capability": [
+      8,
+      6
+    ],
+    "memory_bytes": 6441926656,
+    "driver": "621.47",
+    "cudnn": 91002
+  },
+  "compute_settings": {
+    "seed": 0,
+    "deterministic_algorithms": true,
+    "deterministic_warn_only": false,
+    "cudnn_deterministic": true,
+    "cudnn_benchmark": false,
+    "cublas_workspace_config": ":4096:8",
+    "fp16_reduced_precision_reduction": true,
+    "matmul_tf32": false,
+    "cudnn_tf32": true,
+    "flash_sdp_enabled": true,
+    "efficient_sdp_enabled": true,
+    "math_sdp_enabled": true,
+    "cudnn_sdp_enabled": true,
+    "math_sdp_reduced_precision": false,
+    "batch_size": 1,
+    "sampling": false
+  },
+  "result_config": {
+    "schema_id": "urn:turkish-llm-morphology:schema:model-result:v3",
+    "model_id": "nafie-ai/nafie-473M",
+    "model_revision": "20477766abe4ca9e5ef3ef8891164a346887bba8",
+    "tokenization_config": {
+      "tokenizer_id": "nafie-ai/nafie-473M",
+      "tokenizer_revision": "20477766abe4ca9e5ef3ef8891164a346887bba8",
+      "transformers_version": "5.22.1",
+      "tokenizers_version": "0.23.3",
+      "use_fast": true,
+      "add_special_tokens": false,
+      "padding": false,
+      "truncation": false,
+      "skip_special_tokens": false,
+      "clean_up_tokenization_spaces": false
+    },
+    "measurement_config": {
+      "profile": "nafie_teacher_forced_uncertainty_v1",
+      "measurement_policy": "leading_space_in_target_v1",
+      "causal_logit_shift": -1,
+      "logits_dtype": "float16",
+      "log_softmax_dtype": "float32",
+      "entropy_mode": "full_vocabulary_predictive",
+      "entropy_unit": "nats",
+      "rank_tie_policy": "shared_rank_strictly_greater_raw_logits",
+      "vocab_size": 65536
+    },
+    "evaluation_config_id": "measurement-v1:sha256:62770c98ff651b72a79e771e7c03f0df5b6378baf253232ac21aa3dbc3c179e9"
+  },
+  "source_sha256": {
+    "scripts/runtime_v07.py": "c755cd7565c7fdd0a329211f8887ce304aa5c1ddbeb8d9ba17b9b4e3b69390e1",
+    "scripts/run_controlled_experiment.py": "edbd89d36d0411bd0d0d44bfca7f1b6a556a3a3ab5637170d18dcd67f7930bef",
+    "scripts/run_morphology_baseline.py": "58371aa6b0b22f0f4aec7b61d4f0c32042df0195eac6ae13b8f899a6a5b6e796",
+    "scripts/experiment_v07.py": "7b1b1108e0b7e8891d7af7aff3c5f89ce6046798e4bdf5642a048d9f6a779f59",
+    "scripts/run_core_experiment.py": "57ce4b26b1658af3ddacbe3ae0b69b5ef0d1401340647ad34153c891156655ec",
+    "scripts/run_supplementary_experiment.py": "91177eafdde1277b405deabd52867252310efe9b4757be18c1b235e22276973d",
+    "scripts/check_v07_references.py": "04ad1a15a49d66dd5d2fca573c7a4defa3ca1f56871fc0e2fdbf95019c92424d",
+    "src/turkish_llm_morphology/token_nll.py": "7ae35fe0b53e3cbea40b4473e23fd07b258060305fabaf24c6e825781c7b6b02",
+    "src/turkish_llm_morphology/result_contract.py": "9802c34ead753cf11df8606fee4a97101d71de62ba62595b8560ab13dd9879ba",
+    "src/turkish_llm_morphology/token_boundary.py": "7b163138e6b7db15200f400e0c9f549e76e1c03ceb1e76fa6b136ab98d9c6026",
+    "src/turkish_llm_morphology/models/nafie.py": "3f7700944bd999a1efd175d06de0755c2e8d3816cf39515693b3d8adbe94924d"
+  },
+  "model_load": {
+    "verified_sha256": {
+      "configuration_nafie.py": "5e504f0db6380cc3f1a9a216d5939505a617911deb8bdd9a4433e2a9beb033f9",
+      "modeling_nafie.py": "6ca6801bfe72db3b53388dad055e8362afe129e4465046eb01359caf29480120",
+      "config.json": "fd9518bb374c5495f86c76fb8f1c844ec8bab7806de09a00d6f2273e2e47f5a9",
+      "generation_config.json": "2a72d248d738a6f4650e95f8f84ca0d29244647f7f2487b33ac7a65b64edbcdb",
+      "tokenizer.json": "01125b1e34c915563546552555283a7fd183a522b66f856e8a9cebf0ab70b42a",
+      "tokenizer_config.json": "a1a584f73974811f7eff57a83203e499bf54186ed49f0897b50b32700c5ce183",
+      "model.safetensors": "3e5089e03079b26a1836b355189eceb158daefe2a1248043b5bfd8226ce3f963"
+    },
+    "loading_info": {
+      "missing_keys": [],
+      "unexpected_keys": [],
+      "mismatched_keys": [],
+      "error_msgs": []
+    }
+  },
+  "runtime_architecture": {
+    "model_class": "NafieForCausalLM",
+    "config_class": "NafieConfig",
+    "model_type": "nafie",
+    "architectures": [
+      "NafieForCausalLM"
+    ],
+    "tokenizer_class": "TokenizersBackend",
+    "model_dtype": "torch.float16",
+    "parameter_count": 473019392,
+    "config_dimensions": {
+      "vocab_size": 65536,
+      "hidden_size": 1024,
+      "num_hidden_layers": 36,
+      "max_position_embeddings": 1024
+    }
+  },
+  "eval_mode": true,
+  "tokenizer_backend_sha256": "5b6a6c63218af3a4880bc4b7354de2c029271481e375db682ce9ea887d7c8865",
+  "tokenizer_checks": {
+    "core": 240
+  },
+  "reference_tolerance": {
+    "abs_tol": 0.0001,
+    "rel_tol": 1e-05
+  },
+  "reference_comparisons": [
+    {
+      "sample_id": "morph-v1-001",
+      "target": "geldim",
+      "pass": true,
+      "expected_token_count": 1,
+      "actual_token_count": 1,
+      "expected_word_nll": 5.2880983353,
+      "actual_word_nll": 5.288098335266113,
+      "word_nll_delta": -3.388667124681888e-11,
+      "expected_normalized_nll": 5.2880983353,
+      "actual_normalized_nll": 5.288098335266113,
+      "normalized_nll_delta": -3.388667124681888e-11
+    },
+    {
+      "sample_id": "morph-v1-002",
+      "target": "geldik",
+      "pass": true,
+      "expected_token_count": 1,
+      "actual_token_count": 1,
+      "expected_word_nll": 9.1152467728,
+      "actual_word_nll": 9.115246772766113,
+      "word_nll_delta": -3.388755942523858e-11,
+      "expected_normalized_nll": 9.1152467728,
+      "actual_normalized_nll": 9.115246772766113,
+      "normalized_nll_delta": -3.388755942523858e-11
+    },
+    {
+      "sample_id": "morph-v1-003",
+      "target": "gelmedim",
+      "pass": true,
+      "expected_token_count": 2,
+      "actual_token_count": 2,
+      "expected_word_nll": 7.9363057613,
+      "actual_word_nll": 7.93630576133728,
+      "word_nll_delta": 3.7280400988493057e-11,
+      "expected_normalized_nll": 3.9681528807,
+      "actual_normalized_nll": 3.96815288066864,
+      "normalized_nll_delta": -3.135980364277202e-11
+    },
+    {
+      "sample_id": "morph-v1-004",
+      "target": "gelmedik",
+      "pass": true,
+      "expected_token_count": 2,
+      "actual_token_count": 2,
+      "expected_word_nll": 11.6550559998,
+      "actual_word_nll": 11.65505599975586,
+      "word_nll_delta": -4.4140691102256824e-11,
+      "expected_normalized_nll": 5.8275279999,
+      "actual_normalized_nll": 5.82752799987793,
+      "normalized_nll_delta": -2.2070345551128412e-11
+    }
+  ],
+  "pilot_input_sha256": {
+    "data\\pilot\\morphology_pilot_dataset.jsonl": "84a3a48d0aa39816e5158441d59426f48a508f2a4b167ec51bacb0c90b56a31e",
+    "data\\pilot\\morphology_pilot_review.json": "63f0c9e77fd354ca88c2d7ce8bf4ca1882577b07f0c18e0bfd7f0919349ec147",
+    "data\\pilot\\morphology_pilot_analyses.jsonl": "6dc8542704a40ebe8187135773e6ad0d8808f67c439ec33f2701e9aff8f1eb4b"
+  },
+  "reference_sdpa_operators": {
+    "morph-v1-001": [
+      "aten::_scaled_dot_product_efficient_attention",
+      "aten::scaled_dot_product_attention"
+    ],
+    "morph-v1-002": [
+      "aten::_scaled_dot_product_efficient_attention",
+      "aten::scaled_dot_product_attention"
+    ],
+    "morph-v1-003": [
+      "aten::_scaled_dot_product_efficient_attention",
+      "aten::scaled_dot_product_attention"
+    ],
+    "morph-v1-004": [
+      "aten::_scaled_dot_product_efficient_attention",
+      "aten::scaled_dot_product_attention"
+    ]
+  },
+  "coverage": {
+    "successful_count": 240,
+    "alignment_error_count": 0,
+    "computation_error_count": 0,
+    "not_attempted_sample_ids": [],
+    "expected_count": 240,
+    "persisted_count": 240
+  },
+  "finished_at_utc": "2026-12-21T15:49:01.697776+00:00",
+  "output_sha256": {
+    "reference_controls.jsonl": "b6ebc797228f2f39c86ade6c3d933ee6bf67805b28dde6d991e66e1099819871",
+    "results.csv": "64520994c2c4a1276dd728cdf845af92f5c54129376777e532dcb16bfad92a7c",
+    "results.jsonl": "1595c6f893c35e3e21c661f1e6c1d8a9ab571af71b3b5f736b8299d35e814008"
+  }
+}

@@ -39,3 +39,23 @@
 /scripts/paired_plots.py text eol=lf
 /results/analysis/cohort_design_v1/** text eol=lf
 /results/analysis/cohort_design_v1/**/*.png -text
+
+# Preserve the exact bytes of the v0.7 releases, including their manifests.
+/data/releases/protocol_v0.7/** -text
+
+# Keep v0.7 execution and reference evidence hashes portable.
+/configs/*_experiment.v0.7.json text eol=lf
+/scripts/experiment_v07.py text eol=lf
+/scripts/runtime_v07.py text eol=lf
+/scripts/run_core_experiment.py text eol=lf
+/scripts/run_supplementary_experiment.py text eol=lf
+/scripts/check_v07_references.py text eol=lf
+/experiments/protocol_v0.7_reference_checks/** text eol=lf
+
+# Preserve both measured archives and the offline F2 reports on checkout.
+/experiments/experiment_003_controlled_morphology/run_001/* -text
+/experiments/experiment_004_length_matched_supplement/run_001/* -text
+/scripts/describe_core_run.py text eol=lf
+/scripts/core_descriptive_report.py text eol=lf
+/scripts/diagnose_first_entropy.py text eol=lf
+/results/analysis/experiment_003_controlled_morphology/run_001_descriptive/*.png -text !eol

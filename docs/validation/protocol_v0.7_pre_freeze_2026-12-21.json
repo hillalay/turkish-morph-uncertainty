@@ -1,0 +1,70 @@
+{
+  "protocol": {
+    "path": "docs/research_protocol_v0.7.md",
+    "version": "v0.7",
+    "status": "accepted",
+    "document_sha256": "30e65eb47580a45ee65ad9d10716a9422db5aca84b3f4485f4a330f6e758a0f1",
+    "hash_encoding": "UTF-8 LF",
+    "evidence": "docs/protocol_review.md",
+    "reviewers": [
+      {
+        "reviewer": "Ceren",
+        "decision": "accepted",
+        "reviewed_at": "2026-12-20T19:17:59+03:00"
+      },
+      {
+        "reviewer": "Hilal Ay",
+        "decision": "accepted",
+        "reviewed_at": "2026-12-21T18:06:55+03:00"
+      }
+    ]
+  },
+  "inference_performed": false,
+  "manifest_method": "record_sha256(input_sha256) over exact file byte hashes",
+  "candidates": {
+    "core": {
+      "dataset_dir": "data/main/controlled_v2_dukkan_koy_revision",
+      "dataset_version": "controlled-main-v2-dukkan-koy-revision-2026-12-20",
+      "status": "candidate",
+      "freeze_decision": "pending",
+      "offline_check": "./.venv/Scripts/python.exe -B scripts/build_controlled_dataset.py --plan data/design/controlled_main_plan.dukkan_koy_revision.v1.json --output-dir data/main/controlled_v2_dukkan_koy_revision --check --require-reviewed",
+      "exit_code": 0,
+      "sample_count": 240,
+      "approved": 240,
+      "comparison_count": 180,
+      "input_sha256": {
+        "dataset.jsonl": "639e98aae8fa3f1c167168ec03fc449f564a5de31730b135baa3300002c5c7e8",
+        "groups.json": "5aecd0ca65293dc57cdc8770d3eb49d9e868871bbe73e7188cb116f8fba45bb8",
+        "analyses.jsonl": "016cfc2f9024a553baccefed32ab468c4f6be972d17b6567ff4ca0c3d1bc61cb",
+        "summary.json": "9bcc95a8e99acd074e265a1d72b24ed55c36df7f95a92fbde2f8335d3cf4f8e2",
+        "review_sheet.csv": "5071044cc49062d3ef03f15cbe6600640f08186cf262324b9552e4810a51fc7d",
+        "review.json": "27761354ada23242ff0c044b61bb0d48eae48d6b6538e77748cc3e430f6337c5",
+        "metadata.json": "971413051f937dab12917e717bf7c416534d8cdd4c7638517d2a039d7f43076d"
+      },
+      "manifest_sha256": "fc1b4aca0402b5fdd0ca20ee2b3fb9d79230debc16e4a88024746fc722718747"
+    },
+    "supplement": {
+      "dataset_dir": "data/supplementary/controlled_length_matched_supplement_v1",
+      "dataset_version": "controlled_length_matched_supplement_v1",
+      "status": "candidate",
+      "freeze_decision": "pending",
+      "offline_check": "./.venv/Scripts/python.exe -B scripts/build_length_matched_supplement.py --check",
+      "exit_code": 0,
+      "sample_count": 140,
+      "approved": 140,
+      "comparison_count": 70,
+      "input_sha256": {
+        "dataset.jsonl": "1d17fa17cab17dd6787b4ced1328cf7375abfbe927174545d597376a9c626f0f",
+        "matched_pairs.json": "cd9de93289168580dec1cb330fec9011cc784c991c2ca62a89a09e73a9a04fff",
+        "analyses.jsonl": "31a19021bb69345277baf9c8b6912124a9ebe14d2e3bbd967b79742612758f62",
+        "review.json": "14a5a1a1dded00aa27f6c6797795e1955e3ce429899c799a9da45d2cc09a5614",
+        "summary.json": "2f044014ef44951fbd0bdce77f03ba456bd44dfb4ef0dd65dd7e0c89067b90ed",
+        "review_packet.md": "f65e34b2228b4ab9cddb5e332de71b6c9c275c2a3d4638286f88e658abdd8e26",
+        "metadata.json": "c7b782e7a3122b24bb099c5faade793a1f7ca0e7f2216401f7ab909b8e066fbe",
+        "sha256.json": "2f183eba167bd5bd48dfe2c815cfcabca4986ccf05f678a06e77193eeb3fbed3"
+      },
+      "manifest_sha256": "99c3dc203cccffb7cb350e6fd3b28c89e372ab45e0119449668a93f39da16570"
+    }
+  },
+  "verified_at": "2026-12-21T18:09:07+03:00"
+}

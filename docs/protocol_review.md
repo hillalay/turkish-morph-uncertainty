@@ -1,16 +1,18 @@
 # Protokol v0.7 inceleme kaydı
 
-**20 Aralık 2026 · Taslak · Ceren tam metni onayladı (1/2 nihai kabul); Hilal Ay’ın tam metin kabulü bekleniyor**
+**21 Aralık 2026 · v0.7 resmen kabul edildi · 2/2**
 
-[İncelenecek metin](research_protocol_v0.7.md) · [Karar kaydı](protocol_decisions_v0.7.md) ·
+Hilal Ay ve Ceren aynı tam metni onayladı. K1–K4 tamamlandı.
+
+[Kabul edilen metin](research_protocol_v0.7.md) · [Karar kaydı](protocol_decisions_v0.7.md) ·
 [Tarihsel v0.6](research_protocol.md) · [İP1 / #3](https://github.com/hillalay/turkish-morph-uncertainty/issues/3)
 
-İnceleme kopyasının SHA-256 değeri (UTF-8, LF)
+Kabul edilen kopyanın SHA-256 değeri (UTF-8, LF)
 `30e65eb47580a45ee65ad9d10716a9422db5aca84b3f4485f4a330f6e758a0f1`
 
-Bu değer incelenecek kopyayı tanımlar. Çalıştırma ayarlarına kabul kaydı
-girilmedi. Metinde değişiklik yapılırsa özeti yenileyin ve iki kararın
-aynı nihai metni kapsadığını doğrulayın.
+Her iki kabul de bu özete bağlıdır. Belgedeki “taslak” ibaresi inceleme
+anındaki durumu gösterir. Belgeyi aynen korumak için nihai durum burada
+kaydedildi. Metin değişirse bu kabuller yeni sürüme taşınmaz.
 
 ## v0.6'dan bu yana
 
@@ -29,14 +31,14 @@ aynı nihai metni kapsadığını doğrulayın.
   [Experiment 002](../experiments/experiment_002_nafie_morphology_uncertainty/experiment_report.md)
   arşivi 40/40 NLL eşleşmesini gösterir. Güncel ortam denetimi çıkarımsızdır.
 
-## Ceren’in nihai incelemesi
+## İncelemenin kapsamı
 
 **Türkçede çekimsel morfolojik yapı karmaşıklaştıkça sabit bir dil modelinin tahmin davranışı ve belirsizliği nasıl değişmektedir?**
 
-Hilal Ay, RQ1–RQ4 çerçevesini ve ölçüt sırasını onayladı. Altı çekirdek
+İki araştırmacı RQ1–RQ4 çerçevesini ve ölçüt sırasını onayladı. Altı çekirdek
 alt grubunun sözcük NLL farkları ayrı verilir. Ek kümenin isim ve fiil
-çiftleri de ayrı özetlenir. Ceren’in kararı yukarıdaki SHA-256 ile tanımlanan
-tam metne ilişkin olmalıdır. İstatistiksel ayrıntılar hâlâ öneridir.
+çiftleri de ayrı özetlenir. İki kabul de aşağıdaki K1–K3 maddelerinin
+tamamını ve istatistiksel ayrıntıları kapsar.
 
 | Başlık | İnceleme sorusu |
 | --- | --- |
@@ -50,23 +52,60 @@ tam metne ilişkin olmalıdır. İstatistiksel ayrıntılar hâlâ öneridir.
 
 | Ekip üyesi | v0.7 kararı | İncelenen sürüm ve hash | Saat dilimli karar zamanı |
 | --- | --- | --- | --- |
-| Hilal Ay | Araştırma çerçevesi ve ölçüt sırası onaylandı (H6–H7). Tam metin kabulü ayrıca kaydedilecek. | v0.7 §§1, 3, 5 | — |
+| Hilal Ay | Kabul (tam metin, K1–K3). Araştırma soruları, deney tasarımı, iki veri kümesinin rolleri, ölçüt hiyerarşisi, istatistiksel yöntem ve tek referans ortamı RTX 3060 Laptop dahil. | v0.7 · `30e65eb47580a45ee65ad9d10716a9422db5aca84b3f4485f4a330f6e758a0f1` | `2026-12-21T18:06:55+03:00` |
 | Ceren | Kabul (tam metin: K1–K3; çekirdek/ek ayrımı, gövde uzunluğu farkı Δ = −2, birincil ölçüt word NLL + 5.000 tekrarlı bootstrap ve tek referans ortam RTX 3060 Laptop / 4070 ayrımı onaylandı) | v0.7 · `30e65eb47580a45ee65ad9d10716a9422db5aca84b3f4485f4a330f6e758a0f1` | `2026-12-20T19:17:59+03:00` |
 
-Her kişi kabul veya değişiklik isteğini kapsamıyla açıkça bildirir. Yalnız
-gerçek karar ve zaman kaydedilir. Önceki tasarım görüşmeleri, kod katkısı,
-örnek onayları veya GPU tercihi bu tabloya protokol kabulü olarak aktarılmaz.
-İki açık kabul aynı metne bağlandığında B ve D5 için bilimsel karar
-belgelenebilir. Bir değişiklik talebi varsa önce ilgili madde çözümlenir.
+### Hilal Ay’ın yazılı kabulü
 
-## K5 ve uygulama sırası
+Hilal Ay’ın doğrudan ilettiği nihai karar için tabloda saat dilimli kayıt
+zamanı kullanıldı. Önceki H6–H7 kararları kendi kapsamlarıyla korunuyor.
 
-1. Kabul edilen belgeyi ve iki kararı yürütme ayarına bağlayın. Şu an
-   [çekirdek ayarları](../configs/controlled_experiment.v1.json) v0.6
-   taslağını gösteriyor. Hazırlık denetiminin kodu 2. Eksik olanlar kabul
-   durumu, belge hash'i, iki karar, dondurulmuş sürüm ve manifest hash'idir.
-2. [İş planındaki](project_plan.md) E6 adımını her küme için ayrı kaydedin.
-   Ek kümenin çalıştırıcısı ayrıca uygulanıp doğrulanmalıdır.
-3. İlgili sürüm hazır olduğunda aynı koşuda özgün toleranslarla 4/4 referansı
-   geçmeden hiçbir aday ölçülmez. Her iki veri kümesi halen taslak adaydır.
-   Bu form herhangi bir GitHub işini kapatmaz.
+> Research Protocol v0.7'nin tamamını, aşağıdaki SHA-256 hash ile tanımlanan sürüm üzerinden nihai olarak kabul ediyorum.
+>
+> SHA-256:
+> `30e65eb47580a45ee65ad9d10716a9422db5aca84b3f4485f4a330f6e758a0f1`
+>
+> Araştırma soruları, deney tasarımı, veri setlerinin rolleri, ölçüt hiyerarşisi, istatistiksel analiz yöntemi ve RTX 3060 Laptop'ın tek referans ortamı olarak belirlenmesi dahil protokolün tamamını onaylıyorum.
+
+### Ceren’in yazılı kabulü
+
+K4’teki karar ve karar zamanı [ilk kayıtta](https://github.com/hillalay/turkish-morph-uncertainty/commit/a857f16db3123655185f8b2b745a4f5dddecbd5d)
+yer alıyor. Ceren’in iletilen mesajı `2026-12-21T18:04:00+03:00` tarihinde
+bu kararın dayanağı olarak aynen kayda eklendi. Mesajın gönderim zamanı
+ayrıca bildirilmedi.
+
+> Protokol v0.7'yi inceledim. Çekirdek ve ek kümenin ayrı soruları yanıtlaması, gövde uzunluğu farkının (Δ = −2) açıkça belirtilmesi, birincil ölçüt olarak word NLL + 5.000 tekrarlı bootstrap seçimi ve tek referans ortam olarak RTX 3060 Laptop'un (4070'in sapma nedeniyle ana ölçümden ayrılması) belirlenmesi benim açımdan uygun. Benim adıma nihai protokol kabulünü işleyip hash'i alabiliriz.
+
+## K5 · Dondurulan veri sürümleri
+
+21 Aralık 2026’da iki ayrı sürüm yukarıdaki v0.7 hash’ine bağlandı.
+[Dondurma öncesi kayıt](validation/protocol_v0.7_pre_freeze_2026-12-21.json)
+ile [bağımsız doğrulama](validation/protocol_v0.7_freeze_2026-12-21.json)
+tüm girdilerde eşleşti.
+
+| Adım | Dondurulan sürüm | Girdi | İnsan onayı | Karşılaştırma |
+| --- | --- | ---: | ---: | --- |
+| E6a | [core-v0.7-fc1b4aca0402](../data/releases/protocol_v0.7/core/manifest.json) | 7 | 240/240 | 180 yönlü karşıtlık |
+| E6b | [supplement-v0.7-99c3dc203ccc](../data/releases/protocol_v0.7/supplement/manifest.json) | 8 | 140/140 | 70 bağlamlı karşılaştırma |
+
+Her sürümün `inputs/` dizini onaylanmış dosyaların birebir kopyasıdır.
+Eski taslak etiketleri korunur. Sürüm durumunu `manifest.json` belirler.
+`input_sha256` her dosyanın baytlarını, `manifest_sha256` bu eşlemenin
+kanonik JSON gösterimini doğrular. Manifest dosyasının kendi SHA-256 değeri
+doğrulama kaydında ve testte sabittir. `pending.csv` tarihsel kanıttır.
+Güncel kararlar `review.json` içindedir.
+
+Yerel kopyalar salt okunurdur. Git bu niteliği yeni çalışma dizinlerine taşımaz.
+Her kullanım öncesi depo kökünde aşağıdaki denetimi çalıştırın. Uyuşmazlıkta
+durun. Değişiklikler için yeni sürüm ve ayrı doğrulama gerekir.
+
+```powershell
+python -B -m unittest discover -s tests -p test_frozen_v07.py -v
+```
+
+## Deney hazırlığı
+
+[Çekirdek ve ek küme ayarları](experiment_preparation_v0.7.md) iki kabule
+ve ilgili dondurulmuş sürüme bağlandı. RTX 3060 Laptop üzerinde yalnızca
+dört tarihsel pilot girdisi puanlandı. Her gerçek koşuda 4/4 geçiş yeniden
+zorunludur. Bu form herhangi bir GitHub işini kapatmaz.

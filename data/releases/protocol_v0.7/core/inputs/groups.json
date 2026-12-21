@@ -1,0 +1,1922 @@
+[
+  {
+    "comparison_group_id": "main-n01-c01",
+    "lemma_family_id": "main-n01",
+    "context_template_id": "noun-direction-01",
+    "pos": "NOUN",
+    "members": {
+      "f1": "main-n01-c01-f1",
+      "f2": "main-n01-c01-f2",
+      "f3": "main-n01-c01-f3",
+      "f4": "main-n01-c01-f4"
+    },
+    "contrasts": [
+      {
+        "contrast_id": "main-n01-c01-number_without_possession",
+        "contrast_type": "number_without_possession",
+        "lower_affix_sample_id": "main-n01-c01-f1",
+        "higher_affix_sample_id": "main-n01-c01-f2"
+      },
+      {
+        "contrast_id": "main-n01-c01-number_with_possession",
+        "contrast_type": "number_with_possession",
+        "lower_affix_sample_id": "main-n01-c01-f3",
+        "higher_affix_sample_id": "main-n01-c01-f4"
+      },
+      {
+        "contrast_id": "main-n01-c01-possession_singular",
+        "contrast_type": "possession_singular",
+        "lower_affix_sample_id": "main-n01-c01-f1",
+        "higher_affix_sample_id": "main-n01-c01-f3"
+      },
+      {
+        "contrast_id": "main-n01-c01-possession_plural",
+        "contrast_type": "possession_plural",
+        "lower_affix_sample_id": "main-n01-c01-f2",
+        "higher_affix_sample_id": "main-n01-c01-f4"
+      }
+    ]
+  },
+  {
+    "comparison_group_id": "main-n01-c02",
+    "lemma_family_id": "main-n01",
+    "context_template_id": "noun-direction-02",
+    "pos": "NOUN",
+    "members": {
+      "f1": "main-n01-c02-f1",
+      "f2": "main-n01-c02-f2",
+      "f3": "main-n01-c02-f3",
+      "f4": "main-n01-c02-f4"
+    },
+    "contrasts": [
+      {
+        "contrast_id": "main-n01-c02-number_without_possession",
+        "contrast_type": "number_without_possession",
+        "lower_affix_sample_id": "main-n01-c02-f1",
+        "higher_affix_sample_id": "main-n01-c02-f2"
+      },
+      {
+        "contrast_id": "main-n01-c02-number_with_possession",
+        "contrast_type": "number_with_possession",
+        "lower_affix_sample_id": "main-n01-c02-f3",
+        "higher_affix_sample_id": "main-n01-c02-f4"
+      },
+      {
+        "contrast_id": "main-n01-c02-possession_singular",
+        "contrast_type": "possession_singular",
+        "lower_affix_sample_id": "main-n01-c02-f1",
+        "higher_affix_sample_id": "main-n01-c02-f3"
+      },
+      {
+        "contrast_id": "main-n01-c02-possession_plural",
+        "contrast_type": "possession_plural",
+        "lower_affix_sample_id": "main-n01-c02-f2",
+        "higher_affix_sample_id": "main-n01-c02-f4"
+      }
+    ]
+  },
+  {
+    "comparison_group_id": "main-n02-c01",
+    "lemma_family_id": "main-n02",
+    "context_template_id": "noun-direction-01",
+    "pos": "NOUN",
+    "members": {
+      "f1": "main-n02-c01-f1",
+      "f2": "main-n02-c01-f2",
+      "f3": "main-n02-c01-f3",
+      "f4": "main-n02-c01-f4"
+    },
+    "contrasts": [
+      {
+        "contrast_id": "main-n02-c01-number_without_possession",
+        "contrast_type": "number_without_possession",
+        "lower_affix_sample_id": "main-n02-c01-f1",
+        "higher_affix_sample_id": "main-n02-c01-f2"
+      },
+      {
+        "contrast_id": "main-n02-c01-number_with_possession",
+        "contrast_type": "number_with_possession",
+        "lower_affix_sample_id": "main-n02-c01-f3",
+        "higher_affix_sample_id": "main-n02-c01-f4"
+      },
+      {
+        "contrast_id": "main-n02-c01-possession_singular",
+        "contrast_type": "possession_singular",
+        "lower_affix_sample_id": "main-n02-c01-f1",
+        "higher_affix_sample_id": "main-n02-c01-f3"
+      },
+      {
+        "contrast_id": "main-n02-c01-possession_plural",
+        "contrast_type": "possession_plural",
+        "lower_affix_sample_id": "main-n02-c01-f2",
+        "higher_affix_sample_id": "main-n02-c01-f4"
+      }
+    ]
+  },
+  {
+    "comparison_group_id": "main-n02-c02",
+    "lemma_family_id": "main-n02",
+    "context_template_id": "noun-direction-02",
+    "pos": "NOUN",
+    "members": {
+      "f1": "main-n02-c02-f1",
+      "f2": "main-n02-c02-f2",
+      "f3": "main-n02-c02-f3",
+      "f4": "main-n02-c02-f4"
+    },
+    "contrasts": [
+      {
+        "contrast_id": "main-n02-c02-number_without_possession",
+        "contrast_type": "number_without_possession",
+        "lower_affix_sample_id": "main-n02-c02-f1",
+        "higher_affix_sample_id": "main-n02-c02-f2"
+      },
+      {
+        "contrast_id": "main-n02-c02-number_with_possession",
+        "contrast_type": "number_with_possession",
+        "lower_affix_sample_id": "main-n02-c02-f3",
+        "higher_affix_sample_id": "main-n02-c02-f4"
+      },
+      {
+        "contrast_id": "main-n02-c02-possession_singular",
+        "contrast_type": "possession_singular",
+        "lower_affix_sample_id": "main-n02-c02-f1",
+        "higher_affix_sample_id": "main-n02-c02-f3"
+      },
+      {
+        "contrast_id": "main-n02-c02-possession_plural",
+        "contrast_type": "possession_plural",
+        "lower_affix_sample_id": "main-n02-c02-f2",
+        "higher_affix_sample_id": "main-n02-c02-f4"
+      }
+    ]
+  },
+  {
+    "comparison_group_id": "main-n03-c01",
+    "lemma_family_id": "main-n03",
+    "context_template_id": "noun-direction-01",
+    "pos": "NOUN",
+    "members": {
+      "f1": "main-n03-c01-f1",
+      "f2": "main-n03-c01-f2",
+      "f3": "main-n03-c01-f3",
+      "f4": "main-n03-c01-f4"
+    },
+    "contrasts": [
+      {
+        "contrast_id": "main-n03-c01-number_without_possession",
+        "contrast_type": "number_without_possession",
+        "lower_affix_sample_id": "main-n03-c01-f1",
+        "higher_affix_sample_id": "main-n03-c01-f2"
+      },
+      {
+        "contrast_id": "main-n03-c01-number_with_possession",
+        "contrast_type": "number_with_possession",
+        "lower_affix_sample_id": "main-n03-c01-f3",
+        "higher_affix_sample_id": "main-n03-c01-f4"
+      },
+      {
+        "contrast_id": "main-n03-c01-possession_singular",
+        "contrast_type": "possession_singular",
+        "lower_affix_sample_id": "main-n03-c01-f1",
+        "higher_affix_sample_id": "main-n03-c01-f3"
+      },
+      {
+        "contrast_id": "main-n03-c01-possession_plural",
+        "contrast_type": "possession_plural",
+        "lower_affix_sample_id": "main-n03-c01-f2",
+        "higher_affix_sample_id": "main-n03-c01-f4"
+      }
+    ]
+  },
+  {
+    "comparison_group_id": "main-n03-c02",
+    "lemma_family_id": "main-n03",
+    "context_template_id": "noun-direction-02",
+    "pos": "NOUN",
+    "members": {
+      "f1": "main-n03-c02-f1",
+      "f2": "main-n03-c02-f2",
+      "f3": "main-n03-c02-f3",
+      "f4": "main-n03-c02-f4"
+    },
+    "contrasts": [
+      {
+        "contrast_id": "main-n03-c02-number_without_possession",
+        "contrast_type": "number_without_possession",
+        "lower_affix_sample_id": "main-n03-c02-f1",
+        "higher_affix_sample_id": "main-n03-c02-f2"
+      },
+      {
+        "contrast_id": "main-n03-c02-number_with_possession",
+        "contrast_type": "number_with_possession",
+        "lower_affix_sample_id": "main-n03-c02-f3",
+        "higher_affix_sample_id": "main-n03-c02-f4"
+      },
+      {
+        "contrast_id": "main-n03-c02-possession_singular",
+        "contrast_type": "possession_singular",
+        "lower_affix_sample_id": "main-n03-c02-f1",
+        "higher_affix_sample_id": "main-n03-c02-f3"
+      },
+      {
+        "contrast_id": "main-n03-c02-possession_plural",
+        "contrast_type": "possession_plural",
+        "lower_affix_sample_id": "main-n03-c02-f2",
+        "higher_affix_sample_id": "main-n03-c02-f4"
+      }
+    ]
+  },
+  {
+    "comparison_group_id": "main-n04-c01",
+    "lemma_family_id": "main-n04",
+    "context_template_id": "noun-direction-01",
+    "pos": "NOUN",
+    "members": {
+      "f1": "main-n04-c01-f1",
+      "f2": "main-n04-c01-f2",
+      "f3": "main-n04-c01-f3",
+      "f4": "main-n04-c01-f4"
+    },
+    "contrasts": [
+      {
+        "contrast_id": "main-n04-c01-number_without_possession",
+        "contrast_type": "number_without_possession",
+        "lower_affix_sample_id": "main-n04-c01-f1",
+        "higher_affix_sample_id": "main-n04-c01-f2"
+      },
+      {
+        "contrast_id": "main-n04-c01-number_with_possession",
+        "contrast_type": "number_with_possession",
+        "lower_affix_sample_id": "main-n04-c01-f3",
+        "higher_affix_sample_id": "main-n04-c01-f4"
+      },
+      {
+        "contrast_id": "main-n04-c01-possession_singular",
+        "contrast_type": "possession_singular",
+        "lower_affix_sample_id": "main-n04-c01-f1",
+        "higher_affix_sample_id": "main-n04-c01-f3"
+      },
+      {
+        "contrast_id": "main-n04-c01-possession_plural",
+        "contrast_type": "possession_plural",
+        "lower_affix_sample_id": "main-n04-c01-f2",
+        "higher_affix_sample_id": "main-n04-c01-f4"
+      }
+    ]
+  },
+  {
+    "comparison_group_id": "main-n04-c02",
+    "lemma_family_id": "main-n04",
+    "context_template_id": "noun-direction-02",
+    "pos": "NOUN",
+    "members": {
+      "f1": "main-n04-c02-f1",
+      "f2": "main-n04-c02-f2",
+      "f3": "main-n04-c02-f3",
+      "f4": "main-n04-c02-f4"
+    },
+    "contrasts": [
+      {
+        "contrast_id": "main-n04-c02-number_without_possession",
+        "contrast_type": "number_without_possession",
+        "lower_affix_sample_id": "main-n04-c02-f1",
+        "higher_affix_sample_id": "main-n04-c02-f2"
+      },
+      {
+        "contrast_id": "main-n04-c02-number_with_possession",
+        "contrast_type": "number_with_possession",
+        "lower_affix_sample_id": "main-n04-c02-f3",
+        "higher_affix_sample_id": "main-n04-c02-f4"
+      },
+      {
+        "contrast_id": "main-n04-c02-possession_singular",
+        "contrast_type": "possession_singular",
+        "lower_affix_sample_id": "main-n04-c02-f1",
+        "higher_affix_sample_id": "main-n04-c02-f3"
+      },
+      {
+        "contrast_id": "main-n04-c02-possession_plural",
+        "contrast_type": "possession_plural",
+        "lower_affix_sample_id": "main-n04-c02-f2",
+        "higher_affix_sample_id": "main-n04-c02-f4"
+      }
+    ]
+  },
+  {
+    "comparison_group_id": "main-n06-c01",
+    "lemma_family_id": "main-n06",
+    "context_template_id": "noun-direction-01",
+    "pos": "NOUN",
+    "members": {
+      "f1": "main-n06-c01-f1",
+      "f2": "main-n06-c01-f2",
+      "f3": "main-n06-c01-f3",
+      "f4": "main-n06-c01-f4"
+    },
+    "contrasts": [
+      {
+        "contrast_id": "main-n06-c01-number_without_possession",
+        "contrast_type": "number_without_possession",
+        "lower_affix_sample_id": "main-n06-c01-f1",
+        "higher_affix_sample_id": "main-n06-c01-f2"
+      },
+      {
+        "contrast_id": "main-n06-c01-number_with_possession",
+        "contrast_type": "number_with_possession",
+        "lower_affix_sample_id": "main-n06-c01-f3",
+        "higher_affix_sample_id": "main-n06-c01-f4"
+      },
+      {
+        "contrast_id": "main-n06-c01-possession_singular",
+        "contrast_type": "possession_singular",
+        "lower_affix_sample_id": "main-n06-c01-f1",
+        "higher_affix_sample_id": "main-n06-c01-f3"
+      },
+      {
+        "contrast_id": "main-n06-c01-possession_plural",
+        "contrast_type": "possession_plural",
+        "lower_affix_sample_id": "main-n06-c01-f2",
+        "higher_affix_sample_id": "main-n06-c01-f4"
+      }
+    ]
+  },
+  {
+    "comparison_group_id": "main-n06-c02",
+    "lemma_family_id": "main-n06",
+    "context_template_id": "noun-direction-02",
+    "pos": "NOUN",
+    "members": {
+      "f1": "main-n06-c02-f1",
+      "f2": "main-n06-c02-f2",
+      "f3": "main-n06-c02-f3",
+      "f4": "main-n06-c02-f4"
+    },
+    "contrasts": [
+      {
+        "contrast_id": "main-n06-c02-number_without_possession",
+        "contrast_type": "number_without_possession",
+        "lower_affix_sample_id": "main-n06-c02-f1",
+        "higher_affix_sample_id": "main-n06-c02-f2"
+      },
+      {
+        "contrast_id": "main-n06-c02-number_with_possession",
+        "contrast_type": "number_with_possession",
+        "lower_affix_sample_id": "main-n06-c02-f3",
+        "higher_affix_sample_id": "main-n06-c02-f4"
+      },
+      {
+        "contrast_id": "main-n06-c02-possession_singular",
+        "contrast_type": "possession_singular",
+        "lower_affix_sample_id": "main-n06-c02-f1",
+        "higher_affix_sample_id": "main-n06-c02-f3"
+      },
+      {
+        "contrast_id": "main-n06-c02-possession_plural",
+        "contrast_type": "possession_plural",
+        "lower_affix_sample_id": "main-n06-c02-f2",
+        "higher_affix_sample_id": "main-n06-c02-f4"
+      }
+    ]
+  },
+  {
+    "comparison_group_id": "main-n07-c01",
+    "lemma_family_id": "main-n07",
+    "context_template_id": "noun-direction-01",
+    "pos": "NOUN",
+    "members": {
+      "f1": "main-n07-c01-f1",
+      "f2": "main-n07-c01-f2",
+      "f3": "main-n07-c01-f3",
+      "f4": "main-n07-c01-f4"
+    },
+    "contrasts": [
+      {
+        "contrast_id": "main-n07-c01-number_without_possession",
+        "contrast_type": "number_without_possession",
+        "lower_affix_sample_id": "main-n07-c01-f1",
+        "higher_affix_sample_id": "main-n07-c01-f2"
+      },
+      {
+        "contrast_id": "main-n07-c01-number_with_possession",
+        "contrast_type": "number_with_possession",
+        "lower_affix_sample_id": "main-n07-c01-f3",
+        "higher_affix_sample_id": "main-n07-c01-f4"
+      },
+      {
+        "contrast_id": "main-n07-c01-possession_singular",
+        "contrast_type": "possession_singular",
+        "lower_affix_sample_id": "main-n07-c01-f1",
+        "higher_affix_sample_id": "main-n07-c01-f3"
+      },
+      {
+        "contrast_id": "main-n07-c01-possession_plural",
+        "contrast_type": "possession_plural",
+        "lower_affix_sample_id": "main-n07-c01-f2",
+        "higher_affix_sample_id": "main-n07-c01-f4"
+      }
+    ]
+  },
+  {
+    "comparison_group_id": "main-n07-c02",
+    "lemma_family_id": "main-n07",
+    "context_template_id": "noun-koy-direction-02",
+    "pos": "NOUN",
+    "members": {
+      "f1": "main-n07-c02-f1",
+      "f2": "main-n07-c02-f2",
+      "f3": "main-n07-c02-f3",
+      "f4": "main-n07-c02-f4"
+    },
+    "contrasts": [
+      {
+        "contrast_id": "main-n07-c02-number_without_possession",
+        "contrast_type": "number_without_possession",
+        "lower_affix_sample_id": "main-n07-c02-f1",
+        "higher_affix_sample_id": "main-n07-c02-f2"
+      },
+      {
+        "contrast_id": "main-n07-c02-number_with_possession",
+        "contrast_type": "number_with_possession",
+        "lower_affix_sample_id": "main-n07-c02-f3",
+        "higher_affix_sample_id": "main-n07-c02-f4"
+      },
+      {
+        "contrast_id": "main-n07-c02-possession_singular",
+        "contrast_type": "possession_singular",
+        "lower_affix_sample_id": "main-n07-c02-f1",
+        "higher_affix_sample_id": "main-n07-c02-f3"
+      },
+      {
+        "contrast_id": "main-n07-c02-possession_plural",
+        "contrast_type": "possession_plural",
+        "lower_affix_sample_id": "main-n07-c02-f2",
+        "higher_affix_sample_id": "main-n07-c02-f4"
+      }
+    ]
+  },
+  {
+    "comparison_group_id": "main-n08-c01",
+    "lemma_family_id": "main-n08",
+    "context_template_id": "noun-direction-01",
+    "pos": "NOUN",
+    "members": {
+      "f1": "main-n08-c01-f1",
+      "f2": "main-n08-c01-f2",
+      "f3": "main-n08-c01-f3",
+      "f4": "main-n08-c01-f4"
+    },
+    "contrasts": [
+      {
+        "contrast_id": "main-n08-c01-number_without_possession",
+        "contrast_type": "number_without_possession",
+        "lower_affix_sample_id": "main-n08-c01-f1",
+        "higher_affix_sample_id": "main-n08-c01-f2"
+      },
+      {
+        "contrast_id": "main-n08-c01-number_with_possession",
+        "contrast_type": "number_with_possession",
+        "lower_affix_sample_id": "main-n08-c01-f3",
+        "higher_affix_sample_id": "main-n08-c01-f4"
+      },
+      {
+        "contrast_id": "main-n08-c01-possession_singular",
+        "contrast_type": "possession_singular",
+        "lower_affix_sample_id": "main-n08-c01-f1",
+        "higher_affix_sample_id": "main-n08-c01-f3"
+      },
+      {
+        "contrast_id": "main-n08-c01-possession_plural",
+        "contrast_type": "possession_plural",
+        "lower_affix_sample_id": "main-n08-c01-f2",
+        "higher_affix_sample_id": "main-n08-c01-f4"
+      }
+    ]
+  },
+  {
+    "comparison_group_id": "main-n08-c02",
+    "lemma_family_id": "main-n08",
+    "context_template_id": "noun-direction-02",
+    "pos": "NOUN",
+    "members": {
+      "f1": "main-n08-c02-f1",
+      "f2": "main-n08-c02-f2",
+      "f3": "main-n08-c02-f3",
+      "f4": "main-n08-c02-f4"
+    },
+    "contrasts": [
+      {
+        "contrast_id": "main-n08-c02-number_without_possession",
+        "contrast_type": "number_without_possession",
+        "lower_affix_sample_id": "main-n08-c02-f1",
+        "higher_affix_sample_id": "main-n08-c02-f2"
+      },
+      {
+        "contrast_id": "main-n08-c02-number_with_possession",
+        "contrast_type": "number_with_possession",
+        "lower_affix_sample_id": "main-n08-c02-f3",
+        "higher_affix_sample_id": "main-n08-c02-f4"
+      },
+      {
+        "contrast_id": "main-n08-c02-possession_singular",
+        "contrast_type": "possession_singular",
+        "lower_affix_sample_id": "main-n08-c02-f1",
+        "higher_affix_sample_id": "main-n08-c02-f3"
+      },
+      {
+        "contrast_id": "main-n08-c02-possession_plural",
+        "contrast_type": "possession_plural",
+        "lower_affix_sample_id": "main-n08-c02-f2",
+        "higher_affix_sample_id": "main-n08-c02-f4"
+      }
+    ]
+  },
+  {
+    "comparison_group_id": "main-n09-c01",
+    "lemma_family_id": "main-n09",
+    "context_template_id": "noun-direction-01",
+    "pos": "NOUN",
+    "members": {
+      "f1": "main-n09-c01-f1",
+      "f2": "main-n09-c01-f2",
+      "f3": "main-n09-c01-f3",
+      "f4": "main-n09-c01-f4"
+    },
+    "contrasts": [
+      {
+        "contrast_id": "main-n09-c01-number_without_possession",
+        "contrast_type": "number_without_possession",
+        "lower_affix_sample_id": "main-n09-c01-f1",
+        "higher_affix_sample_id": "main-n09-c01-f2"
+      },
+      {
+        "contrast_id": "main-n09-c01-number_with_possession",
+        "contrast_type": "number_with_possession",
+        "lower_affix_sample_id": "main-n09-c01-f3",
+        "higher_affix_sample_id": "main-n09-c01-f4"
+      },
+      {
+        "contrast_id": "main-n09-c01-possession_singular",
+        "contrast_type": "possession_singular",
+        "lower_affix_sample_id": "main-n09-c01-f1",
+        "higher_affix_sample_id": "main-n09-c01-f3"
+      },
+      {
+        "contrast_id": "main-n09-c01-possession_plural",
+        "contrast_type": "possession_plural",
+        "lower_affix_sample_id": "main-n09-c01-f2",
+        "higher_affix_sample_id": "main-n09-c01-f4"
+      }
+    ]
+  },
+  {
+    "comparison_group_id": "main-n09-c02",
+    "lemma_family_id": "main-n09",
+    "context_template_id": "noun-direction-02",
+    "pos": "NOUN",
+    "members": {
+      "f1": "main-n09-c02-f1",
+      "f2": "main-n09-c02-f2",
+      "f3": "main-n09-c02-f3",
+      "f4": "main-n09-c02-f4"
+    },
+    "contrasts": [
+      {
+        "contrast_id": "main-n09-c02-number_without_possession",
+        "contrast_type": "number_without_possession",
+        "lower_affix_sample_id": "main-n09-c02-f1",
+        "higher_affix_sample_id": "main-n09-c02-f2"
+      },
+      {
+        "contrast_id": "main-n09-c02-number_with_possession",
+        "contrast_type": "number_with_possession",
+        "lower_affix_sample_id": "main-n09-c02-f3",
+        "higher_affix_sample_id": "main-n09-c02-f4"
+      },
+      {
+        "contrast_id": "main-n09-c02-possession_singular",
+        "contrast_type": "possession_singular",
+        "lower_affix_sample_id": "main-n09-c02-f1",
+        "higher_affix_sample_id": "main-n09-c02-f3"
+      },
+      {
+        "contrast_id": "main-n09-c02-possession_plural",
+        "contrast_type": "possession_plural",
+        "lower_affix_sample_id": "main-n09-c02-f2",
+        "higher_affix_sample_id": "main-n09-c02-f4"
+      }
+    ]
+  },
+  {
+    "comparison_group_id": "main-n10-c01",
+    "lemma_family_id": "main-n10",
+    "context_template_id": "noun-direction-01",
+    "pos": "NOUN",
+    "members": {
+      "f1": "main-n10-c01-f1",
+      "f2": "main-n10-c01-f2",
+      "f3": "main-n10-c01-f3",
+      "f4": "main-n10-c01-f4"
+    },
+    "contrasts": [
+      {
+        "contrast_id": "main-n10-c01-number_without_possession",
+        "contrast_type": "number_without_possession",
+        "lower_affix_sample_id": "main-n10-c01-f1",
+        "higher_affix_sample_id": "main-n10-c01-f2"
+      },
+      {
+        "contrast_id": "main-n10-c01-number_with_possession",
+        "contrast_type": "number_with_possession",
+        "lower_affix_sample_id": "main-n10-c01-f3",
+        "higher_affix_sample_id": "main-n10-c01-f4"
+      },
+      {
+        "contrast_id": "main-n10-c01-possession_singular",
+        "contrast_type": "possession_singular",
+        "lower_affix_sample_id": "main-n10-c01-f1",
+        "higher_affix_sample_id": "main-n10-c01-f3"
+      },
+      {
+        "contrast_id": "main-n10-c01-possession_plural",
+        "contrast_type": "possession_plural",
+        "lower_affix_sample_id": "main-n10-c01-f2",
+        "higher_affix_sample_id": "main-n10-c01-f4"
+      }
+    ]
+  },
+  {
+    "comparison_group_id": "main-n10-c02",
+    "lemma_family_id": "main-n10",
+    "context_template_id": "noun-direction-02",
+    "pos": "NOUN",
+    "members": {
+      "f1": "main-n10-c02-f1",
+      "f2": "main-n10-c02-f2",
+      "f3": "main-n10-c02-f3",
+      "f4": "main-n10-c02-f4"
+    },
+    "contrasts": [
+      {
+        "contrast_id": "main-n10-c02-number_without_possession",
+        "contrast_type": "number_without_possession",
+        "lower_affix_sample_id": "main-n10-c02-f1",
+        "higher_affix_sample_id": "main-n10-c02-f2"
+      },
+      {
+        "contrast_id": "main-n10-c02-number_with_possession",
+        "contrast_type": "number_with_possession",
+        "lower_affix_sample_id": "main-n10-c02-f3",
+        "higher_affix_sample_id": "main-n10-c02-f4"
+      },
+      {
+        "contrast_id": "main-n10-c02-possession_singular",
+        "contrast_type": "possession_singular",
+        "lower_affix_sample_id": "main-n10-c02-f1",
+        "higher_affix_sample_id": "main-n10-c02-f3"
+      },
+      {
+        "contrast_id": "main-n10-c02-possession_plural",
+        "contrast_type": "possession_plural",
+        "lower_affix_sample_id": "main-n10-c02-f2",
+        "higher_affix_sample_id": "main-n10-c02-f4"
+      }
+    ]
+  },
+  {
+    "comparison_group_id": "main-n11-c01",
+    "lemma_family_id": "main-n11",
+    "context_template_id": "noun-direction-01",
+    "pos": "NOUN",
+    "members": {
+      "f1": "main-n11-c01-f1",
+      "f2": "main-n11-c01-f2",
+      "f3": "main-n11-c01-f3",
+      "f4": "main-n11-c01-f4"
+    },
+    "contrasts": [
+      {
+        "contrast_id": "main-n11-c01-number_without_possession",
+        "contrast_type": "number_without_possession",
+        "lower_affix_sample_id": "main-n11-c01-f1",
+        "higher_affix_sample_id": "main-n11-c01-f2"
+      },
+      {
+        "contrast_id": "main-n11-c01-number_with_possession",
+        "contrast_type": "number_with_possession",
+        "lower_affix_sample_id": "main-n11-c01-f3",
+        "higher_affix_sample_id": "main-n11-c01-f4"
+      },
+      {
+        "contrast_id": "main-n11-c01-possession_singular",
+        "contrast_type": "possession_singular",
+        "lower_affix_sample_id": "main-n11-c01-f1",
+        "higher_affix_sample_id": "main-n11-c01-f3"
+      },
+      {
+        "contrast_id": "main-n11-c01-possession_plural",
+        "contrast_type": "possession_plural",
+        "lower_affix_sample_id": "main-n11-c01-f2",
+        "higher_affix_sample_id": "main-n11-c01-f4"
+      }
+    ]
+  },
+  {
+    "comparison_group_id": "main-n11-c02",
+    "lemma_family_id": "main-n11",
+    "context_template_id": "noun-direction-02",
+    "pos": "NOUN",
+    "members": {
+      "f1": "main-n11-c02-f1",
+      "f2": "main-n11-c02-f2",
+      "f3": "main-n11-c02-f3",
+      "f4": "main-n11-c02-f4"
+    },
+    "contrasts": [
+      {
+        "contrast_id": "main-n11-c02-number_without_possession",
+        "contrast_type": "number_without_possession",
+        "lower_affix_sample_id": "main-n11-c02-f1",
+        "higher_affix_sample_id": "main-n11-c02-f2"
+      },
+      {
+        "contrast_id": "main-n11-c02-number_with_possession",
+        "contrast_type": "number_with_possession",
+        "lower_affix_sample_id": "main-n11-c02-f3",
+        "higher_affix_sample_id": "main-n11-c02-f4"
+      },
+      {
+        "contrast_id": "main-n11-c02-possession_singular",
+        "contrast_type": "possession_singular",
+        "lower_affix_sample_id": "main-n11-c02-f1",
+        "higher_affix_sample_id": "main-n11-c02-f3"
+      },
+      {
+        "contrast_id": "main-n11-c02-possession_plural",
+        "contrast_type": "possession_plural",
+        "lower_affix_sample_id": "main-n11-c02-f2",
+        "higher_affix_sample_id": "main-n11-c02-f4"
+      }
+    ]
+  },
+  {
+    "comparison_group_id": "main-n12-c01",
+    "lemma_family_id": "main-n12",
+    "context_template_id": "noun-direction-01",
+    "pos": "NOUN",
+    "members": {
+      "f1": "main-n12-c01-f1",
+      "f2": "main-n12-c01-f2",
+      "f3": "main-n12-c01-f3",
+      "f4": "main-n12-c01-f4"
+    },
+    "contrasts": [
+      {
+        "contrast_id": "main-n12-c01-number_without_possession",
+        "contrast_type": "number_without_possession",
+        "lower_affix_sample_id": "main-n12-c01-f1",
+        "higher_affix_sample_id": "main-n12-c01-f2"
+      },
+      {
+        "contrast_id": "main-n12-c01-number_with_possession",
+        "contrast_type": "number_with_possession",
+        "lower_affix_sample_id": "main-n12-c01-f3",
+        "higher_affix_sample_id": "main-n12-c01-f4"
+      },
+      {
+        "contrast_id": "main-n12-c01-possession_singular",
+        "contrast_type": "possession_singular",
+        "lower_affix_sample_id": "main-n12-c01-f1",
+        "higher_affix_sample_id": "main-n12-c01-f3"
+      },
+      {
+        "contrast_id": "main-n12-c01-possession_plural",
+        "contrast_type": "possession_plural",
+        "lower_affix_sample_id": "main-n12-c01-f2",
+        "higher_affix_sample_id": "main-n12-c01-f4"
+      }
+    ]
+  },
+  {
+    "comparison_group_id": "main-n12-c02",
+    "lemma_family_id": "main-n12",
+    "context_template_id": "noun-direction-02",
+    "pos": "NOUN",
+    "members": {
+      "f1": "main-n12-c02-f1",
+      "f2": "main-n12-c02-f2",
+      "f3": "main-n12-c02-f3",
+      "f4": "main-n12-c02-f4"
+    },
+    "contrasts": [
+      {
+        "contrast_id": "main-n12-c02-number_without_possession",
+        "contrast_type": "number_without_possession",
+        "lower_affix_sample_id": "main-n12-c02-f1",
+        "higher_affix_sample_id": "main-n12-c02-f2"
+      },
+      {
+        "contrast_id": "main-n12-c02-number_with_possession",
+        "contrast_type": "number_with_possession",
+        "lower_affix_sample_id": "main-n12-c02-f3",
+        "higher_affix_sample_id": "main-n12-c02-f4"
+      },
+      {
+        "contrast_id": "main-n12-c02-possession_singular",
+        "contrast_type": "possession_singular",
+        "lower_affix_sample_id": "main-n12-c02-f1",
+        "higher_affix_sample_id": "main-n12-c02-f3"
+      },
+      {
+        "contrast_id": "main-n12-c02-possession_plural",
+        "contrast_type": "possession_plural",
+        "lower_affix_sample_id": "main-n12-c02-f2",
+        "higher_affix_sample_id": "main-n12-c02-f4"
+      }
+    ]
+  },
+  {
+    "comparison_group_id": "main-n13-c01",
+    "lemma_family_id": "main-n13",
+    "context_template_id": "noun-direction-01",
+    "pos": "NOUN",
+    "members": {
+      "f1": "main-n13-c01-f1",
+      "f2": "main-n13-c01-f2",
+      "f3": "main-n13-c01-f3",
+      "f4": "main-n13-c01-f4"
+    },
+    "contrasts": [
+      {
+        "contrast_id": "main-n13-c01-number_without_possession",
+        "contrast_type": "number_without_possession",
+        "lower_affix_sample_id": "main-n13-c01-f1",
+        "higher_affix_sample_id": "main-n13-c01-f2"
+      },
+      {
+        "contrast_id": "main-n13-c01-number_with_possession",
+        "contrast_type": "number_with_possession",
+        "lower_affix_sample_id": "main-n13-c01-f3",
+        "higher_affix_sample_id": "main-n13-c01-f4"
+      },
+      {
+        "contrast_id": "main-n13-c01-possession_singular",
+        "contrast_type": "possession_singular",
+        "lower_affix_sample_id": "main-n13-c01-f1",
+        "higher_affix_sample_id": "main-n13-c01-f3"
+      },
+      {
+        "contrast_id": "main-n13-c01-possession_plural",
+        "contrast_type": "possession_plural",
+        "lower_affix_sample_id": "main-n13-c01-f2",
+        "higher_affix_sample_id": "main-n13-c01-f4"
+      }
+    ]
+  },
+  {
+    "comparison_group_id": "main-n13-c02",
+    "lemma_family_id": "main-n13",
+    "context_template_id": "noun-direction-02",
+    "pos": "NOUN",
+    "members": {
+      "f1": "main-n13-c02-f1",
+      "f2": "main-n13-c02-f2",
+      "f3": "main-n13-c02-f3",
+      "f4": "main-n13-c02-f4"
+    },
+    "contrasts": [
+      {
+        "contrast_id": "main-n13-c02-number_without_possession",
+        "contrast_type": "number_without_possession",
+        "lower_affix_sample_id": "main-n13-c02-f1",
+        "higher_affix_sample_id": "main-n13-c02-f2"
+      },
+      {
+        "contrast_id": "main-n13-c02-number_with_possession",
+        "contrast_type": "number_with_possession",
+        "lower_affix_sample_id": "main-n13-c02-f3",
+        "higher_affix_sample_id": "main-n13-c02-f4"
+      },
+      {
+        "contrast_id": "main-n13-c02-possession_singular",
+        "contrast_type": "possession_singular",
+        "lower_affix_sample_id": "main-n13-c02-f1",
+        "higher_affix_sample_id": "main-n13-c02-f3"
+      },
+      {
+        "contrast_id": "main-n13-c02-possession_plural",
+        "contrast_type": "possession_plural",
+        "lower_affix_sample_id": "main-n13-c02-f2",
+        "higher_affix_sample_id": "main-n13-c02-f4"
+      }
+    ]
+  },
+  {
+    "comparison_group_id": "main-n14-c01",
+    "lemma_family_id": "main-n14",
+    "context_template_id": "noun-direction-01",
+    "pos": "NOUN",
+    "members": {
+      "f1": "main-n14-c01-f1",
+      "f2": "main-n14-c01-f2",
+      "f3": "main-n14-c01-f3",
+      "f4": "main-n14-c01-f4"
+    },
+    "contrasts": [
+      {
+        "contrast_id": "main-n14-c01-number_without_possession",
+        "contrast_type": "number_without_possession",
+        "lower_affix_sample_id": "main-n14-c01-f1",
+        "higher_affix_sample_id": "main-n14-c01-f2"
+      },
+      {
+        "contrast_id": "main-n14-c01-number_with_possession",
+        "contrast_type": "number_with_possession",
+        "lower_affix_sample_id": "main-n14-c01-f3",
+        "higher_affix_sample_id": "main-n14-c01-f4"
+      },
+      {
+        "contrast_id": "main-n14-c01-possession_singular",
+        "contrast_type": "possession_singular",
+        "lower_affix_sample_id": "main-n14-c01-f1",
+        "higher_affix_sample_id": "main-n14-c01-f3"
+      },
+      {
+        "contrast_id": "main-n14-c01-possession_plural",
+        "contrast_type": "possession_plural",
+        "lower_affix_sample_id": "main-n14-c01-f2",
+        "higher_affix_sample_id": "main-n14-c01-f4"
+      }
+    ]
+  },
+  {
+    "comparison_group_id": "main-n14-c02",
+    "lemma_family_id": "main-n14",
+    "context_template_id": "noun-direction-02",
+    "pos": "NOUN",
+    "members": {
+      "f1": "main-n14-c02-f1",
+      "f2": "main-n14-c02-f2",
+      "f3": "main-n14-c02-f3",
+      "f4": "main-n14-c02-f4"
+    },
+    "contrasts": [
+      {
+        "contrast_id": "main-n14-c02-number_without_possession",
+        "contrast_type": "number_without_possession",
+        "lower_affix_sample_id": "main-n14-c02-f1",
+        "higher_affix_sample_id": "main-n14-c02-f2"
+      },
+      {
+        "contrast_id": "main-n14-c02-number_with_possession",
+        "contrast_type": "number_with_possession",
+        "lower_affix_sample_id": "main-n14-c02-f3",
+        "higher_affix_sample_id": "main-n14-c02-f4"
+      },
+      {
+        "contrast_id": "main-n14-c02-possession_singular",
+        "contrast_type": "possession_singular",
+        "lower_affix_sample_id": "main-n14-c02-f1",
+        "higher_affix_sample_id": "main-n14-c02-f3"
+      },
+      {
+        "contrast_id": "main-n14-c02-possession_plural",
+        "contrast_type": "possession_plural",
+        "lower_affix_sample_id": "main-n14-c02-f2",
+        "higher_affix_sample_id": "main-n14-c02-f4"
+      }
+    ]
+  },
+  {
+    "comparison_group_id": "main-n15-c01",
+    "lemma_family_id": "main-n15",
+    "context_template_id": "noun-direction-01",
+    "pos": "NOUN",
+    "members": {
+      "f1": "main-n15-c01-f1",
+      "f2": "main-n15-c01-f2",
+      "f3": "main-n15-c01-f3",
+      "f4": "main-n15-c01-f4"
+    },
+    "contrasts": [
+      {
+        "contrast_id": "main-n15-c01-number_without_possession",
+        "contrast_type": "number_without_possession",
+        "lower_affix_sample_id": "main-n15-c01-f1",
+        "higher_affix_sample_id": "main-n15-c01-f2"
+      },
+      {
+        "contrast_id": "main-n15-c01-number_with_possession",
+        "contrast_type": "number_with_possession",
+        "lower_affix_sample_id": "main-n15-c01-f3",
+        "higher_affix_sample_id": "main-n15-c01-f4"
+      },
+      {
+        "contrast_id": "main-n15-c01-possession_singular",
+        "contrast_type": "possession_singular",
+        "lower_affix_sample_id": "main-n15-c01-f1",
+        "higher_affix_sample_id": "main-n15-c01-f3"
+      },
+      {
+        "contrast_id": "main-n15-c01-possession_plural",
+        "contrast_type": "possession_plural",
+        "lower_affix_sample_id": "main-n15-c01-f2",
+        "higher_affix_sample_id": "main-n15-c01-f4"
+      }
+    ]
+  },
+  {
+    "comparison_group_id": "main-n15-c02",
+    "lemma_family_id": "main-n15",
+    "context_template_id": "noun-direction-02",
+    "pos": "NOUN",
+    "members": {
+      "f1": "main-n15-c02-f1",
+      "f2": "main-n15-c02-f2",
+      "f3": "main-n15-c02-f3",
+      "f4": "main-n15-c02-f4"
+    },
+    "contrasts": [
+      {
+        "contrast_id": "main-n15-c02-number_without_possession",
+        "contrast_type": "number_without_possession",
+        "lower_affix_sample_id": "main-n15-c02-f1",
+        "higher_affix_sample_id": "main-n15-c02-f2"
+      },
+      {
+        "contrast_id": "main-n15-c02-number_with_possession",
+        "contrast_type": "number_with_possession",
+        "lower_affix_sample_id": "main-n15-c02-f3",
+        "higher_affix_sample_id": "main-n15-c02-f4"
+      },
+      {
+        "contrast_id": "main-n15-c02-possession_singular",
+        "contrast_type": "possession_singular",
+        "lower_affix_sample_id": "main-n15-c02-f1",
+        "higher_affix_sample_id": "main-n15-c02-f3"
+      },
+      {
+        "contrast_id": "main-n15-c02-possession_plural",
+        "contrast_type": "possession_plural",
+        "lower_affix_sample_id": "main-n15-c02-f2",
+        "higher_affix_sample_id": "main-n15-c02-f4"
+      }
+    ]
+  },
+  {
+    "comparison_group_id": "main-n16-c01",
+    "lemma_family_id": "main-n16",
+    "context_template_id": "noun-direction-01",
+    "pos": "NOUN",
+    "members": {
+      "f1": "main-n16-c01-f1",
+      "f2": "main-n16-c01-f2",
+      "f3": "main-n16-c01-f3",
+      "f4": "main-n16-c01-f4"
+    },
+    "contrasts": [
+      {
+        "contrast_id": "main-n16-c01-number_without_possession",
+        "contrast_type": "number_without_possession",
+        "lower_affix_sample_id": "main-n16-c01-f1",
+        "higher_affix_sample_id": "main-n16-c01-f2"
+      },
+      {
+        "contrast_id": "main-n16-c01-number_with_possession",
+        "contrast_type": "number_with_possession",
+        "lower_affix_sample_id": "main-n16-c01-f3",
+        "higher_affix_sample_id": "main-n16-c01-f4"
+      },
+      {
+        "contrast_id": "main-n16-c01-possession_singular",
+        "contrast_type": "possession_singular",
+        "lower_affix_sample_id": "main-n16-c01-f1",
+        "higher_affix_sample_id": "main-n16-c01-f3"
+      },
+      {
+        "contrast_id": "main-n16-c01-possession_plural",
+        "contrast_type": "possession_plural",
+        "lower_affix_sample_id": "main-n16-c01-f2",
+        "higher_affix_sample_id": "main-n16-c01-f4"
+      }
+    ]
+  },
+  {
+    "comparison_group_id": "main-n16-c02",
+    "lemma_family_id": "main-n16",
+    "context_template_id": "noun-direction-02",
+    "pos": "NOUN",
+    "members": {
+      "f1": "main-n16-c02-f1",
+      "f2": "main-n16-c02-f2",
+      "f3": "main-n16-c02-f3",
+      "f4": "main-n16-c02-f4"
+    },
+    "contrasts": [
+      {
+        "contrast_id": "main-n16-c02-number_without_possession",
+        "contrast_type": "number_without_possession",
+        "lower_affix_sample_id": "main-n16-c02-f1",
+        "higher_affix_sample_id": "main-n16-c02-f2"
+      },
+      {
+        "contrast_id": "main-n16-c02-number_with_possession",
+        "contrast_type": "number_with_possession",
+        "lower_affix_sample_id": "main-n16-c02-f3",
+        "higher_affix_sample_id": "main-n16-c02-f4"
+      },
+      {
+        "contrast_id": "main-n16-c02-possession_singular",
+        "contrast_type": "possession_singular",
+        "lower_affix_sample_id": "main-n16-c02-f1",
+        "higher_affix_sample_id": "main-n16-c02-f3"
+      },
+      {
+        "contrast_id": "main-n16-c02-possession_plural",
+        "contrast_type": "possession_plural",
+        "lower_affix_sample_id": "main-n16-c02-f2",
+        "higher_affix_sample_id": "main-n16-c02-f4"
+      }
+    ]
+  },
+  {
+    "comparison_group_id": "main-v01-c01",
+    "lemma_family_id": "main-v01",
+    "context_template_id": "verb-01-01",
+    "pos": "VERB",
+    "members": {
+      "f1": "main-v01-c01-f1",
+      "f2": "main-v01-c01-f2",
+      "f3": "main-v01-c01-f3",
+      "f4": "main-v01-c01-f4"
+    },
+    "contrasts": [
+      {
+        "contrast_id": "main-v01-c01-negation_third",
+        "contrast_type": "negation_third",
+        "lower_affix_sample_id": "main-v01-c01-f1",
+        "higher_affix_sample_id": "main-v01-c01-f3"
+      },
+      {
+        "contrast_id": "main-v01-c01-negation_first",
+        "contrast_type": "negation_first",
+        "lower_affix_sample_id": "main-v01-c01-f2",
+        "higher_affix_sample_id": "main-v01-c01-f4"
+      }
+    ]
+  },
+  {
+    "comparison_group_id": "main-v01-c02",
+    "lemma_family_id": "main-v01",
+    "context_template_id": "verb-01-02",
+    "pos": "VERB",
+    "members": {
+      "f1": "main-v01-c02-f1",
+      "f2": "main-v01-c02-f2",
+      "f3": "main-v01-c02-f3",
+      "f4": "main-v01-c02-f4"
+    },
+    "contrasts": [
+      {
+        "contrast_id": "main-v01-c02-negation_third",
+        "contrast_type": "negation_third",
+        "lower_affix_sample_id": "main-v01-c02-f1",
+        "higher_affix_sample_id": "main-v01-c02-f3"
+      },
+      {
+        "contrast_id": "main-v01-c02-negation_first",
+        "contrast_type": "negation_first",
+        "lower_affix_sample_id": "main-v01-c02-f2",
+        "higher_affix_sample_id": "main-v01-c02-f4"
+      }
+    ]
+  },
+  {
+    "comparison_group_id": "main-v02-c01",
+    "lemma_family_id": "main-v02",
+    "context_template_id": "verb-02-01",
+    "pos": "VERB",
+    "members": {
+      "f1": "main-v02-c01-f1",
+      "f2": "main-v02-c01-f2",
+      "f3": "main-v02-c01-f3",
+      "f4": "main-v02-c01-f4"
+    },
+    "contrasts": [
+      {
+        "contrast_id": "main-v02-c01-negation_third",
+        "contrast_type": "negation_third",
+        "lower_affix_sample_id": "main-v02-c01-f1",
+        "higher_affix_sample_id": "main-v02-c01-f3"
+      },
+      {
+        "contrast_id": "main-v02-c01-negation_first",
+        "contrast_type": "negation_first",
+        "lower_affix_sample_id": "main-v02-c01-f2",
+        "higher_affix_sample_id": "main-v02-c01-f4"
+      }
+    ]
+  },
+  {
+    "comparison_group_id": "main-v02-c02",
+    "lemma_family_id": "main-v02",
+    "context_template_id": "verb-02-02",
+    "pos": "VERB",
+    "members": {
+      "f1": "main-v02-c02-f1",
+      "f2": "main-v02-c02-f2",
+      "f3": "main-v02-c02-f3",
+      "f4": "main-v02-c02-f4"
+    },
+    "contrasts": [
+      {
+        "contrast_id": "main-v02-c02-negation_third",
+        "contrast_type": "negation_third",
+        "lower_affix_sample_id": "main-v02-c02-f1",
+        "higher_affix_sample_id": "main-v02-c02-f3"
+      },
+      {
+        "contrast_id": "main-v02-c02-negation_first",
+        "contrast_type": "negation_first",
+        "lower_affix_sample_id": "main-v02-c02-f2",
+        "higher_affix_sample_id": "main-v02-c02-f4"
+      }
+    ]
+  },
+  {
+    "comparison_group_id": "main-v03-c01",
+    "lemma_family_id": "main-v03",
+    "context_template_id": "verb-03-01",
+    "pos": "VERB",
+    "members": {
+      "f1": "main-v03-c01-f1",
+      "f2": "main-v03-c01-f2",
+      "f3": "main-v03-c01-f3",
+      "f4": "main-v03-c01-f4"
+    },
+    "contrasts": [
+      {
+        "contrast_id": "main-v03-c01-negation_third",
+        "contrast_type": "negation_third",
+        "lower_affix_sample_id": "main-v03-c01-f1",
+        "higher_affix_sample_id": "main-v03-c01-f3"
+      },
+      {
+        "contrast_id": "main-v03-c01-negation_first",
+        "contrast_type": "negation_first",
+        "lower_affix_sample_id": "main-v03-c01-f2",
+        "higher_affix_sample_id": "main-v03-c01-f4"
+      }
+    ]
+  },
+  {
+    "comparison_group_id": "main-v03-c02",
+    "lemma_family_id": "main-v03",
+    "context_template_id": "verb-03-02",
+    "pos": "VERB",
+    "members": {
+      "f1": "main-v03-c02-f1",
+      "f2": "main-v03-c02-f2",
+      "f3": "main-v03-c02-f3",
+      "f4": "main-v03-c02-f4"
+    },
+    "contrasts": [
+      {
+        "contrast_id": "main-v03-c02-negation_third",
+        "contrast_type": "negation_third",
+        "lower_affix_sample_id": "main-v03-c02-f1",
+        "higher_affix_sample_id": "main-v03-c02-f3"
+      },
+      {
+        "contrast_id": "main-v03-c02-negation_first",
+        "contrast_type": "negation_first",
+        "lower_affix_sample_id": "main-v03-c02-f2",
+        "higher_affix_sample_id": "main-v03-c02-f4"
+      }
+    ]
+  },
+  {
+    "comparison_group_id": "main-v04-c01",
+    "lemma_family_id": "main-v04",
+    "context_template_id": "verb-04-01",
+    "pos": "VERB",
+    "members": {
+      "f1": "main-v04-c01-f1",
+      "f2": "main-v04-c01-f2",
+      "f3": "main-v04-c01-f3",
+      "f4": "main-v04-c01-f4"
+    },
+    "contrasts": [
+      {
+        "contrast_id": "main-v04-c01-negation_third",
+        "contrast_type": "negation_third",
+        "lower_affix_sample_id": "main-v04-c01-f1",
+        "higher_affix_sample_id": "main-v04-c01-f3"
+      },
+      {
+        "contrast_id": "main-v04-c01-negation_first",
+        "contrast_type": "negation_first",
+        "lower_affix_sample_id": "main-v04-c01-f2",
+        "higher_affix_sample_id": "main-v04-c01-f4"
+      }
+    ]
+  },
+  {
+    "comparison_group_id": "main-v04-c02",
+    "lemma_family_id": "main-v04",
+    "context_template_id": "verb-04-02",
+    "pos": "VERB",
+    "members": {
+      "f1": "main-v04-c02-f1",
+      "f2": "main-v04-c02-f2",
+      "f3": "main-v04-c02-f3",
+      "f4": "main-v04-c02-f4"
+    },
+    "contrasts": [
+      {
+        "contrast_id": "main-v04-c02-negation_third",
+        "contrast_type": "negation_third",
+        "lower_affix_sample_id": "main-v04-c02-f1",
+        "higher_affix_sample_id": "main-v04-c02-f3"
+      },
+      {
+        "contrast_id": "main-v04-c02-negation_first",
+        "contrast_type": "negation_first",
+        "lower_affix_sample_id": "main-v04-c02-f2",
+        "higher_affix_sample_id": "main-v04-c02-f4"
+      }
+    ]
+  },
+  {
+    "comparison_group_id": "main-v05-c01",
+    "lemma_family_id": "main-v05",
+    "context_template_id": "verb-05-01",
+    "pos": "VERB",
+    "members": {
+      "f1": "main-v05-c01-f1",
+      "f2": "main-v05-c01-f2",
+      "f3": "main-v05-c01-f3",
+      "f4": "main-v05-c01-f4"
+    },
+    "contrasts": [
+      {
+        "contrast_id": "main-v05-c01-negation_third",
+        "contrast_type": "negation_third",
+        "lower_affix_sample_id": "main-v05-c01-f1",
+        "higher_affix_sample_id": "main-v05-c01-f3"
+      },
+      {
+        "contrast_id": "main-v05-c01-negation_first",
+        "contrast_type": "negation_first",
+        "lower_affix_sample_id": "main-v05-c01-f2",
+        "higher_affix_sample_id": "main-v05-c01-f4"
+      }
+    ]
+  },
+  {
+    "comparison_group_id": "main-v05-c02",
+    "lemma_family_id": "main-v05",
+    "context_template_id": "verb-05-02",
+    "pos": "VERB",
+    "members": {
+      "f1": "main-v05-c02-f1",
+      "f2": "main-v05-c02-f2",
+      "f3": "main-v05-c02-f3",
+      "f4": "main-v05-c02-f4"
+    },
+    "contrasts": [
+      {
+        "contrast_id": "main-v05-c02-negation_third",
+        "contrast_type": "negation_third",
+        "lower_affix_sample_id": "main-v05-c02-f1",
+        "higher_affix_sample_id": "main-v05-c02-f3"
+      },
+      {
+        "contrast_id": "main-v05-c02-negation_first",
+        "contrast_type": "negation_first",
+        "lower_affix_sample_id": "main-v05-c02-f2",
+        "higher_affix_sample_id": "main-v05-c02-f4"
+      }
+    ]
+  },
+  {
+    "comparison_group_id": "main-v06-c01",
+    "lemma_family_id": "main-v06",
+    "context_template_id": "verb-06-01",
+    "pos": "VERB",
+    "members": {
+      "f1": "main-v06-c01-f1",
+      "f2": "main-v06-c01-f2",
+      "f3": "main-v06-c01-f3",
+      "f4": "main-v06-c01-f4"
+    },
+    "contrasts": [
+      {
+        "contrast_id": "main-v06-c01-negation_third",
+        "contrast_type": "negation_third",
+        "lower_affix_sample_id": "main-v06-c01-f1",
+        "higher_affix_sample_id": "main-v06-c01-f3"
+      },
+      {
+        "contrast_id": "main-v06-c01-negation_first",
+        "contrast_type": "negation_first",
+        "lower_affix_sample_id": "main-v06-c01-f2",
+        "higher_affix_sample_id": "main-v06-c01-f4"
+      }
+    ]
+  },
+  {
+    "comparison_group_id": "main-v06-c02",
+    "lemma_family_id": "main-v06",
+    "context_template_id": "verb-06-02",
+    "pos": "VERB",
+    "members": {
+      "f1": "main-v06-c02-f1",
+      "f2": "main-v06-c02-f2",
+      "f3": "main-v06-c02-f3",
+      "f4": "main-v06-c02-f4"
+    },
+    "contrasts": [
+      {
+        "contrast_id": "main-v06-c02-negation_third",
+        "contrast_type": "negation_third",
+        "lower_affix_sample_id": "main-v06-c02-f1",
+        "higher_affix_sample_id": "main-v06-c02-f3"
+      },
+      {
+        "contrast_id": "main-v06-c02-negation_first",
+        "contrast_type": "negation_first",
+        "lower_affix_sample_id": "main-v06-c02-f2",
+        "higher_affix_sample_id": "main-v06-c02-f4"
+      }
+    ]
+  },
+  {
+    "comparison_group_id": "main-v07-c01",
+    "lemma_family_id": "main-v07",
+    "context_template_id": "verb-07-01",
+    "pos": "VERB",
+    "members": {
+      "f1": "main-v07-c01-f1",
+      "f2": "main-v07-c01-f2",
+      "f3": "main-v07-c01-f3",
+      "f4": "main-v07-c01-f4"
+    },
+    "contrasts": [
+      {
+        "contrast_id": "main-v07-c01-negation_third",
+        "contrast_type": "negation_third",
+        "lower_affix_sample_id": "main-v07-c01-f1",
+        "higher_affix_sample_id": "main-v07-c01-f3"
+      },
+      {
+        "contrast_id": "main-v07-c01-negation_first",
+        "contrast_type": "negation_first",
+        "lower_affix_sample_id": "main-v07-c01-f2",
+        "higher_affix_sample_id": "main-v07-c01-f4"
+      }
+    ]
+  },
+  {
+    "comparison_group_id": "main-v07-c02",
+    "lemma_family_id": "main-v07",
+    "context_template_id": "verb-07-02",
+    "pos": "VERB",
+    "members": {
+      "f1": "main-v07-c02-f1",
+      "f2": "main-v07-c02-f2",
+      "f3": "main-v07-c02-f3",
+      "f4": "main-v07-c02-f4"
+    },
+    "contrasts": [
+      {
+        "contrast_id": "main-v07-c02-negation_third",
+        "contrast_type": "negation_third",
+        "lower_affix_sample_id": "main-v07-c02-f1",
+        "higher_affix_sample_id": "main-v07-c02-f3"
+      },
+      {
+        "contrast_id": "main-v07-c02-negation_first",
+        "contrast_type": "negation_first",
+        "lower_affix_sample_id": "main-v07-c02-f2",
+        "higher_affix_sample_id": "main-v07-c02-f4"
+      }
+    ]
+  },
+  {
+    "comparison_group_id": "main-v08-c01",
+    "lemma_family_id": "main-v08",
+    "context_template_id": "verb-08-01",
+    "pos": "VERB",
+    "members": {
+      "f1": "main-v08-c01-f1",
+      "f2": "main-v08-c01-f2",
+      "f3": "main-v08-c01-f3",
+      "f4": "main-v08-c01-f4"
+    },
+    "contrasts": [
+      {
+        "contrast_id": "main-v08-c01-negation_third",
+        "contrast_type": "negation_third",
+        "lower_affix_sample_id": "main-v08-c01-f1",
+        "higher_affix_sample_id": "main-v08-c01-f3"
+      },
+      {
+        "contrast_id": "main-v08-c01-negation_first",
+        "contrast_type": "negation_first",
+        "lower_affix_sample_id": "main-v08-c01-f2",
+        "higher_affix_sample_id": "main-v08-c01-f4"
+      }
+    ]
+  },
+  {
+    "comparison_group_id": "main-v08-c02",
+    "lemma_family_id": "main-v08",
+    "context_template_id": "verb-08-02",
+    "pos": "VERB",
+    "members": {
+      "f1": "main-v08-c02-f1",
+      "f2": "main-v08-c02-f2",
+      "f3": "main-v08-c02-f3",
+      "f4": "main-v08-c02-f4"
+    },
+    "contrasts": [
+      {
+        "contrast_id": "main-v08-c02-negation_third",
+        "contrast_type": "negation_third",
+        "lower_affix_sample_id": "main-v08-c02-f1",
+        "higher_affix_sample_id": "main-v08-c02-f3"
+      },
+      {
+        "contrast_id": "main-v08-c02-negation_first",
+        "contrast_type": "negation_first",
+        "lower_affix_sample_id": "main-v08-c02-f2",
+        "higher_affix_sample_id": "main-v08-c02-f4"
+      }
+    ]
+  },
+  {
+    "comparison_group_id": "main-v09-c01",
+    "lemma_family_id": "main-v09",
+    "context_template_id": "verb-09-01",
+    "pos": "VERB",
+    "members": {
+      "f1": "main-v09-c01-f1",
+      "f2": "main-v09-c01-f2",
+      "f3": "main-v09-c01-f3",
+      "f4": "main-v09-c01-f4"
+    },
+    "contrasts": [
+      {
+        "contrast_id": "main-v09-c01-negation_third",
+        "contrast_type": "negation_third",
+        "lower_affix_sample_id": "main-v09-c01-f1",
+        "higher_affix_sample_id": "main-v09-c01-f3"
+      },
+      {
+        "contrast_id": "main-v09-c01-negation_first",
+        "contrast_type": "negation_first",
+        "lower_affix_sample_id": "main-v09-c01-f2",
+        "higher_affix_sample_id": "main-v09-c01-f4"
+      }
+    ]
+  },
+  {
+    "comparison_group_id": "main-v09-c02",
+    "lemma_family_id": "main-v09",
+    "context_template_id": "verb-09-02",
+    "pos": "VERB",
+    "members": {
+      "f1": "main-v09-c02-f1",
+      "f2": "main-v09-c02-f2",
+      "f3": "main-v09-c02-f3",
+      "f4": "main-v09-c02-f4"
+    },
+    "contrasts": [
+      {
+        "contrast_id": "main-v09-c02-negation_third",
+        "contrast_type": "negation_third",
+        "lower_affix_sample_id": "main-v09-c02-f1",
+        "higher_affix_sample_id": "main-v09-c02-f3"
+      },
+      {
+        "contrast_id": "main-v09-c02-negation_first",
+        "contrast_type": "negation_first",
+        "lower_affix_sample_id": "main-v09-c02-f2",
+        "higher_affix_sample_id": "main-v09-c02-f4"
+      }
+    ]
+  },
+  {
+    "comparison_group_id": "main-v10-c01",
+    "lemma_family_id": "main-v10",
+    "context_template_id": "verb-10-01",
+    "pos": "VERB",
+    "members": {
+      "f1": "main-v10-c01-f1",
+      "f2": "main-v10-c01-f2",
+      "f3": "main-v10-c01-f3",
+      "f4": "main-v10-c01-f4"
+    },
+    "contrasts": [
+      {
+        "contrast_id": "main-v10-c01-negation_third",
+        "contrast_type": "negation_third",
+        "lower_affix_sample_id": "main-v10-c01-f1",
+        "higher_affix_sample_id": "main-v10-c01-f3"
+      },
+      {
+        "contrast_id": "main-v10-c01-negation_first",
+        "contrast_type": "negation_first",
+        "lower_affix_sample_id": "main-v10-c01-f2",
+        "higher_affix_sample_id": "main-v10-c01-f4"
+      }
+    ]
+  },
+  {
+    "comparison_group_id": "main-v10-c02",
+    "lemma_family_id": "main-v10",
+    "context_template_id": "verb-10-02",
+    "pos": "VERB",
+    "members": {
+      "f1": "main-v10-c02-f1",
+      "f2": "main-v10-c02-f2",
+      "f3": "main-v10-c02-f3",
+      "f4": "main-v10-c02-f4"
+    },
+    "contrasts": [
+      {
+        "contrast_id": "main-v10-c02-negation_third",
+        "contrast_type": "negation_third",
+        "lower_affix_sample_id": "main-v10-c02-f1",
+        "higher_affix_sample_id": "main-v10-c02-f3"
+      },
+      {
+        "contrast_id": "main-v10-c02-negation_first",
+        "contrast_type": "negation_first",
+        "lower_affix_sample_id": "main-v10-c02-f2",
+        "higher_affix_sample_id": "main-v10-c02-f4"
+      }
+    ]
+  },
+  {
+    "comparison_group_id": "main-v11-c01",
+    "lemma_family_id": "main-v11",
+    "context_template_id": "verb-11-01",
+    "pos": "VERB",
+    "members": {
+      "f1": "main-v11-c01-f1",
+      "f2": "main-v11-c01-f2",
+      "f3": "main-v11-c01-f3",
+      "f4": "main-v11-c01-f4"
+    },
+    "contrasts": [
+      {
+        "contrast_id": "main-v11-c01-negation_third",
+        "contrast_type": "negation_third",
+        "lower_affix_sample_id": "main-v11-c01-f1",
+        "higher_affix_sample_id": "main-v11-c01-f3"
+      },
+      {
+        "contrast_id": "main-v11-c01-negation_first",
+        "contrast_type": "negation_first",
+        "lower_affix_sample_id": "main-v11-c01-f2",
+        "higher_affix_sample_id": "main-v11-c01-f4"
+      }
+    ]
+  },
+  {
+    "comparison_group_id": "main-v11-c02",
+    "lemma_family_id": "main-v11",
+    "context_template_id": "verb-11-02",
+    "pos": "VERB",
+    "members": {
+      "f1": "main-v11-c02-f1",
+      "f2": "main-v11-c02-f2",
+      "f3": "main-v11-c02-f3",
+      "f4": "main-v11-c02-f4"
+    },
+    "contrasts": [
+      {
+        "contrast_id": "main-v11-c02-negation_third",
+        "contrast_type": "negation_third",
+        "lower_affix_sample_id": "main-v11-c02-f1",
+        "higher_affix_sample_id": "main-v11-c02-f3"
+      },
+      {
+        "contrast_id": "main-v11-c02-negation_first",
+        "contrast_type": "negation_first",
+        "lower_affix_sample_id": "main-v11-c02-f2",
+        "higher_affix_sample_id": "main-v11-c02-f4"
+      }
+    ]
+  },
+  {
+    "comparison_group_id": "main-v12-c01",
+    "lemma_family_id": "main-v12",
+    "context_template_id": "verb-12-01",
+    "pos": "VERB",
+    "members": {
+      "f1": "main-v12-c01-f1",
+      "f2": "main-v12-c01-f2",
+      "f3": "main-v12-c01-f3",
+      "f4": "main-v12-c01-f4"
+    },
+    "contrasts": [
+      {
+        "contrast_id": "main-v12-c01-negation_third",
+        "contrast_type": "negation_third",
+        "lower_affix_sample_id": "main-v12-c01-f1",
+        "higher_affix_sample_id": "main-v12-c01-f3"
+      },
+      {
+        "contrast_id": "main-v12-c01-negation_first",
+        "contrast_type": "negation_first",
+        "lower_affix_sample_id": "main-v12-c01-f2",
+        "higher_affix_sample_id": "main-v12-c01-f4"
+      }
+    ]
+  },
+  {
+    "comparison_group_id": "main-v12-c02",
+    "lemma_family_id": "main-v12",
+    "context_template_id": "verb-12-02",
+    "pos": "VERB",
+    "members": {
+      "f1": "main-v12-c02-f1",
+      "f2": "main-v12-c02-f2",
+      "f3": "main-v12-c02-f3",
+      "f4": "main-v12-c02-f4"
+    },
+    "contrasts": [
+      {
+        "contrast_id": "main-v12-c02-negation_third",
+        "contrast_type": "negation_third",
+        "lower_affix_sample_id": "main-v12-c02-f1",
+        "higher_affix_sample_id": "main-v12-c02-f3"
+      },
+      {
+        "contrast_id": "main-v12-c02-negation_first",
+        "contrast_type": "negation_first",
+        "lower_affix_sample_id": "main-v12-c02-f2",
+        "higher_affix_sample_id": "main-v12-c02-f4"
+      }
+    ]
+  },
+  {
+    "comparison_group_id": "main-v13-c01",
+    "lemma_family_id": "main-v13",
+    "context_template_id": "verb-sev-trial-01",
+    "pos": "VERB",
+    "members": {
+      "f1": "main-v13-c01-f1",
+      "f2": "main-v13-c01-f2",
+      "f3": "main-v13-c01-f3",
+      "f4": "main-v13-c01-f4"
+    },
+    "contrasts": [
+      {
+        "contrast_id": "main-v13-c01-negation_third",
+        "contrast_type": "negation_third",
+        "lower_affix_sample_id": "main-v13-c01-f1",
+        "higher_affix_sample_id": "main-v13-c01-f3"
+      },
+      {
+        "contrast_id": "main-v13-c01-negation_first",
+        "contrast_type": "negation_first",
+        "lower_affix_sample_id": "main-v13-c01-f2",
+        "higher_affix_sample_id": "main-v13-c01-f4"
+      }
+    ]
+  },
+  {
+    "comparison_group_id": "main-v13-c02",
+    "lemma_family_id": "main-v13",
+    "context_template_id": "verb-13-02",
+    "pos": "VERB",
+    "members": {
+      "f1": "main-v13-c02-f1",
+      "f2": "main-v13-c02-f2",
+      "f3": "main-v13-c02-f3",
+      "f4": "main-v13-c02-f4"
+    },
+    "contrasts": [
+      {
+        "contrast_id": "main-v13-c02-negation_third",
+        "contrast_type": "negation_third",
+        "lower_affix_sample_id": "main-v13-c02-f1",
+        "higher_affix_sample_id": "main-v13-c02-f3"
+      },
+      {
+        "contrast_id": "main-v13-c02-negation_first",
+        "contrast_type": "negation_first",
+        "lower_affix_sample_id": "main-v13-c02-f2",
+        "higher_affix_sample_id": "main-v13-c02-f4"
+      }
+    ]
+  },
+  {
+    "comparison_group_id": "main-v14-c01",
+    "lemma_family_id": "main-v14",
+    "context_template_id": "verb-14-01",
+    "pos": "VERB",
+    "members": {
+      "f1": "main-v14-c01-f1",
+      "f2": "main-v14-c01-f2",
+      "f3": "main-v14-c01-f3",
+      "f4": "main-v14-c01-f4"
+    },
+    "contrasts": [
+      {
+        "contrast_id": "main-v14-c01-negation_third",
+        "contrast_type": "negation_third",
+        "lower_affix_sample_id": "main-v14-c01-f1",
+        "higher_affix_sample_id": "main-v14-c01-f3"
+      },
+      {
+        "contrast_id": "main-v14-c01-negation_first",
+        "contrast_type": "negation_first",
+        "lower_affix_sample_id": "main-v14-c01-f2",
+        "higher_affix_sample_id": "main-v14-c01-f4"
+      }
+    ]
+  },
+  {
+    "comparison_group_id": "main-v14-c02",
+    "lemma_family_id": "main-v14",
+    "context_template_id": "verb-14-02",
+    "pos": "VERB",
+    "members": {
+      "f1": "main-v14-c02-f1",
+      "f2": "main-v14-c02-f2",
+      "f3": "main-v14-c02-f3",
+      "f4": "main-v14-c02-f4"
+    },
+    "contrasts": [
+      {
+        "contrast_id": "main-v14-c02-negation_third",
+        "contrast_type": "negation_third",
+        "lower_affix_sample_id": "main-v14-c02-f1",
+        "higher_affix_sample_id": "main-v14-c02-f3"
+      },
+      {
+        "contrast_id": "main-v14-c02-negation_first",
+        "contrast_type": "negation_first",
+        "lower_affix_sample_id": "main-v14-c02-f2",
+        "higher_affix_sample_id": "main-v14-c02-f4"
+      }
+    ]
+  },
+  {
+    "comparison_group_id": "main-v15-c01",
+    "lemma_family_id": "main-v15",
+    "context_template_id": "verb-15-01",
+    "pos": "VERB",
+    "members": {
+      "f1": "main-v15-c01-f1",
+      "f2": "main-v15-c01-f2",
+      "f3": "main-v15-c01-f3",
+      "f4": "main-v15-c01-f4"
+    },
+    "contrasts": [
+      {
+        "contrast_id": "main-v15-c01-negation_third",
+        "contrast_type": "negation_third",
+        "lower_affix_sample_id": "main-v15-c01-f1",
+        "higher_affix_sample_id": "main-v15-c01-f3"
+      },
+      {
+        "contrast_id": "main-v15-c01-negation_first",
+        "contrast_type": "negation_first",
+        "lower_affix_sample_id": "main-v15-c01-f2",
+        "higher_affix_sample_id": "main-v15-c01-f4"
+      }
+    ]
+  },
+  {
+    "comparison_group_id": "main-v15-c02",
+    "lemma_family_id": "main-v15",
+    "context_template_id": "verb-15-02",
+    "pos": "VERB",
+    "members": {
+      "f1": "main-v15-c02-f1",
+      "f2": "main-v15-c02-f2",
+      "f3": "main-v15-c02-f3",
+      "f4": "main-v15-c02-f4"
+    },
+    "contrasts": [
+      {
+        "contrast_id": "main-v15-c02-negation_third",
+        "contrast_type": "negation_third",
+        "lower_affix_sample_id": "main-v15-c02-f1",
+        "higher_affix_sample_id": "main-v15-c02-f3"
+      },
+      {
+        "contrast_id": "main-v15-c02-negation_first",
+        "contrast_type": "negation_first",
+        "lower_affix_sample_id": "main-v15-c02-f2",
+        "higher_affix_sample_id": "main-v15-c02-f4"
+      }
+    ]
+  }
+]
