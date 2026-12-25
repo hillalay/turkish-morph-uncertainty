@@ -1,0 +1,54 @@
+{
+  "cohort_id": "controlled_length_matched_supplement_v1",
+  "status": "draft_not_frozen",
+  "frequency_controlled": false,
+  "sample_count": 140,
+  "lemma_family_count": 70,
+  "matched_pair_count": 35,
+  "pairs_by_pos": {
+    "NOUN": 18,
+    "VERB": 17
+  },
+  "comparison_count": 70,
+  "affix_counts": {
+    "2": 70,
+    "3": 70
+  },
+  "word_char_lengths": {
+    "9": 48,
+    "10": 28,
+    "11": 12,
+    "14": 4,
+    "12": 4,
+    "8": 36,
+    "7": 8
+  },
+  "target_token_counts": {
+    "2": 140
+  },
+  "character_length_matches": 70,
+  "token_count_matches": 70,
+  "internal_boundary_matching_pairs": [
+    "V03",
+    "V04",
+    "V08",
+    "V12",
+    "V14",
+    "V15",
+    "V17"
+  ],
+  "internal_boundary_matching_comparisons": 14,
+  "analyses_per_sample": {
+    "1": 118,
+    "2": 18,
+    "3": 4
+  },
+  "review_counts": {
+    "approved": 140
+  },
+  "reviewers": {
+    "Hilal Ay": 140
+  },
+  "proposed_resampling_unit": "complete matched lemma pair across both contexts",
+  "model_inference_performed": false
+}

@@ -1,0 +1,139 @@
+% UTF-8, graphicx. Within-model changes, 95% cluster percentile intervals.
+
+% n = families or pairs. Agreement = strictly concordant signs / n.
+
+\begin{table*}[htbp]
+\centering\small
+\caption{Aynı kök içinde sözcük maliyeti değişimi (nat). Nafie için $\Delta$ NLL, BERTurk için $\Delta$ negatif PLL.}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccc}\hline
+Karşıtlık & Ek & n & Nafie-473M & BERTurk & Uyum \\\hline
+Çoğul · iyeliksiz & 1$\rightarrow$2 & 15 & +4,56 [+3,81 -- +5,37] & +4,42 [+3,72 -- +5,21] & 15/15 \\
+Çoğul · iyelikli & 2$\rightarrow$3 & 15 & +5,48 [+4,03 -- +7,03] & +3,58 [+2,75 -- +4,49] & 15/15 \\
+İyelik · tekil & 1$\rightarrow$2 & 15 & +5,41 [+4,44 -- +6,42] & +5,75 [+4,58 -- +6,92] & 15/15 \\
+İyelik · çoğul & 2$\rightarrow$3 & 15 & +6,33 [+5,25 -- +7,48] & +4,91 [+4,03 -- +5,74] & 15/15 \\
+Olumsuzluk · 3. tekil & 1$\rightarrow$2 & 15 & +3,75 [+2,60 -- +4,81] & +5,32 [+3,80 -- +6,80] & 15/15 \\
+Olumsuzluk · 1. tekil & 2$\rightarrow$3 & 15 & +4,62 [+3,86 -- +5,36] & +7,69 [+5,94 -- +9,38] & 15/15 \\
+\hline\end{tabular}}
+\par\smallskip\footnotesize Köşeli parantezler \%95 kümeli bootstrap güven aralığını gösterir. Uyum, aynı yönde sıfır dışı fark gösteren birimlerin oranıdır.
+\end{table*}
+
+\begin{table*}[htbp]
+\centering\small
+\caption{Ana kümede token başına maliyet değişimi (nat/token).}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccc}\hline
+Karşıtlık & Ek & n & Nafie-473M & BERTurk & Uyum \\\hline
+Çoğul · iyeliksiz & 1$\rightarrow$2 & 15 & +0,89 [$-$0,77 -- +2,54] & +0,60 [$-$0,53 -- +1,63] & 4/15 \\
+Çoğul · iyelikli & 2$\rightarrow$3 & 15 & +2,35 [+1,44 -- +3,26] & +1,49 [+1,09 -- +1,88] & 15/15 \\
+İyelik · tekil & 1$\rightarrow$2 & 15 & $-$1,27 [$-$2,22 -- $-$0,04] & +0,81 [$-$0,04 -- +1,68] & 8/15 \\
+İyelik · çoğul & 2$\rightarrow$3 & 15 & +0,20 [$-$1,20 -- +1,52] & +1,70 [+0,75 -- +2,53] & 10/15 \\
+Olumsuzluk · 3. tekil & 1$\rightarrow$2 & 15 & +0,92 [$-$1,07 -- +2,64] & +1,88 [+1,12 -- +2,69] & 11/15 \\
+Olumsuzluk · 1. tekil & 2$\rightarrow$3 & 15 & +1,06 [+0,0017 -- +2,22] & +2,33 [+1,45 -- +3,26] & 11/15 \\
+\hline\end{tabular}}
+\par\smallskip\footnotesize Köşeli parantezler \%95 kümeli bootstrap güven aralığını gösterir. Uyum, aynı yönde sıfır dışı fark gösteren birimlerin oranıdır.
+\end{table*}
+
+\begin{table*}[htbp]
+\centering\small
+\caption{Ana kümede hedef konumlarının ortalama entropi değişimi (nat/token).}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccc}\hline
+Karşıtlık & Ek & n & Nafie-473M & BERTurk & Uyum \\\hline
+Çoğul · iyeliksiz & 1$\rightarrow$2 & 15 & $-$0,65 [$-$1,10 -- $-$0,25] & $-$0,29 [$-$0,48 -- $-$0,11] & 1/15 \\
+Çoğul · iyelikli & 2$\rightarrow$3 & 15 & +0,46 [+0,14 -- +0,81] & $-$0,04 [$-$0,20 -- +0,08] & 5/15 \\
+İyelik · tekil & 1$\rightarrow$2 & 15 & $-$0,99 [$-$1,38 -- $-$0,63] & $-$0,39 [$-$0,58 -- $-$0,19] & 10/15 \\
+İyelik · çoğul & 2$\rightarrow$3 & 15 & +0,12 [$-$0,23 -- +0,52] & $-$0,14 [$-$0,32 -- +0,01] & 5/15 \\
+Olumsuzluk · 3. tekil & 1$\rightarrow$2 & 15 & $-$0,43 [$-$0,71 -- $-$0,17] & $-$0,19 [$-$0,67 -- +0,28] & 4/15 \\
+Olumsuzluk · 1. tekil & 2$\rightarrow$3 & 15 & $-$0,08 [$-$0,50 -- +0,35] & $-$0,79 [$-$1,52 -- $-$0,03] & 7/15 \\
+\hline\end{tabular}}
+\par\smallskip\footnotesize Köşeli parantezler \%95 kümeli bootstrap güven aralığını gösterir. Uyum, aynı yönde sıfır dışı fark gösteren birimlerin oranıdır.
+\end{table*}
+
+\begin{table*}[htbp]
+\centering\small
+\caption{İki modelde eşleşen ek kümede sözcük maliyeti değişimi (nat). Nafie için $\Delta$ NLL, BERTurk için $\Delta$ negatif PLL.}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccc}\hline
+Karşıtlık & Ek & n & Nafie-473M & BERTurk & Uyum \\\hline
+İyelik · çoğul & 2$\rightarrow$3 & 17 & +4,18 [+2,66 -- +5,68] & +4,13 [+2,76 -- +5,29] & 16/17 \\
+Olumsuzluk · 1. tekil & 2$\rightarrow$3 & 15 & +3,56 [+2,40 -- +4,65] & +2,92 [+2,05 -- +3,84] & 13/15 \\
+\hline\end{tabular}}
+\par\smallskip\footnotesize Köşeli parantezler \%95 kümeli bootstrap güven aralığını gösterir. Uyum, aynı yönde sıfır dışı fark gösteren birimlerin oranıdır.
+\end{table*}
+
+\begin{table*}[htbp]
+\centering\small
+\caption{İki modelde eşleşen ek kümede token başına maliyet değişimi (nat/token).}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccc}\hline
+Karşıtlık & Ek & n & Nafie-473M & BERTurk & Uyum \\\hline
+İyelik · çoğul & 2$\rightarrow$3 & 17 & +2,09 [+1,33 -- +2,84] & +2,07 [+1,38 -- +2,64] & 16/17 \\
+Olumsuzluk · 1. tekil & 2$\rightarrow$3 & 15 & +1,78 [+1,20 -- +2,32] & +1,46 [+1,03 -- +1,92] & 13/15 \\
+\hline\end{tabular}}
+\par\smallskip\footnotesize Köşeli parantezler \%95 kümeli bootstrap güven aralığını gösterir. Uyum, aynı yönde sıfır dışı fark gösteren birimlerin oranıdır.
+\end{table*}
+
+\begin{table*}[htbp]
+\centering\small
+\caption{İki modelde eşleşen ek kümede ortalama entropi değişimi (nat/token).}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccc}\hline
+Karşıtlık & Ek & n & Nafie-473M & BERTurk & Uyum \\\hline
+İyelik · çoğul & 2$\rightarrow$3 & 17 & +0,31 [$-$0,15 -- +0,77] & +0,10 [$-$0,07 -- +0,25] & 11/17 \\
+Olumsuzluk · 1. tekil & 2$\rightarrow$3 & 15 & +0,38 [+0,14 -- +0,62] & +0,41 [+0,07 -- +0,77] & 8/15 \\
+\hline\end{tabular}}
+\par\smallskip\footnotesize Köşeli parantezler \%95 kümeli bootstrap güven aralığını gösterir. Uyum, aynı yönde sıfır dışı fark gösteren birimlerin oranıdır.
+\end{table*}
+
+\begin{table*}[htbp]
+\centering\small
+\caption{Ana kümede iki modelde de karşıtlığın iki tarafı eşit sayıda token içeren ailelerde sözcük maliyeti değişimi (nat).}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccc}\hline
+Karşıtlık & Ek & n & Nafie-473M & BERTurk & Uyum \\\hline
+Çoğul · iyeliksiz & 1$\rightarrow$2 & 3 & +5,18 [+4,03 -- +6,35] & +3,78 [+3,27 -- +4,38] & 3/3 \\
+Çoğul · iyelikli & 2$\rightarrow$3 & 14 & +5,27 [+3,75 -- +6,83] & +3,24 [+2,63 -- +3,91] & 14/14 \\
+İyelik · tekil & 1$\rightarrow$2 & 2 & +5,15 [+4,76 -- +5,55] & +2,95 [+2,01 -- +3,89] & 2/2 \\
+İyelik · çoğul & 2$\rightarrow$3 & 8 & +5,18 [+4,22 -- +6,13] & +4,31 [+3,53 -- +5,02] & 8/8 \\
+Olumsuzluk · 3. tekil & 1$\rightarrow$2 & 6 & +3,91 [+3,52 -- +4,36] & +3,58 [+3,05 -- +4,19] & 6/6 \\
+Olumsuzluk · 1. tekil & 2$\rightarrow$3 & 4 & +4,58 [+4,21 -- +4,94] & +3,39 [+1,43 -- +4,88] & 4/4 \\
+\hline\end{tabular}}
+\par\smallskip\footnotesize Köşeli parantezler \%95 kümeli bootstrap güven aralığını gösterir. Uyum, aynı yönde sıfır dışı fark gösteren birimlerin oranıdır.
+\end{table*}
+
+\begin{table*}[htbp]
+\centering\small
+\caption{Ek kümedeki 35 çiftin tamamında sözcük maliyeti değişimi (nat).}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccc}\hline
+Karşıtlık & Ek & n & Nafie-473M & BERTurk & Uyum \\\hline
+İyelik · çoğul & 2$\rightarrow$3 & 18 & +4,37 [+2,87 -- +5,80] & +4,51 [+3,03 -- +5,88] & 17/18 \\
+Olumsuzluk · 1. tekil & 2$\rightarrow$3 & 17 & +3,42 [+2,37 -- +4,45] & +2,31 [+0,94 -- +3,48] & 14/17 \\
+\hline\end{tabular}}
+\par\smallskip\footnotesize Köşeli parantezler \%95 kümeli bootstrap güven aralığını gösterir. Uyum, aynı yönde sıfır dışı fark gösteren birimlerin oranıdır.
+\end{table*}
+
+\begin{table*}[htbp]
+\centering\small
+\caption{Ek kümedeki 35 çiftin tamamında token başına maliyet değişimi (nat/token).}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccc}\hline
+Karşıtlık & Ek & n & Nafie-473M & BERTurk & Uyum \\\hline
+İyelik · çoğul & 2$\rightarrow$3 & 18 & +2,18 [+1,44 -- +2,90] & +1,99 [+1,32 -- +2,58] & 17/18 \\
+Olumsuzluk · 1. tekil & 2$\rightarrow$3 & 17 & +1,71 [+1,18 -- +2,22] & +1,52 [+1,05 -- +1,99] & 15/17 \\
+\hline\end{tabular}}
+\par\smallskip\footnotesize Köşeli parantezler \%95 kümeli bootstrap güven aralığını gösterir. Uyum, aynı yönde sıfır dışı fark gösteren birimlerin oranıdır.
+\end{table*}
+
+\begin{table*}[htbp]
+\centering\small
+\caption{Ek kümedeki 35 çiftin tamamında ortalama entropi değişimi (nat/token).}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccc}\hline
+Karşıtlık & Ek & n & Nafie-473M & BERTurk & Uyum \\\hline
+İyelik · çoğul & 2$\rightarrow$3 & 18 & +0,31 [$-$0,12 -- +0,75] & +0,08 [$-$0,07 -- +0,23] & 11/18 \\
+Olumsuzluk · 1. tekil & 2$\rightarrow$3 & 17 & +0,38 [+0,16 -- +0,59] & +0,50 [+0,16 -- +0,84] & 10/17 \\
+\hline\end{tabular}}
+\par\smallskip\footnotesize Köşeli parantezler \%95 kümeli bootstrap güven aralığını gösterir. Uyum, aynı yönde sıfır dışı fark gösteren birimlerin oranıdır.
+\end{table*}

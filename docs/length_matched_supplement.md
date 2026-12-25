@@ -1,6 +1,6 @@
 # Karakter uzunluğu ve token sayısı eşleştirilmiş ek veri
 
-20 Aralık 2026 · `controlled_length_matched_supplement_v1` · **140/140 insan onayı, taslak aday**
+21 Aralık 2026 · `controlled_length_matched_supplement_v1` · **140/140 insan onayı** · [E6b sürümü donduruldu](../data/releases/protocol_v0.7/supplement/manifest.json)
 
 [İnceleme paketi](../data/supplementary/controlled_length_matched_supplement_v1/review_packet.md) ·
 [Karşılaştırmalar](../data/supplementary/controlled_length_matched_supplement_v1/matched_pairs.json) ·
@@ -99,16 +99,16 @@ hedeflerin ortalama entropy farkı, sayısal sapmalar dışında ikinci token
 konumundaki entropy farkının yarısıdır. Token başına NLL de word NLL'nin
 yarısıdır.
 
-Önerilen bağımsız yeniden örnekleme birimi çekirdekte kök ailesi, ek kümede
+Kabul edilen yeniden örnekleme birimi çekirdekte kök ailesi, ek kümede
 iki bağlamı ve iki kökü birlikte taşıyan tam eşleştirilmiş çifttir.
 Her çiftin bağlam farkları önce kendi içinde ortalanmalı, sonra çiftler eşit
 ağırlıkla ve POS ayrı tutularak özetlenmelidir. Eksik çiftler raporlanmalıdır.
 İki kümenin satırları bağımsız gözlemler gibi toplanmaz. [Ayrı analiz kodu ve tasarım
-sonuçları](cohort_analysis.md) hazırlandı. Ek kümenin deney çalıştırıcısı
-henüz hazır değil.
+sonuçları](cohort_analysis.md) hazırlandı. [Ek küme çalıştırıcısı](../scripts/run_supplementary_experiment.py)
+[hazırlık denetiminden](experiment_preparation_v0.7.md) geçti.
 
-[Protokol v0.7](research_protocol_v0.7.md) taslaktır. Word NLL'nin ana ölçüt,
-entropy, token başına NLL ve hedef sırasının tamamlayıcı ölçüt olması ile
-bootstrap yöntemi ekip kabulü bekliyor. Her iki veri sürümü de dondurulmadı.
-Tercih edilen RTX 3060 Laptop ortamı tarihsel referans kontrolüne tabidir.
+[Kabul edilen v0.7](protocol_review.md) kapsamında word NLL ana ölçüttür.
+[Dondurulan sekiz girdi](../data/releases/protocol_v0.7/supplement/inputs/)
+`sha256.json` dosyasını da içerir. Tek referans ortamı RTX 3060 Laptop
+tarihsel referans kontrolüne tabidir.
 RTX 4070 sapması açıktır. Bu aşamada model ölçümü yapılmadı.

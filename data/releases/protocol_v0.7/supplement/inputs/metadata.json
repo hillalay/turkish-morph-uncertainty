@@ -1,0 +1,43 @@
+{
+  "cohort_id": "controlled_length_matched_supplement_v1",
+  "status": "draft_not_frozen",
+  "model_inference_performed": false,
+  "source_sha256_lf": {
+    "data/design/controlled_length_matched_supplement_v1.json": "9e98365b3101b7e3ae3028815b07eb21514eb3d688d52f7adf2bf6dd6ad29242",
+    "data/review_batches/controlled_length_matched_supplement_v1/decision.json": "b57eeb6f6598d7d82d638bb7310fde33f9f5eb8e395e28add1ea5cf31371edd4",
+    "data/schema/dataset.length_matched.v1.schema.json": "ce485c44ae621746eef8368f5d275507d54d8b0820133d614332afd04162a2cd",
+    "data/schema/dataset.schema.json": "282d2ccb18dd61f7d395451afd31d444d75345af8d7e1984b1cba7070cab5ee7",
+    "data/schema/dataset.v2.schema.json": "72a2341c143029dbd43783118df93f872529d277f07968e28c6bfc918ce1c16b",
+    "scripts/build_length_matched_supplement.py": "da9a60af8fd622b1cfb1ff0175e2464ca01642f26d637493f6f3ea59ab7b1438",
+    "scripts/build_controlled_dataset.py": "409e105b159d8788c509d7c63b5e16db696f2ff5da675388b97826f6ff6d97eb",
+    "scripts/build_dataset.py": "e2748e1ef621e5ad1e7b5ee3367d56504c620768fa6500b789bbf2b38a780974",
+    "scripts/validate_dataset.py": "2fdb48e50c71fbc8c3b7b7d0757712e32e49f8bca90a76825cf1a4b5a4df00b0",
+    "src/turkish_llm_morphology/models/nafie.py": "3f7700944bd999a1efd175d06de0755c2e8d3816cf39515693b3d8adbe94924d",
+    "src/turkish_llm_morphology/token_boundary.py": "7b163138e6b7db15200f400e0c9f549e76e1c03ceb1e76fa6b136ab98d9c6026",
+    "src/turkish_llm_morphology/morphology/__init__.py": "f7884da4eeb07b310e2ad92d614d9a7d1a27fa91db4d5c328638d001e9586db8",
+    "src/turkish_llm_morphology/morphology/affix_counter.py": "9053358db0ee0e2a311c744aba6270b02b71c1d4c87fa44cba19cccfe6723e44",
+    "src/turkish_llm_morphology/morphology/analyzer.py": "39826967194c3116fc8fee69a360bfae5718a97627de07c7cb71f696905e33d3",
+    "src/turkish_llm_morphology/morphology/dataset.py": "cd43199f51d9d76f1a2cf36fbee771b6c4cac9a8abb53e097e4872bcea51f121",
+    "src/turkish_llm_morphology/morphology/feature_extractor.py": "8daae26087e4bbdda1fb8136e2b3e386cfb2e6ad6bedd4802f43e8c1570ec2cf"
+  },
+  "packages": {
+    "zeyrek": "0.1.3",
+    "nltk": "3.9.2",
+    "transformers": "5.22.1",
+    "tokenizers": "0.23.3"
+  },
+  "tokenizer": {
+    "model_id": "nafie-ai/nafie-473M",
+    "revision": "20477766abe4ca9e5ef3ef8891164a346887bba8",
+    "settings": {
+      "use_fast": true,
+      "add_special_tokens": false,
+      "padding": false,
+      "truncation": false,
+      "skip_special_tokens": false,
+      "clean_up_tokenization_spaces": false
+    },
+    "measurement_policy": "leading_space_in_target_v1",
+    "backend_sha256": "5b6a6c63218af3a4880bc4b7354de2c029271481e375db682ce9ea887d7c8865"
+  }
+}

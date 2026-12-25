@@ -1,10 +1,19 @@
-# Kontrollü ana deney çalıştırıcısı — İP4 hazırlığı
+# Kontrollü ana deney çalıştırıcısı
+
+**21 Aralık 2026 · Güncel v0.7** — [F0 ve F1 belgesi](experiment_preparation_v0.7.md)
+çekirdek ve ek kümenin ayrı ayarlarını, çalıştırıcılarını ve dört tarihsel
+kontrol sonucunu içerir. Yeni deneyler için bu sürümü kullanın.
+
+## Tarihsel v0.6 çalıştırıcısı ve hazırlık kaydı
 
 20 Aralık 2026 · [#6](https://github.com/hillalay/turkish-morph-uncertainty/issues/6)
 
-Taslak config [güncel 240 adaya](controlled_main_dataset.md) bağlı.
+Taslak config [240 örneğin kaynak dizinine](controlled_main_dataset.md) bağlı.
+Yeni yürütme ayarı [E6a manifestindeki](../data/releases/protocol_v0.7/core/manifest.json)
+`dataset_dir` ve `manifest_sha256` değerlerini kullanmalıdır. Deneyden önce
+[K5 doğrulamasını](protocol_review.md) çalıştırın.
 **240 onay, 0 bekleyen kayıt, 0 ret.** Gerçek ana deney çalıştırılmadı.
-Örnek başına bir gerçek insan kararı yeterli. İki protokol kararı ayrıca gerekiyor.
+Örnek başına bir gerçek insan kararı yeterli. [İki kabul](protocol_review.md) kayda geçti. Yürütme ayarına henüz aktarılmadı.
 
 ## Hazır olan kod
 
@@ -26,9 +35,9 @@ $env:TRANSFORMERS_OFFLINE = '1'
 Varsayılan ayarlar [controlled_experiment.v1.json](../configs/controlled_experiment.v1.json)
 dosyasındadır. Bu dosya özellikle **draft/candidate** bırakıldı; inceleyen
 adları, onay tarihleri veya ortak kabul yazılmadı. Ayar hâlâ tarihsel v0.6
-metnine bağlıdır. [V0.7 inceleme metni](research_protocol_v0.7.md) word NLL
-ve RTX 3060 Laptop önerisini korur. [Karar kaydında](protocol_decisions_v0.7.md)
-belirtilen kabullerden sonra yeni ayarda belge yolunu ve sürümü de güncelleyin.
+metnine bağlıdır. [Kabul edilen v0.7](research_protocol_v0.7.md) ana ölçüt
+olarak word NLL’yi ve tek referans ortamı olarak RTX 3060 Laptop’ı belirler.
+Yeni ayarda belge yolunu ve sürümü de güncelleyin.
 Hazırlık kontrolü çıkış kodu `0` ile hazır, `2` ile bekleyen işler olduğunu,
 `1` ile geçersiz girdi/çalışma hatasını bildirir. Bugünkü beklenen sonuç `2`'dir.
 
@@ -37,16 +46,15 @@ Hazırlık kontrolü çıkış kodu `0` ile hazır, `2` ile bekleyen işler oldu
 1. [Veri incelemesi](controlled_main_dataset.md) tamamlandı. Güncel manifesti
    `--check --require-reviewed` ile doğrulayın. Aday değişirse önceki
    kararların geçerliliğini yeniden değerlendirin.
-2. Protokolü ekipçe değerlendirin. Gerçek karar oluştuğunda config'te protokol
+2. Kabul kaydını esas alarak yeni yürütme ayarına protokol
    sürümü, `status=accepted`, seçilen `primary_metric` ve iki farklı ekip
    üyesinin `reviewer`, saat dilimli `reviewed_at`, `decision=accepted`
    kayıtlarını girin. Bunlar teknik izin istemi değil, önceki protokolün
    gerçek araştırma kararlarının izidir. Bu araç kimse adına karar üretmez.
 3. Kabul edilen protokol belgesinin UTF-8 LF ile normalize edilmiş SHA-256
    değerini `protocol.document_sha256` alanına yazın. Değişen belge eski
-   kararla sessizce yürütülmez. Ana metrik seçimi NLL, token başına NLL veya
-   ortalama entropy olabilir; diğer v3 metrikler de saklanır. Metrik seçimi
-   yeni sonuçlara bakılarak sonradan değiştirilmemelidir.
+   kararla sessizce yürütülmez. v0.7 için `primary_metric=word_nll`
+   kullanın. Diğer v3 ölçütleri de saklayın.
 4. `compute.allowed_gpu_names` alanına gerçekten seçilen GPU adını yazın.
    Model/tokenizer revizyonu, tek-dizi CUDA FP16/FP32 profili ve
    `historical_four_strict` politikası sabittir. Eski toleransları değiştiren

@@ -27,10 +27,10 @@ tekrarında ilk dört NLL değeri eski referans toleransını aştığından kal
 [başlangıç doğrulamasında](docs/baseline_check.md), farklar
 [GPU tekrar raporunda](docs/gpu_baseline_repeat.md) kayıtlıdır.
 [10 kaynaklık literatür değerlendirmesi](docs/literature_review.md),
-[protokol v0.7 taslağı](docs/research_protocol_v0.7.md),
+[protokol v0.7](docs/research_protocol_v0.7.md),
 [karar kaydı](docs/protocol_decisions_v0.7.md) ve giriş/ilgili çalışmalar/yöntem içeren
-[proje raporu taslağı](paper/outline.md) ekip incelemesine hazırdır. Bunlar ana
-deneyin veya ortak protokol kabulünün tamamlandığı anlamına gelmez.
+[proje raporu taslağı](paper/outline.md) projenin yöntemini belgeler. İki araştırmacı da
+v0.7’yi kabul etti. Ana deney henüz başlamadı.
 
 Kernel ve sayısal fark tanısı testleri eklendikten sonraki
 13 Aralık çalıştırması **123/123 başarılı, 0 atlanan** sonuç verdi. Bu sayı eski 116 test
@@ -48,8 +48,8 @@ yerel sonuçlar **40/40 aynı**, eski arşiv toleransına uyan kayıt **0/40**.
 En büyük NLL farkı yaklaşık 0,0171 nat; bu tanı eski baseline kabulünü geçmez.
 [Pilot tasarım denetimi](docs/validation/pilot_design_audit_2026-12-13.json)
 31/40 hedefin tek tokenlı olduğunu ve isimlerde aynı kök/prefix çift adayı
-bulunmadığını gösterdi. Ana veri tasarımı bu sınırlılığı ele alacak;
-[protokol inceleme kaydı](docs/protocol_review.md) henüz ortak kabul içermiyor.
+bulunmadığını gösterdi. Bu sınırlılığı ele alan iki tasarımın
+[ortak kabulü](docs/protocol_review.md) 21 Aralık 2026’da tamamlandı.
 
 ## Özet: neden bu çalışmayı yapıyoruz?
 
@@ -182,31 +182,32 @@ eşittir; altı tekrarlanan prefix grubunda ilk entropy tam eşleşmiştir.
 [Güncel kontrollü veri](docs/controlled_main_dataset.md) 30 kök ailesi,
 60 grup ve 180 karşıtlık içerir. **240 örneğin tamamı onaylandı.**
 Ceren'in 228 kararı korundu. Hilal Ay ortak inceleme sonunda sekiz dükkân ve
-dört köy kaydını onayladı. Ret veya bekleyen kayıt yok. Veri dondurulmadı,
-ana deney yapılmadı.
+dört köy kaydını onayladı. Ret veya bekleyen kayıt yok. [Çekirdek sürümü](data/releases/protocol_v0.7/core/manifest.json)
+donduruldu. Ana deney yapılmadı.
 [Denetim ve kalan işler](docs/controlled_revision_audit.md) ·
 [Son inceleme kaydı](docs/validation/controlled_human_review_2026-12-20.json)
 
 [Uzunluğu eşleştirilmiş ek küme](docs/length_matched_supplement.md)
 35 farklı kök çiftiyle 140 kayıt içerir. Hilal Ay 18 isim ve 17 fiil
 çiftinin iki bağlamını da onayladı. Tüm karşıtlıklarda hedeflerin karakter
-ve token sayıları eşittir. Bu küme çekirdek veriden ayrı tutulur.
+ve token sayıları eşittir. [Ek sürüm](data/releases/protocol_v0.7/supplement/manifest.json)
+çekirdekten ayrı donduruldu.
 [İnceleme paketi](data/supplementary/controlled_length_matched_supplement_v1/review_packet.md) ·
 [Doğrulama](docs/validation/length_matched_supplement_2026-12-20.json)
 
 [İki kümenin ayrı analizleri](docs/cohort_analysis.md) karakter ve token
 eşleşmelerini model ölçümü olmadan gösterir. Çekirdekte 180 karşıtlığın
 hiçbirinde iki sayı birlikte eşleşmez. Ek kümede 70 karşıtlığın tamamında
-eşleşir. İstatistiksel yöntemler protokol onayı bekliyor.
+eşleşir. Kabul edilen v0.7, iki kümeyi ayrı analiz eder.
 
-**İP4 kod hazırlığı:** [Kontrollü deney çalıştırıcısı](docs/controlled_experiment.md)
-eklendi. Gerçek çıkarım öncesinde incelemeleri, protokolü ve sabit veri
-manifestini denetler; eski dört referans geçmezse ana ölçümü başlatmaz.
-İP4 çalıştırıcı hazırlığında **196/196 test** geçti. Ana deney henüz yapılmadı; varsayılan
-hazırlık komutu kalan kararları model yüklemeden gösterir:
+**İP4 hazırlığı tamamlandı.** [F0 ve F1 kaydında](docs/experiment_preparation_v0.7.md)
+iki ayrı çalıştırıcı, ortak v3 ölçüm profili ve RTX 3060 Laptop üzerinde
+4/4 referans geçişi belgelenmiştir. Çekirdek ve ek küme ölçümleri başlamadı.
+Her koşuda ilk örnekten önce dört referans yeniden sınanır.
 
 ```powershell
-.venv/Scripts/python.exe -B scripts/run_controlled_experiment.py
+.venv/Scripts/python.exe -B scripts/run_core_experiment.py
+.venv/Scripts/python.exe -B scripts/run_supplementary_experiment.py
 ```
 
 Her örnekte bir gerçek insan incelemesi yeterlidir. Eski 120+120 ataması
@@ -216,9 +217,8 @@ Değişen veya tartışmalı cümleler birlikte değerlendirilir.
 ve [incelemenin doğrulanması](docs/paired_analysis_and_shared_review.md)
 kayıtlıdır. Veri onayı, iki araştırmacının protokol kabulünden ayrıdır.
 
-V0.7 taslağı word NLL'yi ana ölçüt, entropy, token başına NLL ve rank'i
-tamamlayıcı olarak önerir. Kapsam ve entropy araştırması korunur. Ana ölçüm için
-eski pilotla eşleşen RTX 3060 Laptop öneriliyor. RTX 4070'nin gerçek
+v0.7’de word NLL ana ölçüttür. Entropy, token başına NLL ve rank
+tamamlayıcıdır. Ana ölçümün tek referans ortamı RTX 3060 Laptop’tır. RTX 4070'nin gerçek
 19 Aralık tekrarında eski referanslar 0/4 geçti; eski tolerans genişletilmedi.
 
 Kalan çalışma beş iş paketiyle izlenir. Tamamlanmış Hilal çalışmalarını yeniden
@@ -233,8 +233,8 @@ Her pakette birden fazla alt görev, çıktı ve kabul koşulu bulunur. GitHub i
 | [İP4 — Ana deney ve istatistiksel analiz](https://github.com/hillalay/turkish-morph-uncertainty/issues/6) | Doğrulanmış ana deney, tekrar üretilebilir tablo/grafikler ve sınırlılık incelemesi | İP2 ve İP3 |
 | [İP5 — Akademik makale ve final teslim paketi](https://github.com/hillalay/turkish-morph-uncertainty/issues/7) | Güncel hedef: bulgularla tamamlanmış proje raporu, kaynakça ve tekrar üretim kılavuzu; makale biçimi isteğe bağlı | Sonuç bölümleri ve kapanış için İP4 |
 
-İP2 pilotu değerlendirilip protokol ve hesaplama profili kabul edildiğinde nihai
-sürüm kararı verilebilir. Başlangıç bütçesi 200–300 örnekti. 240 aday
+İP2 pilotu değerlendirildi. Protokol ve hesaplama profili kabul edildi.
+[İki sürümün doğrulaması](docs/validation/protocol_v0.7_freeze_2026-12-21.json) geçti. Başlangıç bütçesi 200–300 örnekti. 240 aday
 istatistiksel yeterlilik garantisi sağlamaz. İP5'in giriş, ilgili çalışmalar
 ve yöntem taslağı hazır. Sonuçlar İP4 sonrasında yazılacak.
 
@@ -337,6 +337,7 @@ eklenmez. Arayüz, araştırma sorusunu veya ölçüm doğruluğunu tek başına
 | `src/turkish_llm_morphology/` | Morfoloji, token hizalama, model yükleme ve NLL |
 | `scripts/` | Veri/deney komutları, çalışan betimsel analiz, korelasyon ve grafik üretimi |
 | `data/pilot/` | Pilot veri, ham analizler ve insan onayları |
+| `data/releases/protocol_v0.7/` | E6a ve E6b için ayrı sabit girdiler ve SHA-256 manifestleri |
 | `data/design/` | Kontrollü ana veri adaylarının kök, biçim ve bağlam planı |
 | `data/main/controlled_v2_dukkan_koy_revision/` | Güncel aday, gruplar, gerçek analizler ve inceleme manifesti |
 | `data/review_batches/controlled_v2_dukkan_koy_revision/` | 12 kayıtlık karar tablosu ve inceleme paketi |

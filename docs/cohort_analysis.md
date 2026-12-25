@@ -1,7 +1,7 @@
-# İki aday kümenin ayrı eşleştirilmiş analizleri
+# İki kümenin ayrı eşleştirilmiş analizleri
 
 Bu sayfadaki sayılar **tasarımı** betimler. İki adayın da insan incelemesi
-tamamlandı. Veri sürümleri henüz dondurulmadı. Bu aşamada model ölçümü,
+tamamlandı. [E6a ve E6b](protocol_review.md) ayrı donduruldu. Bu aşamada model ölçümü,
 etki tahmini veya deneysel güven aralığı yoktur.
 
 | Tasarım | Bağımsız birim | Kayıt | Karşıtlık | Eşit karakter | Eşit token | İkisi de eşit |

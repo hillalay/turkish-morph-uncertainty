@@ -1,0 +1,38 @@
+{
+  "config_version": "controlled-experiment-v1",
+  "experiment_id": "experiment_004_length_matched_supplement",
+  "dataset_dir": "data/releases/protocol_v0.7/supplement/inputs",
+  "plan_path": "data/design/controlled_length_matched_supplement_v1.json",
+  "dataset_release": {
+    "status": "frozen",
+    "manifest_sha256": "99c3dc203cccffb7cb350e6fd3b28c89e372ab45e0119449668a93f39da16570"
+  },
+  "protocol": {
+    "path": "docs/research_protocol_v0.7.md",
+    "version": "v0.7",
+    "status": "accepted",
+    "document_sha256": "30e65eb47580a45ee65ad9d10716a9422db5aca84b3f4485f4a330f6e758a0f1",
+    "primary_metric": "word_nll",
+    "reviewers": [
+      {
+        "reviewer": "Ceren",
+        "decision": "accepted",
+        "reviewed_at": "2026-12-20T19:17:59+03:00"
+      },
+      {
+        "reviewer": "Hilal Ay",
+        "decision": "accepted",
+        "reviewed_at": "2026-12-21T18:06:55+03:00"
+      }
+    ]
+  },
+  "compute": {
+    "model_id": "nafie-ai/nafie-473M",
+    "model_revision": "20477766abe4ca9e5ef3ef8891164a346887bba8",
+    "profile": "single_cuda_fp16_logsoftmax_fp32_v1",
+    "allowed_gpu_names": [
+      "NVIDIA GeForce RTX 3060 Laptop GPU"
+    ],
+    "reference_policy": "historical_four_strict"
+  }
+}

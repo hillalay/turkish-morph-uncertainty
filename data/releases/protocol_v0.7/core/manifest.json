@@ -1,0 +1,57 @@
+{
+  "release_id": "core-v0.7-fc1b4aca0402",
+  "status": "frozen",
+  "step": "E6a",
+  "cohort": "core",
+  "frozen_at": "2026-12-21T18:14:17+03:00",
+  "protocol": {
+    "path": "docs/research_protocol_v0.7.md",
+    "version": "v0.7",
+    "status": "accepted",
+    "document_sha256": "30e65eb47580a45ee65ad9d10716a9422db5aca84b3f4485f4a330f6e758a0f1",
+    "hash_encoding": "UTF-8 LF",
+    "evidence": "docs/protocol_review.md",
+    "reviewers": [
+      {
+        "reviewer": "Ceren",
+        "decision": "accepted",
+        "reviewed_at": "2026-12-20T19:17:59+03:00"
+      },
+      {
+        "reviewer": "Hilal Ay",
+        "decision": "accepted",
+        "reviewed_at": "2026-12-21T18:06:55+03:00"
+      }
+    ]
+  },
+  "pre_freeze_report": "docs/validation/protocol_v0.7_pre_freeze_2026-12-21.json",
+  "pre_freeze_sha256_lf": "80056cbe3bc358c341755b9e7128c11d1d55089786a783957f8c84025101effb",
+  "dataset_version": "controlled-main-v2-dukkan-koy-revision-2026-12-20",
+  "source_dir": "data/main/controlled_v2_dukkan_koy_revision",
+  "dataset_dir": "data/releases/protocol_v0.7/core/inputs",
+  "sample_count": 240,
+  "approved": 240,
+  "approved_by_reviewer": {
+    "Hilal Ay": 12,
+    "Ceren": 228
+  },
+  "comparison_unit": "directed_contrast",
+  "comparison_count": 180,
+  "input_file_count": 7,
+  "input_sha256": {
+    "dataset.jsonl": "639e98aae8fa3f1c167168ec03fc449f564a5de31730b135baa3300002c5c7e8",
+    "groups.json": "5aecd0ca65293dc57cdc8770d3eb49d9e868871bbe73e7188cb116f8fba45bb8",
+    "analyses.jsonl": "016cfc2f9024a553baccefed32ab468c4f6be972d17b6567ff4ca0c3d1bc61cb",
+    "summary.json": "9bcc95a8e99acd074e265a1d72b24ed55c36df7f95a92fbde2f8335d3cf4f8e2",
+    "review_sheet.csv": "5071044cc49062d3ef03f15cbe6600640f08186cf262324b9552e4810a51fc7d",
+    "review.json": "27761354ada23242ff0c044b61bb0d48eae48d6b6538e77748cc3e430f6337c5",
+    "metadata.json": "971413051f937dab12917e717bf7c416534d8cdd4c7638517d2a039d7f43076d"
+  },
+  "manifest_method": "record_sha256(input_sha256) over exact file byte hashes",
+  "manifest_sha256": "fc1b4aca0402b5fdd0ca20ee2b3fb9d79230debc16e4a88024746fc722718747",
+  "historical_evidence_sha256": {
+    "data/review_batches/controlled_v2_dukkan_koy_revision/hilal_decisions.csv": "05192748c6b48af6622f1a71ada01ffd69e61350150f037590e61bc5e77ca873",
+    "data/review_batches/controlled_v2_dukkan_koy_revision/pending.csv": "923525be9fad5baefe257658d83da9375ef2572869b3c04cd4348d6369b3e75f",
+    "data/review_batches/controlled_v2_dukkan_koy_revision/review_packet.md": "ee0957eeda59c7a3b7a4d6d076881f6e786c740c8e088de0c09f25527e77ea54"
+  }
+}

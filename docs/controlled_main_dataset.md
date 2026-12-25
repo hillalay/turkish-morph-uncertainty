@@ -1,9 +1,9 @@
-# Kontrollü ana veri — v2 aday sürümü
+# Kontrollü ana veri — v2 çekirdek sürümü
 
-20 Aralık 2026 · [İP3 / #5](https://github.com/hillalay/turkish-morph-uncertainty/issues/5)
+21 Aralık 2026 · [İP3 / #5](https://github.com/hillalay/turkish-morph-uncertainty/issues/5)
 
-**240/240 onay, 0 bekleyen, 0 ret.** Veri dondurulmadı.
-Ana deney yapılmadı. [Protokol v0.7](research_protocol_v0.7.md) için iki araştırmacının kabulü ayrıca gerekiyor.
+**240/240 onay, 0 bekleyen, 0 ret.** [E6a sürümü](../data/releases/protocol_v0.7/core/manifest.json) donduruldu.
+Ana deney yapılmadı. [v0.7 kabul ve doğrulama kaydı](protocol_review.md).
 [İnceleme paketi](../data/review_batches/controlled_v2_dukkan_koy_revision/review_packet.md) ·
 [Denetim raporu](controlled_revision_audit.md) ·
 [Son inceleme kaydı](validation/controlled_human_review_2026-12-20.json)
@@ -138,9 +138,10 @@ bir gerçek insan kararı yeterlidir. Değişen ve tartışmalı örnekler birli
 
 ## Ana deneye geçiş
 
-İnsan incelemesi tamamlandı. #3/#4 kapsamında metrik önceliği, protokol ve
-hesaplama profili kararı bekleniyor. RTX 4070 sapması açık. #5 için veri ve
-kararların birlikte dondurulması gerekiyor.
+İnsan incelemesi ve protokol kabulü tamamlandı. Ana deney için
+[dondurulan yedi girdiyi](../data/releases/protocol_v0.7/core/inputs/)
+ve E6a manifestini kullanan [ayar doğrulandı](../configs/core_experiment.v0.7.json). RTX 3060 Laptop
+ortamı ve dört tarihsel kontrol aynı koşuda doğrulanmalıdır.
 
 Bağımsız üretimde iki ilk inceleme dosyası ve kayıtlı kararlar aktarıldıktan
 sonra yedi veri dosyası bayt düzeyinde eşleşti. `--require-reviewed` geçti.
