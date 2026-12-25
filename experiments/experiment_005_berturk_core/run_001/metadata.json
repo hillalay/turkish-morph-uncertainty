@@ -1,0 +1,105 @@
+{
+  "experiment": "experiment_005_berturk_core",
+  "cohort": "core",
+  "status": "ok",
+  "method": "target-only PLL-word-l2r",
+  "protocol": {
+    "created_utc": "2026-12-25T10:33:46.239885+00:00",
+    "sha256": "3e76a1abb4ef7689665a7a3fe48400079ad9f0357a68df247964a3227397eea1",
+    "stage": "pre-inference, post Nafie and tokenizer audit"
+  },
+  "started_utc": "2026-12-25T10:35:33.532448+00:00",
+  "finished_utc": "2026-12-25T10:35:43.033332+00:00",
+  "runtime": {
+    "model_id": "dbmdz/bert-base-turkish-cased",
+    "revision": "b6e1de16c983e0f2c70664591ea3f22810072608",
+    "snapshot_sha256": {
+      "config.json": "3be8dbe74813f59a252773db34bd67640166d36c507ded3b06b55f91f05ce78a",
+      "model.safetensors": "18e29c6c61a046ab18fa48aeec3dce1285b09c5648d9ba68da1474940b9a9fcd",
+      "tokenizer_config.json": "abb7cc8c813870875157e0dff63bc21bb521d4b5d3c35c2eb9facaee4fd9532f",
+      "vocab.txt": "ca72d2012b1e46ed42f5df2dc9675f9da0b37a481601785cb4dff91f67fcca65"
+    },
+    "architecture": "BertForMaskedLM",
+    "parameters": 110650880,
+    "unused_keys": [
+      "bert.pooler.dense.bias",
+      "bert.pooler.dense.weight",
+      "cls.seq_relationship.bias",
+      "cls.seq_relationship.weight"
+    ],
+    "missing_keys": [],
+    "tokenizer": "BertTokenizer",
+    "tokenizer_revision": "b6e1de16c983e0f2c70664591ea3f22810072608",
+    "cased": true,
+    "tokenizer_backend_sha256": "799dec5bd8d2d965f893599ad1b754dd5406b9135721493c216f04c83adc6d71",
+    "vocab_size": 32000,
+    "specials": {
+      "unk_token": "[UNK]",
+      "sep_token": "[SEP]",
+      "pad_token": "[PAD]",
+      "cls_token": "[CLS]",
+      "mask_token": "[MASK]"
+    },
+    "os": "Windows-11-10.0.26200-SP0",
+    "python": "3.13.5",
+    "cpu": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD",
+    "packages": {
+      "torch": "2.14.1+cu126",
+      "transformers": "5.22.1",
+      "tokenizers": "0.23.3",
+      "safetensors": "0.8.0",
+      "huggingface-hub": "2.4.0",
+      "numpy": "2.5.4",
+      "jsonschema": "4.26.0"
+    },
+    "device": "cuda:0",
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "gpu_memory_bytes": 6441926656,
+    "capability": [
+      8,
+      6
+    ],
+    "cuda": "12.6",
+    "driver": "621.47",
+    "cudnn": 91002,
+    "dtype": "torch.float32",
+    "attention": "eager",
+    "deterministic": true,
+    "seed": 20261213,
+    "tf32": false,
+    "eval_mode": true,
+    "batch_size": 1,
+    "cublas_workspace_config": ":4096:8"
+  },
+  "frozen_manifest": "559a2fee1fa6bb068ed0213f8f65b46a4692045e4b1e8d06375ba78b0b6f6d95",
+  "frozen_inputs": {
+    "dataset.jsonl": "639e98aae8fa3f1c167168ec03fc449f564a5de31730b135baa3300002c5c7e8",
+    "groups.json": "5aecd0ca65293dc57cdc8770d3eb49d9e868871bbe73e7188cb116f8fba45bb8",
+    "analyses.jsonl": "016cfc2f9024a553baccefed32ab468c4f6be972d17b6567ff4ca0c3d1bc61cb",
+    "summary.json": "9bcc95a8e99acd074e265a1d72b24ed55c36df7f95a92fbde2f8335d3cf4f8e2",
+    "review_sheet.csv": "5071044cc49062d3ef03f15cbe6600640f08186cf262324b9552e4810a51fc7d",
+    "review.json": "27761354ada23242ff0c044b61bb0d48eae48d6b6538e77748cc3e430f6337c5",
+    "metadata.json": "971413051f937dab12917e717bf7c416534d8cdd4c7638517d2a039d7f43076d"
+  },
+  "source_sha256": {
+    "docs/berturk_addendum.lock.json": "6119bd5c82dd60c6e8cbe1478448f38768d331ba9e55d8f25de8bce4715876af",
+    "docs/berturk_addendum.md": "3e76a1abb4ef7689665a7a3fe48400079ad9f0357a68df247964a3227397eea1",
+    "scripts/analyze_f4.py": "89e2314c890ad16ac759873add7173e2555c1e4922c3b6c3f6d455b6886cbb7d",
+    "scripts/run_berturk.py": "8c7a0620d4f5c7d85bfefe3619354a4cb05b41337613e80394b26ba3b98ce0aa"
+  },
+  "count": 240,
+  "token_counts": {
+    "1": 90,
+    "2": 150
+  },
+  "positions": 390,
+  "exact_repeats_by_k": {
+    "1": "main-n01-c01-f1",
+    "2": "main-n01-c01-f4"
+  },
+  "identical_first_entropy_equal_k": 112,
+  "output_sha256": {
+    "results.csv": "777edec8cc43d6c959ab4a8e6c7a40ec02c5460c85c8fc1552d759579e0fa988",
+    "results.jsonl": "c6fe790f5ad55986e4011198be583ea5e92db0b9f847ac409551b8d02128bc19"
+  }
+}

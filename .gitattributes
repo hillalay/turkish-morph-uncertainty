@@ -66,3 +66,13 @@
 /scripts/f4_report.md.in text eol=lf
 /results/analysis/protocol_v0.7_f4/** text eol=lf
 /results/analysis/protocol_v0.7_f4/*.png -text !eol
+
+# Post hoc BERTurk extension and exact-byte manifests.
+/docs/berturk_addendum.* text eol=lf
+/scripts/*berturk*.py text eol=lf
+/scripts/report_berturk.md.in text eol=lf
+/tests/test_berturk.py text eol=lf
+/experiments/experiment_005_berturk_core/** -text
+/experiments/experiment_006_berturk_supplement/** -text
+/experiments/experiment_007_model_comparison/** -text
+/results/analysis/experiment_007_model_comparison/** -text

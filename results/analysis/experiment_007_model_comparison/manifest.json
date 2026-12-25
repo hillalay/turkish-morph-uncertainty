@@ -1,0 +1,22 @@
+{
+  "source": {
+    "experiments/experiment_007_model_comparison/run_001/effects.json": "c582994821abb9c475249412a78e568bb5b06df49da3d0d9a3be7eb0fab08df2",
+    "experiments/experiment_007_model_comparison/run_001/metadata.json": "abac076e7a75834ae35f4e983d32c8db6b6c18977e60c3102b5629678e44f788",
+    "results/analysis/experiment_007_model_comparison/verification.json": "d1dec4806291fc1989bd833f9f8001e39c41af9f56d301d1b0f2d64e0ed39d09",
+    "scripts/report_berturk.md.in": "b73fdda861b093ecbf495db959001d2e61017d6afb622c2f34f817d52d93c307",
+    "scripts/report_berturk.py": "543441c80c645cc22b59a8bbf3bf47b7cb9539233720363a153d37228067dcbd"
+  },
+  "matplotlib": "3.11.2",
+  "outputs": {
+    "cost.png": "ee04267816104bf585d4b6b0e80697a58e1ab9dc07539e4e2927f4811c2e59a0",
+    "cost.svg": "c384d58a2dd59301775fc37729c42c3f99e85439749ee46c02485c75d757a7a5",
+    "entropy.png": "d45b5d09886884aadfc7b15755b3ae31eb644abd25ba1485d5c921b794302aa7",
+    "entropy.svg": "ac61c4c0c9491ca92ea3c64dd960bec5955689c1ab4c554ef7917ac19e23c5ac",
+    "per_token.png": "992a2fc7096e6e9d1dc5d3984c455e9283231f168a94f63d6bc712f65fc7f7a6",
+    "per_token.svg": "4b742ce2fb6a21fa8d16248bb06d453109803680bc2e283b5c161c7dd99a018e",
+    "report.html": "06046d153caf696939fd80e9998fe96509c8d2efbabcda2eacb84a44cfe412f9",
+    "report.md": "920dd251b7e0813f377124fd53099809559ca0a2edfbad4ec8178728f3453fb8",
+    "tables.tex": "c500bc53cac0f3ac30570ea1eb096200fd611649f1cef23f7cbb41fc553237d9",
+    "verification.json": "d1dec4806291fc1989bd833f9f8001e39c41af9f56d301d1b0f2d64e0ed39d09"
+  }
+}

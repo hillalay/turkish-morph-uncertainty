@@ -1,0 +1,106 @@
+{
+  "experiment": "experiment_006_berturk_supplement",
+  "cohort": "supplement",
+  "status": "ok",
+  "method": "target-only PLL-word-l2r",
+  "protocol": {
+    "created_utc": "2026-12-25T10:33:46.239885+00:00",
+    "sha256": "3e76a1abb4ef7689665a7a3fe48400079ad9f0357a68df247964a3227397eea1",
+    "stage": "pre-inference, post Nafie and tokenizer audit"
+  },
+  "started_utc": "2026-12-25T10:35:43.059114+00:00",
+  "finished_utc": "2026-12-25T10:35:49.721917+00:00",
+  "runtime": {
+    "model_id": "dbmdz/bert-base-turkish-cased",
+    "revision": "b6e1de16c983e0f2c70664591ea3f22810072608",
+    "snapshot_sha256": {
+      "config.json": "3be8dbe74813f59a252773db34bd67640166d36c507ded3b06b55f91f05ce78a",
+      "model.safetensors": "18e29c6c61a046ab18fa48aeec3dce1285b09c5648d9ba68da1474940b9a9fcd",
+      "tokenizer_config.json": "abb7cc8c813870875157e0dff63bc21bb521d4b5d3c35c2eb9facaee4fd9532f",
+      "vocab.txt": "ca72d2012b1e46ed42f5df2dc9675f9da0b37a481601785cb4dff91f67fcca65"
+    },
+    "architecture": "BertForMaskedLM",
+    "parameters": 110650880,
+    "unused_keys": [
+      "bert.pooler.dense.bias",
+      "bert.pooler.dense.weight",
+      "cls.seq_relationship.bias",
+      "cls.seq_relationship.weight"
+    ],
+    "missing_keys": [],
+    "tokenizer": "BertTokenizer",
+    "tokenizer_revision": "b6e1de16c983e0f2c70664591ea3f22810072608",
+    "cased": true,
+    "tokenizer_backend_sha256": "799dec5bd8d2d965f893599ad1b754dd5406b9135721493c216f04c83adc6d71",
+    "vocab_size": 32000,
+    "specials": {
+      "unk_token": "[UNK]",
+      "sep_token": "[SEP]",
+      "pad_token": "[PAD]",
+      "cls_token": "[CLS]",
+      "mask_token": "[MASK]"
+    },
+    "os": "Windows-11-10.0.26200-SP0",
+    "python": "3.13.5",
+    "cpu": "AMD64 Family 25 Model 68 Stepping 1, AuthenticAMD",
+    "packages": {
+      "torch": "2.14.1+cu126",
+      "transformers": "5.22.1",
+      "tokenizers": "0.23.3",
+      "safetensors": "0.8.0",
+      "huggingface-hub": "2.4.0",
+      "numpy": "2.5.4",
+      "jsonschema": "4.26.0"
+    },
+    "device": "cuda:0",
+    "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+    "gpu_memory_bytes": 6441926656,
+    "capability": [
+      8,
+      6
+    ],
+    "cuda": "12.6",
+    "driver": "621.47",
+    "cudnn": 91002,
+    "dtype": "torch.float32",
+    "attention": "eager",
+    "deterministic": true,
+    "seed": 20261213,
+    "tf32": false,
+    "eval_mode": true,
+    "batch_size": 1,
+    "cublas_workspace_config": ":4096:8"
+  },
+  "frozen_manifest": "5281af01e3751251ffec6eaecdff160abe9ed82bae92d5724b17b41b1d5d6496",
+  "frozen_inputs": {
+    "dataset.jsonl": "1d17fa17cab17dd6787b4ced1328cf7375abfbe927174545d597376a9c626f0f",
+    "matched_pairs.json": "cd9de93289168580dec1cb330fec9011cc784c991c2ca62a89a09e73a9a04fff",
+    "analyses.jsonl": "31a19021bb69345277baf9c8b6912124a9ebe14d2e3bbd967b79742612758f62",
+    "review.json": "14a5a1a1dded00aa27f6c6797795e1955e3ce429899c799a9da45d2cc09a5614",
+    "summary.json": "2f044014ef44951fbd0bdce77f03ba456bd44dfb4ef0dd65dd7e0c89067b90ed",
+    "review_packet.md": "f65e34b2228b4ab9cddb5e332de71b6c9c275c2a3d4638286f88e658abdd8e26",
+    "metadata.json": "c7b782e7a3122b24bb099c5faade793a1f7ca0e7f2216401f7ab909b8e066fbe",
+    "sha256.json": "2f183eba167bd5bd48dfe2c815cfcabca4986ccf05f678a06e77193eeb3fbed3"
+  },
+  "source_sha256": {
+    "docs/berturk_addendum.lock.json": "6119bd5c82dd60c6e8cbe1478448f38768d331ba9e55d8f25de8bce4715876af",
+    "docs/berturk_addendum.md": "3e76a1abb4ef7689665a7a3fe48400079ad9f0357a68df247964a3227397eea1",
+    "scripts/analyze_f4.py": "89e2314c890ad16ac759873add7173e2555c1e4922c3b6c3f6d455b6886cbb7d",
+    "scripts/run_berturk.py": "8c7a0620d4f5c7d85bfefe3619354a4cb05b41337613e80394b26ba3b98ce0aa"
+  },
+  "count": 140,
+  "token_counts": {
+    "2": 134,
+    "3": 6
+  },
+  "positions": 286,
+  "exact_repeats_by_k": {
+    "2": "lm-n01-a-lower",
+    "3": "lm-n03-a-higher"
+  },
+  "identical_first_entropy_equal_k": 64,
+  "output_sha256": {
+    "results.csv": "dbbc63d6d2908b501993020b1f83bd26a8087b7e8cdc64b8f435b5f210d72c47",
+    "results.jsonl": "c922230764507c425f9e4fd5d4f14920ebf893a89651f8b3ed66b0e4d505d738"
+  }
+}

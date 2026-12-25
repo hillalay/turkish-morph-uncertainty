@@ -1,0 +1,31 @@
+{
+  "identical_replay_sha256": {
+    "experiments/experiment_007_model_comparison/run_001/core_contexts.csv": "761e7f06fdfe2eada571a7ee5dfed70a34b5a63a9d9e7a7d9db7452d954ef675",
+    "experiments/experiment_007_model_comparison/run_001/core_units.csv": "080a077f47183a3dfc28ddcc9b64a5ac6ce439fe89650bb403f06b8eeda0347d",
+    "experiments/experiment_007_model_comparison/run_001/effects.csv": "ce80a29e5ad8d3e37bc505275e4b3c5db611e76fbd6d13e569e264c9df35408b",
+    "experiments/experiment_007_model_comparison/run_001/effects.json": "c582994821abb9c475249412a78e568bb5b06df49da3d0d9a3be7eb0fab08df2",
+    "experiments/experiment_007_model_comparison/run_001/supplement_contexts.csv": "09c05f7b389e318f3b0bae15003216d2c34b6b729868be52c527dee90e006bfe",
+    "experiments/experiment_007_model_comparison/run_001/supplement_units.csv": "3a5ce78c2da0b3641a35de661708c8eaf90c8bbc169b37615b0fb1b7dc798468",
+    "experiments/experiment_005_berturk_core/run_001/results.csv": "777edec8cc43d6c959ab4a8e6c7a40ec02c5460c85c8fc1552d759579e0fa988",
+    "experiments/experiment_005_berturk_core/run_001/results.jsonl": "c6fe790f5ad55986e4011198be583ea5e92db0b9f847ac409551b8d02128bc19",
+    "experiments/experiment_006_berturk_supplement/run_001/results.csv": "dbbc63d6d2908b501993020b1f83bd26a8087b7e8cdc64b8f435b5f210d72c47",
+    "experiments/experiment_006_berturk_supplement/run_001/results.jsonl": "c922230764507c425f9e4fd5d4f14920ebf893a89651f8b3ed66b0e4d505d738"
+  },
+  "fp32_logits_fp64_normalization": {
+    "core": {
+      "positions": 390,
+      "rank_exact": true,
+      "max_abs_logprob_error": 1.0411472342042316e-06,
+      "max_abs_entropy_error": 1.1205236942757324e-06
+    },
+    "supplement": {
+      "positions": 286,
+      "rank_exact": true,
+      "max_abs_logprob_error": 1.1971620459405585e-06,
+      "max_abs_entropy_error": 1.2343625925836932e-06
+    }
+  },
+  "source": {
+    "scripts/verify_berturk.py": "d623c7341604c1f0d24ad0a20ca16ee8dfba97a4541fe47b809ea894d0ed21b3"
+  }
+}
